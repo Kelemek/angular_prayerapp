@@ -16,8 +16,8 @@ import { MEMORIZATION_FULL_HIDE_ROUND } from '../../lib/memorization/memorizatio
 import { MEMORIZE_LISTEN_REPEAT_GAP_MS } from '../../lib/memorization/memorizeListenSpeedStorage';
 import * as scrollRun from '../../lib/memorization-practice-session-scroll-run';
 
-vi.mock('../../lib/memorization/isWhisperReciteSupported', () => ({
-  isWhisperReciteSupported: vi.fn(() => true),
+vi.mock('../../lib/memorization/isReciteRecordingSupported', () => ({
+  isReciteRecordingSupported: vi.fn(() => true),
 }));
 
 const trackMemorizationPracticeSessionStartMock = vi.fn();

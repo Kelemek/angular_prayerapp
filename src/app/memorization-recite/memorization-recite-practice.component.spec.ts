@@ -73,7 +73,6 @@ describe('MemorizationRecitePracticeComponent', () => {
     component.tokens = [{ kind: 'word', text: 'In', index: 0 }];
     component.typableIndices = [0];
     component.reference = 'John 3:16';
-    component.translation = 'esv';
     component.itemId = 'item-1';
     component.roundIndex = 0;
     component.hiddenIndices = new Set();
@@ -120,10 +119,17 @@ describe('MemorizationRecitePracticeComponent', () => {
 
     expect(stopRecordingCapture).toHaveBeenCalledTimes(1);
     expect(transcribeCapturedRecording).toHaveBeenCalledTimes(1);
+    expect(transcribeCapturedRecording).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reference: 'John 3:16',
+        memorizedItemId: 'item-1',
+      })
+    );
+    expect(transcribeCapturedRecording.mock.calls[0]?.[0]).not.toHaveProperty('prompt');
     expect(component.phase).toBe('results');
   });
 
-  it('omits whisper prompt for bible books transcription', async () => {
+  it('sends an empty reference for bible books transcription', async () => {
     component.isBibleBooks = true;
     component.reference = 'Bible Books (OT)';
     component.tokens = [
@@ -139,10 +145,11 @@ describe('MemorizationRecitePracticeComponent', () => {
 
     expect(transcribeCapturedRecording).toHaveBeenCalledWith(
       expect.objectContaining({
-        prompt: '',
+        reference: '',
         memorizedItemId: 'item-1',
       })
     );
+    expect(transcribeCapturedRecording.mock.calls[0]?.[0]).not.toHaveProperty('prompt');
   });
 
   it('shows visible digits in a multi-digit reference when only the sibling is hidden or hinted', () => {

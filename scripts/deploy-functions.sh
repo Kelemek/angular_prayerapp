@@ -72,7 +72,7 @@ case $FUNCTION_NAME in
         ;;
     "transcribe-audio")
         deploy_function "transcribe-audio" ""
-        echo "💡 Requires OPENAI_API_KEY secret. Used by Memorize Recite mode (Whisper STT)."
+        echo "💡 Requires XAI_API_KEY secret. Used by Memorize Recite mode (xAI speech-to-text)."
         ;;
     "all")
         echo "Deploying all functions..."
@@ -96,7 +96,7 @@ case $FUNCTION_NAME in
         echo "  send-prayer-reminders    - Automated prayer reminders"
         echo "  send-user-hourly-prayer-reminders - User hourly self-reminders (cron)"
         echo "  cleanup-device-tokens    - Stale device tokens + push log cleanup (cron)"
-        echo "  transcribe-audio         - Whisper STT for Memorize Recite mode"
+        echo "  transcribe-audio         - xAI speech-to-text for Memorize Recite mode"
         echo "  all                      - Deploy all functions (default)"
         echo ""
         exit 1

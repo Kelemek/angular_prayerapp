@@ -1,4 +1,4 @@
-import { isWhisperReciteSupported } from '../lib/memorization/isWhisperReciteSupported';
+import { isReciteRecordingSupported } from '../lib/memorization/isReciteRecordingSupported';
 import { scriptureReferenceVerseCount } from '../lib/memorization/parse-scripture-reference';
 import type { MemorizationPracticeMode } from '../types/memorization';
 
@@ -26,7 +26,7 @@ export function computeReciteModeVisible(options: {
   isBibleBooks: boolean;
 }): boolean {
   return (
-    isWhisperReciteSupported() &&
+    isReciteRecordingSupported() &&
     options.settingsLoaded &&
     options.enabled
   );

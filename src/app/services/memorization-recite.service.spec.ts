@@ -68,7 +68,7 @@ describe('MemorizationReciteService', () => {
     expect(email).toBe('session@example.com');
   });
 
-  it('transcribeWhisper sends user_email with anon bearer for MFA sessions without JWT', async () => {
+  it('transcribeRecite sends user_email with anon bearer for MFA sessions without JWT', async () => {
     localStorage.setItem('mfa_authenticated_email', 'mfa@example.com');
 
     const fetchMock = vi.fn().mockResolvedValue({
@@ -79,26 +79,30 @@ describe('MemorizationReciteService', () => {
 
     const transcript = await (
       service as unknown as {
-        transcribeWhisper(params: {
+        transcribeRecite(params: {
           blob: Blob;
           audioSeconds: number;
+          reference?: string;
         }): Promise<string>;
       }
-    ).transcribeWhisper({
+    ).transcribeRecite({
       blob: new Blob(['audio'], { type: 'audio/webm' }),
       audioSeconds: 1,
+      reference: 'John 3:16',
     });
 
     expect(transcript).toBe('hello world');
     const body = fetchMock.mock.calls[0]?.[1]?.body as FormData;
     expect(body.get('user_email')).toBe('mfa@example.com');
+    expect(body.get('reference')).toBe('John 3:16');
     expect(body.get('mfa_session_start')).toBeNull();
+    expect(body.get('prompt')).toBeNull();
     expect(fetchMock.mock.calls[0]?.[1]?.headers?.Authorization).toBe('Bearer test-anon-key');
 
     vi.unstubAllGlobals();
   });
 
-  it('transcribeWhisper prefers MFA email with anon bearer over a stale Supabase JWT', async () => {
+  it('transcribeRecite prefers MFA email with anon bearer over a stale Supabase JWT', async () => {
     localStorage.setItem('mfa_authenticated_email', 'mfa@example.com');
 
     const fetchMock = vi.fn().mockResolvedValue({
@@ -126,9 +130,9 @@ describe('MemorizationReciteService', () => {
 
     await (
       staleJwtService as unknown as {
-        transcribeWhisper(params: { blob: Blob; audioSeconds: number }): Promise<string>;
+        transcribeRecite(params: { blob: Blob; audioSeconds: number }): Promise<string>;
       }
-    ).transcribeWhisper({
+    ).transcribeRecite({
       blob: new Blob(['audio'], { type: 'audio/webm' }),
       audioSeconds: 1,
     });
@@ -140,7 +144,7 @@ describe('MemorizationReciteService', () => {
     vi.unstubAllGlobals();
   });
 
-  it('transcribeWhisper works for MFA sessions without mfa_session_start', async () => {
+  it('transcribeRecite works for MFA sessions without mfa_session_start', async () => {
     localStorage.setItem('mfa_authenticated_email', 'mfa@example.com');
 
     const fetchMock = vi.fn().mockResolvedValue({
@@ -151,9 +155,9 @@ describe('MemorizationReciteService', () => {
 
     const transcript = await (
       service as unknown as {
-        transcribeWhisper(params: { blob: Blob; audioSeconds: number }): Promise<string>;
+        transcribeRecite(params: { blob: Blob; audioSeconds: number }): Promise<string>;
       }
-    ).transcribeWhisper({
+    ).transcribeRecite({
       blob: new Blob(['audio'], { type: 'audio/webm' }),
       audioSeconds: 1,
     });

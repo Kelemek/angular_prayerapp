@@ -44,7 +44,7 @@ A comprehensive prayer request management and Scripture memorization system for 
 ### Memorize Scripture
 - ✅ **Memorize tab**: Personal scripture memorization — add passages, **Bible Books** lists, or admin-curated **Recommended** verses by category
 - ✅ **Translations**: ESV (Crossway) plus **KJV, NASB, LSB, NIV, NLT, CSB** via API.Bible; **Listen** is ESV-only ([DEVELOPMENT.md — Memorize](DEVELOPMENT.md#memorize-esv--apibible))
-- ✅ **Practice modes**: Type, Initials, Word, Reorder; **Recite** (beta, admin-enabled) records audio and compares via OpenAI Whisper
+- ✅ **Practice modes**: Type, Initials, Word, Reorder; **Recite** (beta, admin-enabled) records audio and compares via xAI Grok voice
 - ✅ **Mastery groups**: Learning / Practicing / Mastered from completed practice sessions
 - ✅ **Strict practice mode** (Settings): No auto-reveal after wrong answers; **Next round** hidden until the current round is error-free
 - ✅ **Verse preview**: Hover (desktop) or long-press (mobile) on verse cards for passage text without opening practice

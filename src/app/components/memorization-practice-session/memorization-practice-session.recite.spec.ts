@@ -142,10 +142,13 @@ describe('MemorizationPracticeSessionComponent', () => {
       expect(mockReciteService.transcribeCapturedRecording).toHaveBeenCalledWith(
         expect.objectContaining({
           memorizedItemId: verseItem.id,
-          prompt: expect.any(String),
+          reference: 'John 3:16',
           blob: expect.any(Blob),
           audioSeconds: expect.any(Number),
         })
+      );
+      expect(mockReciteService.transcribeCapturedRecording.mock.calls[0]?.[0]).not.toHaveProperty(
+        'prompt'
       );
     });
 

@@ -13,7 +13,7 @@ rm -f src/app/services/memorization-recite-settings.service.ts
 rm -f src/app/services/memorization-recite-settings.service.spec.ts
 rm -f src/app/lib/memorization/memorizationReciteAlignment.ts
 rm -f src/app/lib/memorization/memorizationReciteAlignment.spec.ts
-rm -f src/app/lib/memorization/isWhisperReciteSupported.ts
+rm -f src/app/lib/memorization/isReciteRecordingSupported.ts
 rm -rf supabase/functions/transcribe-audio
 ```
 
@@ -56,4 +56,4 @@ rg -i recite src/ supabase/   # should return nothing (or only unrelated matches
 
 ## 6. Supabase secrets (optional)
 
-Unset `OPENAI_API_KEY` if no other feature uses it.
+Unset `XAI_API_KEY` if no other feature uses it. `OPENAI_API_KEY` was the previous Recite secret and can be removed once nothing else reads it.

@@ -77,7 +77,7 @@ export function scriptureReferenceVerseCount(reference: string): number | null {
 }
 
 /**
- * Spoken form for Whisper prompts and STT hints — no colon (users say "3 16", not "3:16").
+ * Spoken form for scripture references — no colon (users say "3 16", not "3:16").
  * Example: `2 Timothy 3:16` → `2 Timothy 3 16`.
  */
 export function formatSpokenScriptureReference(reference: string): string {

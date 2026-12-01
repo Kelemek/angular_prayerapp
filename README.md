@@ -37,7 +37,7 @@ Quick links:
 ### 📖 Memorize Scripture
 - **Personal memorization**: Add Bible passages, **Bible Books** lists, or verses from admin-curated **Recommended** categories
 - **Translations**: ESV (Crossway) plus **KJV, NASB, LSB, NIV, NLT, CSB** via API.Bible; **Listen** is ESV-only
-- **Practice modes**: Type, Initials, Word, Reorder, and **Recite** (beta — record and compare via OpenAI Whisper when enabled by admin)
+- **Practice modes**: Type, Initials, Word, Reorder, and **Recite** (beta — record and compare via xAI Grok voice when enabled by admin)
 - **Mastery tracking**: Learning → Practicing → Mastered based on completed practice sessions
 - **Strict mode**: Optional setting disables auto-reveal after wrong answers and requires a perfect round before advancing
 - **Reminders**: Optional hourly memorization nudges (email and/or push), separate from prayer reminders
