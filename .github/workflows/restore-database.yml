@@ -31,11 +31,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22.22.3'
+          node-version: '24.x'
       
       # Isolated install: `npm install` in the repo root also installs prayerapp
-      # deps, including sharp via @capacitor/assets, which has no Node 22
-      # prebuild and fails compiling libvips on ubuntu-latest.
+      # deps, including sharp 0.32.6 via @capacitor/assets, which has no prebuild
+      # for current Node and fails compiling libvips on ubuntu-latest.
       - name: Install restore client libraries
         run: |
           mkdir -p "$RUNNER_TEMP/restore-npm"

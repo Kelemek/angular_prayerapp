@@ -156,7 +156,7 @@ The in-app **Help & Guidance** modal includes **Prayer Encouragement (Pray For)*
 | **Hosting** | Vercel (Node 24.x) |
 | **Monitoring** | PostHog (analytics, session replay, web vitals, error tracking) |
 
-**Node versions:** Local and CI use **22.22.3+** ([`.nvmrc`](../.nvmrc)); Vercel uses **`engines.node`: `24.x`** in `package.json`.
+**Node versions:** Local, CI, and Vercel use **24.x** ([`.nvmrc`](../.nvmrc), GitHub Actions, `engines.node` in `package.json`). Angular 22 needs **≥ 24.15.0** on that line.
 
 ---
 

@@ -91,7 +91,7 @@ Quick links:
 ## Getting Started
 
 ### Prerequisites
-- Node.js **22.22.3+** (see [`.nvmrc`](.nvmrc); Vercel production uses **24.x** per `package.json` `engines`)
+- Node.js **24.x** (see [`.nvmrc`](.nvmrc) and `package.json` `engines`; Angular 22 needs **≥ 24.15.0** on this line)
 - npm
 
 ### Installation & Development

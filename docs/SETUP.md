@@ -18,7 +18,7 @@ Complete guide to setting up, configuring, and deploying the Prayer App.
 
 ### Prerequisites
 
-- Node.js **22.22.3+** (Angular 22 minimum; Node 20 is not supported) and npm 9+
+- Node.js **24.x** (see [`.nvmrc`](../.nvmrc); Angular 22 needs **≥ 24.15.0** on this line; Node 20 is not supported) and npm 9+
 - Git
 - Supabase account (free tier available)
 - Microsoft 365 account (for email)
@@ -31,7 +31,7 @@ Complete guide to setting up, configuring, and deploying the Prayer App.
 git clone https://github.com/cp-church/angular_prayerapp.git
 cd angular_prayerapp
 
-# Install dependencies (use Node 22.22.3+ — `nvm use` reads `.nvmrc`; see nvm/fnm if `ng` reports a Node version error)
+# Install dependencies (`nvm use` reads `.nvmrc`, which is Node 24; see nvm/fnm if `ng` reports a Node version error)
 npm install
 
 # Start development server
@@ -537,7 +537,7 @@ AZURE_TENANT_ID=...
 
 #### Step 3: Configure Build
 
-Node.js: use **`24.x`** on Vercel (`engines.node` in [`package.json`](../package.json)). Vercel’s **`22.x`** runtime was **22.22.2**, which is below Angular 22’s minimum (**22.22.3**). Local dev can stay on **22.22.3** via [`.nvmrc`](../.nvmrc).
+Node.js: **`24.x`** for local, CI, and Vercel (`engines.node` in [`package.json`](../package.json), [`.nvmrc`](../.nvmrc), GitHub Actions). Vercel’s old **`22.x`** runtime was **22.22.2**, below Angular 22’s **22.22.3** minimum, so do not set `engines.node` back to `22.x`.
 
 ```bash
 # Build command
