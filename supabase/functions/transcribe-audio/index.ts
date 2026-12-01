@@ -1,4 +1,16 @@
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import {
+  interpretXaiSttResponse,
+  prepareReciteSttUpload,
+  readXaiApiKey,
+  reciteSttEstimatedCostUsd,
+  resolveReciteBilledSeconds,
+  STT_MODEL,
+  STT_RATE_USD_PER_MINUTE,
+  XAI_NOT_CONFIGURED_ERROR,
+  XAI_NOT_CONFIGURED_STATUS,
+  XAI_STT_URL,
+} from './stt.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -7,31 +19,18 @@ const corsHeaders = {
     'authorization, x-client-info, apikey, content-type, x-supabase-client-platform',
 };
 
-const WHISPER_MODEL = 'whisper-1';
-const WHISPER_RATE_USD_PER_MINUTE = 0.006;
 const MAX_BYTES = 10 * 1024 * 1024;
-const RECITE_MAX_AUDIO_SECONDS = 300;
-const BYTES_PER_SECOND_ESTIMATE = 8000;
 
-function estimateAudioSecondsFromBytes(byteSize: number): number {
-  if (byteSize <= 0) return 0;
-  return Math.min(
-    RECITE_MAX_AUDIO_SECONDS,
-    Math.max(1, byteSize / BYTES_PER_SECOND_ESTIMATE)
-  );
-}
-
-function resolveBilledAudioSeconds(clientSeconds: number, byteSize: number): number {
-  const fromFile = estimateAudioSecondsFromBytes(byteSize);
-  const client = Number.isFinite(clientSeconds) ? Math.max(0, clientSeconds) : 0;
-  // Never bill above what the uploaded bytes could contain; client may report a shorter stop.
-  const billable = client > 0 ? Math.min(client, fromFile) : fromFile;
-  return Math.min(RECITE_MAX_AUDIO_SECONDS, billable);
+function jsonResponse(body: unknown, status: number): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
 }
 
 async function isKnownSubscriber(
   adminClient: SupabaseClient,
-  email: string
+  email: string,
 ): Promise<boolean> {
   const { data: subscriber, error } = await adminClient
     .from('email_subscribers')
@@ -50,7 +49,7 @@ async function isKnownSubscriber(
 async function resolveAuthenticatedEmail(
   userClient: SupabaseClient,
   adminClient: SupabaseClient,
-  formUserEmail: FormDataEntryValue | null
+  formUserEmail: FormDataEntryValue | null,
 ): Promise<string | null> {
   const { data: userData } = await userClient.auth.getUser();
   const jwtEmail = userData?.user?.email?.toLowerCase().trim();
@@ -73,41 +72,36 @@ Deno.serve(async (req: Request) => {
   }
 
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse({ error: 'Method not allowed' }, 405);
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  const openaiKey = Deno.env.get('OPENAI_API_KEY');
+  const xaiKey = readXaiApiKey(Deno.env.get('XAI_API_KEY'));
 
   if (!supabaseUrl || !serviceKey) {
-    return new Response(JSON.stringify({ error: 'Server configuration error' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse({ error: 'Server configuration error' }, 500);
   }
 
-  if (!openaiKey) {
-    return new Response(
-      JSON.stringify({ error: 'OpenAI transcription is not configured on the server.' }),
-      { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+  if (!xaiKey) {
+    return jsonResponse(
+      { error: XAI_NOT_CONFIGURED_ERROR },
+      XAI_NOT_CONFIGURED_STATUS,
     );
   }
 
   const authHeader = req.headers.get('Authorization');
   if (!authHeader?.startsWith('Bearer ')) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-      status: 401,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse({ error: 'Unauthorized' }, 401);
   }
 
-  const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY') ?? serviceKey, {
-    global: { headers: { Authorization: authHeader } },
-  });
+  const userClient = createClient(
+    supabaseUrl,
+    Deno.env.get('SUPABASE_ANON_KEY') ?? serviceKey,
+    {
+      global: { headers: { Authorization: authHeader } },
+    },
+  );
   const adminClient = createClient(supabaseUrl, serviceKey);
 
   try {
@@ -115,38 +109,30 @@ Deno.serve(async (req: Request) => {
     const userEmail = await resolveAuthenticatedEmail(
       userClient,
       adminClient,
-      form.get('user_email')
+      form.get('user_email'),
     );
     if (!userEmail) {
-      return new Response(
-        JSON.stringify({
-          error: 'Sign in to use Recite mode.',
-        }),
-        {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
-      );
+      return jsonResponse({ error: 'Sign in to use Recite mode.' }, 401);
     }
 
     const audio = form.get('audio');
-    const prompt = String(form.get('prompt') ?? '').trim();
+    const reference = String(form.get('reference') ?? '');
+    // Older native apps send `prompt` instead of `reference`. It is never forwarded upstream.
+    const legacyPrompt = String(form.get('prompt') ?? '');
     const memorizedItemId = String(form.get('memorized_item_id') ?? '').trim() || null;
     const audioSecondsRaw = Number(form.get('audio_seconds'));
     const clientAudioSeconds = Number.isFinite(audioSecondsRaw) ? Math.max(0, audioSecondsRaw) : 0;
 
     if (!(audio instanceof File)) {
-      return new Response(JSON.stringify({ error: 'audio file is required' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ error: 'audio file is required' }, 400);
+    }
+
+    if (audio.size === 0) {
+      return jsonResponse({ error: 'No audio recorded. Try again.' }, 400);
     }
 
     if (audio.size > MAX_BYTES) {
-      return new Response(JSON.stringify({ error: 'Audio file too large' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ error: 'Audio file too large' }, 400);
     }
 
     const { data: settings, error: settingsError } = await adminClient
@@ -157,53 +143,52 @@ Deno.serve(async (req: Request) => {
 
     if (settingsError) {
       console.error('admin_settings read failed:', settingsError);
-      return new Response(JSON.stringify({ error: 'Could not verify recite settings' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ error: 'Could not verify recite settings' }, 500);
     }
 
     if (!settings?.memorization_recite_enabled) {
-      return new Response(JSON.stringify({ error: 'Recite mode is not enabled' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ error: 'Recite mode is not enabled' }, 403);
     }
 
-    const openaiForm = new FormData();
-    openaiForm.append('file', audio, audio.name || 'recording.webm');
-    openaiForm.append('model', WHISPER_MODEL);
-    openaiForm.append('language', 'en');
-    openaiForm.append('temperature', '0');
-    if (prompt) {
-      openaiForm.append('prompt', prompt.slice(0, 800));
-    }
-
-    const openaiRes = await fetch('https://api.openai.com/v1/audio/transcriptions', {
+    const upstream = prepareReciteSttUpload({ audio, reference, legacyPrompt });
+    const xaiRes = await fetch(XAI_STT_URL, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${openaiKey}` },
-      body: openaiForm,
+      headers: { Authorization: `Bearer ${xaiKey}` },
+      body: upstream,
     });
 
-    const openaiPayload = await openaiRes.json();
-    if (!openaiRes.ok) {
-      console.error('OpenAI transcription failed:', openaiPayload);
-      return new Response(
-        JSON.stringify({ error: 'Transcription failed', details: openaiPayload?.error?.message }),
-        { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    const raw = await xaiRes.text();
+    const outcome = interpretXaiSttResponse(xaiRes.ok, raw);
+    if (outcome.ok === false) {
+      if (outcome.status === 502) {
+        console.error('xAI transcription failed', {
+          status: xaiRes.status,
+          details: outcome.details,
+        });
+      }
+      return jsonResponse(
+        outcome.details
+          ? { error: outcome.error, details: outcome.details }
+          : { error: outcome.error },
+        outcome.status,
       );
     }
 
-    const transcript = String(openaiPayload?.text ?? '').trim();
-    const billedAudioSeconds = resolveBilledAudioSeconds(clientAudioSeconds, audio.size);
-    const estimatedCost = (billedAudioSeconds / 60) * WHISPER_RATE_USD_PER_MINUTE;
+    const billedAudioSeconds = resolveReciteBilledSeconds(
+      outcome.xaiDurationSeconds,
+      clientAudioSeconds,
+      audio.size,
+    );
+    const estimatedCost = reciteSttEstimatedCostUsd(billedAudioSeconds);
 
-    const { error: insertError } = await adminClient.from('memorization_recite_usage').insert({
+    const { error: insertError } = await adminClient.from(
+      'memorization_recite_usage',
+    ).insert({
       user_email: userEmail,
       memorized_item_id: memorizedItemId,
       audio_seconds: billedAudioSeconds,
-      model: WHISPER_MODEL,
-      rate_usd_per_minute: WHISPER_RATE_USD_PER_MINUTE,
+      model: STT_MODEL,
+      rate_usd_per_minute: STT_RATE_USD_PER_MINUTE,
       estimated_cost_usd: estimatedCost,
     });
 
@@ -211,15 +196,9 @@ Deno.serve(async (req: Request) => {
       console.error('usage insert failed:', insertError);
     }
 
-    return new Response(JSON.stringify({ transcript }), {
-      status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse({ transcript: outcome.transcript }, 200);
   } catch (err) {
     console.error('transcribe-audio error:', err);
-    return new Response(JSON.stringify({ error: 'Failed to transcribe audio' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return jsonResponse({ error: 'Failed to transcribe audio' }, 500);
   }
 });

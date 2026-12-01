@@ -5,7 +5,7 @@ import {
   computeReciteModeVisible,
   isReciteSupportedScriptureReference,
 } from './integration';
-import * as whisperSupport from '../lib/memorization/isWhisperReciteSupported';
+import * as reciteSupport from '../lib/memorization/isReciteRecordingSupported';
 
 const baseOptions = {
   settingsLoaded: true,
@@ -35,14 +35,14 @@ describe('computeReciteModeVisible', () => {
     vi.restoreAllMocks();
   });
 
-  it('returns false when the browser cannot record for Whisper', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(false);
+  it('returns false when the browser cannot record', () => {
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(false);
 
     expect(computeReciteModeVisible(baseOptions)).toBe(false);
   });
 
   it('returns true when settings and browser support pass', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(true);
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(true);
 
     expect(computeReciteModeVisible(baseOptions)).toBe(true);
     expect(
@@ -59,8 +59,8 @@ describe('computeReciteModeAvailable', () => {
     vi.restoreAllMocks();
   });
 
-  it('returns false when the browser cannot record for Whisper', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(false);
+  it('returns false when the browser cannot record', () => {
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(false);
 
     expect(
       computeReciteModeAvailable({
@@ -71,7 +71,7 @@ describe('computeReciteModeAvailable', () => {
   });
 
   it('returns true when settings, reference, and browser support all pass', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(true);
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(true);
 
     expect(
       computeReciteModeAvailable({
@@ -82,7 +82,7 @@ describe('computeReciteModeAvailable', () => {
   });
 
   it('returns true for short multi-verse references within the limit', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(true);
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(true);
 
     expect(
       computeReciteModeAvailable({
@@ -93,7 +93,7 @@ describe('computeReciteModeAvailable', () => {
   });
 
   it('returns false for references over the verse limit while visible remains true', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(true);
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(true);
 
     expect(computeReciteModeVisible(baseOptions)).toBe(true);
     expect(
@@ -105,7 +105,7 @@ describe('computeReciteModeAvailable', () => {
   });
 
   it('returns true for bible books items without a verse reference', () => {
-    vi.spyOn(whisperSupport, 'isWhisperReciteSupported').mockReturnValue(true);
+    vi.spyOn(reciteSupport, 'isReciteRecordingSupported').mockReturnValue(true);
 
     expect(
       computeReciteModeAvailable({

@@ -79,7 +79,7 @@ import { MemorizationReciteSettingsService } from '../../services/memorization-r
           } @else {
             <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">
               Let users record a verse from memory and get word-by-word accuracy feedback
-              using OpenAI Whisper transcription.
+              using xAI Grok voice transcription.
             </p>
 
             <form (ngSubmit)="submitSettings()" class="space-y-6">
@@ -100,7 +100,7 @@ import { MemorizationReciteSettingsService } from '../../services/memorization-r
                   <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
                     Shows Recite in memorization practice for passages up to 5 verses and Bible Books items.
                     Requires
-                    <code class="text-xs">OPENAI_API_KEY</code> on the server.
+                    <code class="text-xs">XAI_API_KEY</code> on the server.
                   </p>
                 </div>
               </label>

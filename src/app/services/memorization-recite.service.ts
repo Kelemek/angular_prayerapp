@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { UserSessionService } from './user-session.service';
-import { isWhisperReciteSupported } from '../lib/memorization/isWhisperReciteSupported';
+import { isReciteRecordingSupported } from '../lib/memorization/isReciteRecordingSupported';
 
 export const RECITE_MAX_DURATION_MS = 5 * 60 * 1000;
 export const RECITE_MIN_DURATION_MS = 1000;
@@ -41,7 +41,7 @@ export class MemorizationReciteService {
   ) {}
 
   async startRecording(callbacks?: ReciteRecordingCallbacks): Promise<void> {
-    if (!isWhisperReciteSupported()) {
+    if (!isReciteRecordingSupported()) {
       throw new Error('Recording is not supported in this browser. Use HTTPS or try another browser.');
     }
     const startToken = ++this.recordingStartToken;
@@ -97,14 +97,14 @@ export class MemorizationReciteService {
     blob: Blob;
     audioSeconds: number;
     memorizedItemId?: string;
-    prompt?: string;
+    reference?: string;
   }): Promise<string> {
-    return this.transcribeWhisper(params);
+    return this.transcribeRecite(params);
   }
 
   async stopAndTranscribe(params: {
     memorizedItemId?: string;
-    prompt?: string;
+    reference?: string;
   }): Promise<string> {
     if (this.stopInFlight) {
       return this.stopInFlight;
@@ -116,7 +116,7 @@ export class MemorizationReciteService {
         blob: captured.blob,
         audioSeconds: captured.audioSeconds,
         memorizedItemId: params.memorizedItemId,
-        prompt: params.prompt,
+        reference: params.reference,
       });
     })().finally(() => {
       this.stopInFlight = null;
@@ -174,10 +174,10 @@ export class MemorizationReciteService {
     return { blob, audioSeconds };
   }
 
-  private async transcribeWhisper(params: {
+  private async transcribeRecite(params: {
     blob: Blob;
     memorizedItemId?: string;
-    prompt?: string;
+    reference?: string;
     audioSeconds: number;
   }): Promise<string> {
     const apikey = this.supabase.getSupabaseKey();
@@ -197,7 +197,7 @@ export class MemorizationReciteService {
     const bearerToken = useMfaAuth ? null : session.data.session?.access_token ?? null;
 
     const form = new FormData();
-    form.append('audio', params.blob, this.whisperUploadFilename(params.blob));
+    form.append('audio', params.blob, this.reciteUploadFilename(params.blob));
     form.append('audio_seconds', String(params.audioSeconds));
     if (userEmail) {
       form.append('user_email', userEmail);
@@ -205,8 +205,9 @@ export class MemorizationReciteService {
     if (params.memorizedItemId) {
       form.append('memorized_item_id', params.memorizedItemId);
     }
-    if (params.prompt) {
-      form.append('prompt', params.prompt);
+    const reference = params.reference?.trim();
+    if (reference) {
+      form.append('reference', reference);
     }
 
     this.transcribeAbort = new AbortController();
@@ -270,7 +271,7 @@ export class MemorizationReciteService {
     return undefined;
   }
 
-  private whisperUploadFilename(blob: Blob): string {
+  private reciteUploadFilename(blob: Blob): string {
     const type = blob.type.toLowerCase();
     if (type.includes('mp4') || type.includes('m4a')) return 'recording.m4a';
     if (type.includes('mpeg') || type.includes('mp3')) return 'recording.mp3';

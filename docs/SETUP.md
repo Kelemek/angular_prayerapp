@@ -448,9 +448,9 @@ supabase functions deploy submit-feedback --project-ref jcdhajfqtzipltvfslhu
 
 Production web/native builds use [`environment.prod.ts`](../src/environments/environment.prod.ts) with `inAppFeedbackEnabled: true` once `submit-feedback` and `NOTION_TOKEN` are on the production Supabase project. Set the flag to `false` and ship if you need to hide **Send Feedback** without redeploying the function.
 
-### OpenAI API (Memorize Recite mode)
+### xAI speech-to-text (Memorize Recite mode)
 
-Recite mode uses server-side **Whisper** transcription. Apply migration [`20260721120000_memorization_recite_mode.sql`](../supabase/migrations/20260721120000_memorization_recite_mode.sql) (includes `is_admin` fix, usage ledger, and admin usage RPC). The SQL is **idempotent** (`IF NOT EXISTS`, `CREATE OR REPLACE`, `DROP … IF EXISTS`).
+Recite mode uses server-side **xAI** speech-to-text (`POST https://api.x.ai/v1/stt`, model `grok-voice-transcribe-2.0`, about $0.10 per hour). Apply migration [`20260721120000_memorization_recite_mode.sql`](../supabase/migrations/20260721120000_memorization_recite_mode.sql) (includes `is_admin` fix, usage ledger, and admin usage RPC) if it is not already applied. There is no new migration for this provider change. Historical `whisper-1` rows in `memorization_recite_usage` stay as they are. The SQL is **idempotent** (`IF NOT EXISTS`, `CREATE OR REPLACE`, `DROP … IF EXISTS`).
 
 **Already applied?** `supabase db push` skips migrations recorded in `schema_migrations`. To upgrade an older deploy (e.g. RPC still required `mfa_session_start`), re-run the file manually:
 
@@ -465,9 +465,12 @@ If production briefly had a separate `20260721130000_recite_subscriber_mfa_auth`
 Then:
 
 ```bash
-supabase secrets set OPENAI_API_KEY=your_openai_project_api_key
-./scripts/deploy-functions.sh transcribe-audio
+# The function returns 503 until this secret exists. Do not put the key in git.
+# Set it on TEST (jcdhajfqtzipltvfslhu) and, after that deploy is confirmed, on production (eqiafsygvfaifhoaewxi).
+supabase secrets set XAI_API_KEY=your_xai_api_key --project-ref jcdhajfqtzipltvfslhu
 ```
+
+`OPENAI_API_KEY` is no longer read by `transcribe-audio`. Leave it until Recite is confirmed on production, then remove it from both projects.
 
 ### Personal prayer Pray For
 
@@ -491,7 +494,7 @@ Or paste the file into the Supabase SQL editor.
 
 ---
 
-Enable the feature under **Admin → Settings → Content → Memorization Recite Mode**. **`OPENAI_API_KEY`** powers Whisper transcription (`transcribe-audio`). Check OpenAI spend on the [OpenAI usage dashboard](https://platform.openai.com/usage). App-tracked usage (attempts, minutes, estimated cost) is stored in `memorization_recite_usage` without the admin secrets.
+Enable the feature under **Admin → Settings → Content → Memorization Recite Mode**. **`XAI_API_KEY`** powers xAI Grok voice transcription (`transcribe-audio`). The GitHub Integration deploys the function code and does not set this secret. App-tracked usage (attempts, minutes, estimated cost) is stored in `memorization_recite_usage` without the admin secrets. New rows use model `grok-voice-transcribe-2.0` and `rate_usd_per_minute` `0.001667`. Empty transcripts return HTTP 422 and do not write a usage row.
 
 ---
 
