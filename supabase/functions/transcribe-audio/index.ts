@@ -1,4 +1,5 @@
-import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import { resolveAuthenticatedEmail } from './auth-email.ts';
 import {
   interpretXaiSttResponse,
   prepareReciteSttUpload,
@@ -26,44 +27,6 @@ function jsonResponse(body: unknown, status: number): Response {
     status,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
-}
-
-async function isKnownSubscriber(
-  adminClient: SupabaseClient,
-  email: string,
-): Promise<boolean> {
-  const { data: subscriber, error } = await adminClient
-    .from('email_subscribers')
-    .select('email')
-    .eq('email', email)
-    .maybeSingle();
-
-  if (error) {
-    console.error('email_subscribers lookup failed:', error);
-    return false;
-  }
-
-  return !!subscriber;
-}
-
-async function resolveAuthenticatedEmail(
-  userClient: SupabaseClient,
-  adminClient: SupabaseClient,
-  formUserEmail: FormDataEntryValue | null,
-): Promise<string | null> {
-  const { data: userData } = await userClient.auth.getUser();
-  const jwtEmail = userData?.user?.email?.toLowerCase().trim();
-  if (jwtEmail) {
-    if (!(await isKnownSubscriber(adminClient, jwtEmail))) return null;
-    return jwtEmail;
-  }
-
-  const email = String(formUserEmail ?? '').trim().toLowerCase();
-  if (!email || !email.includes('@')) return null;
-
-  if (!(await isKnownSubscriber(adminClient, email))) return null;
-
-  return email;
 }
 
 Deno.serve(async (req: Request) => {
@@ -94,6 +57,7 @@ Deno.serve(async (req: Request) => {
   if (!authHeader?.startsWith('Bearer ')) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }
+  const bearerToken = authHeader.slice('Bearer '.length).trim();
 
   const userClient = createClient(
     supabaseUrl,
@@ -110,6 +74,7 @@ Deno.serve(async (req: Request) => {
       userClient,
       adminClient,
       form.get('user_email'),
+      bearerToken,
     );
     if (!userEmail) {
       return jsonResponse({ error: 'Sign in to use Recite mode.' }, 401);

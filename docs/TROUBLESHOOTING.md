@@ -454,6 +454,12 @@ supabase functions deploy send-notification --no-verify-jwt
 }
 ```
 
+### Recite Auth log `403 bad_jwt: missing sub claim`
+
+**Cause**: `transcribe-audio` called `auth.getUser()` on every request. MFA and email-code clients send the anon key as `Authorization: Bearer`, and that JWT has no `sub`.
+
+**Current behavior**: The function decodes the payload without verifying it and calls `getUser()` only when `sub` is a non-empty string ([`auth-email.ts`](../supabase/functions/transcribe-audio/auth-email.ts)). Other requests use the `user_email` subscriber check. A user access token still goes through `getUser()`.
+
 ### Function Not Found (404)
 
 **Cause**: Function not deployed or wrong URL
