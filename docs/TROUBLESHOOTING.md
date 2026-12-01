@@ -646,7 +646,7 @@ In Xcode: **Product → Clean Build Folder**, **File → Packages → Reset Pack
 **Error**: Build succeeds locally but fails on hosting
 
 **Solutions**:
-1. Match Node versions — Angular 22 needs **22.22.3+** locally/CI ([`.nvmrc`](../.nvmrc)) or **24.15+** on Vercel. Do **not** use `engines.node: "22.x"` on Vercel: their `22.x` was **22.22.2**, which fails `ng build`. Use:
+1. Match Node versions. Local, CI, and Vercel all use **24.x** ([`.nvmrc`](../.nvmrc), workflow `node-version`, `engines.node`). Angular 22 needs **≥ 24.15.0** on that line. Do **not** use `engines.node: "22.x"` on Vercel: their `22.x` was **22.22.2**, which fails `ng build`. Use:
 ```json
 "engines": {
   "node": "24.x"
@@ -660,9 +660,9 @@ In Xcode: **Product → Clean Build Folder**, **File → Packages → Reset Pack
 
 ### Daily database backup fails on `sharp` / `vips/vips8`
 
-**Error**: GitHub Action **Daily Database Backup (API Method)** fails during `npm install` with `sharp: … No prebuilt binaries found` and `fatal error: vips/vips8: No such file or directory`, often with `EBADENGINE` that `prayerapp` wants Node `24.x` while the runner is `22.22.3`.
+**Error**: GitHub Action **Daily Database Backup (API Method)** fails during `npm install` with `sharp: … No prebuilt binaries found` and `fatal error: vips/vips8: No such file or directory`. On the old Node 22 runner this also showed `EBADENGINE` because `prayerapp` wants Node `24.x`.
 
-**Cause**: `npm install @supabase/supabase-js ws` in the repo root also installs the full app, including `sharp` from `@capacitor/assets`. That native module has no Node 22 prebuild on the runner, so the compile step fails.
+**Cause**: `npm install @supabase/supabase-js ws` in the repo root also installs the full app, including `sharp` 0.32.6 from `@capacitor/assets`. That native module has no prebuild for current Node on the runner, so the compile step fails.
 
 **Solution**: Backup and restore workflows install those two packages in `$RUNNER_TEMP` and symlink `node_modules` into the workspace ([`.github/workflows/backup-database-api.yml`](../.github/workflows/backup-database-api.yml), [`.github/workflows/restore-database.yml`](../.github/workflows/restore-database.yml)). Do not run a full `npm install` / `npm ci` in those jobs.
 
