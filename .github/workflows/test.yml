@@ -41,11 +41,11 @@ jobs:
         with:
           deno-version: v2.9.8
 
-      - name: Edge Function Deno tests (frozen lockfile)
+      - name: Edge Function Deno tests (pinned versions; esm.sh hash refresh)
         if: matrix.os == 'ubuntu-latest'
         run: npm run test:deno
 
-      - name: Edge Function lockfile (frozen cache per entry)
+      - name: Edge Function lockfile (pinned versions per entry)
         if: matrix.os == 'ubuntu-latest'
         run: npm run check:deno-edge-lock
 

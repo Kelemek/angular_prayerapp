@@ -730,9 +730,11 @@ npm run test:ui
 # Run specific test file
 npm test -- src/app/services/prayer.service.spec.ts
 
-# Edge function tests. Deno 2.5.6 writes supabase/functions/deno.lock unless --frozen.
-# --lock-write is not a flag in this Deno. npm run test:deno is the frozen check.
+# Edge Function Deno tests (CI refreshes esm.sh integrity hashes; version pins stay frozen).
 npm run test:deno
+
+# Verify every Edge Function index.ts resolves against deno.lock version pins.
+npm run check:deno-edge-lock
 
 # Run tests matching pattern
 npm test -- --grep "should load prayers"

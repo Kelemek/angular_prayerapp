@@ -1,49 +1,59 @@
 #!/usr/bin/env node
 /**
  * Ensure every Edge Function entry resolves against supabase/functions/deno.lock
- * without drift (same constraint as Supabase GitHub Integration bundling).
+ * version pins without drift. esm.sh may rebuild the same @version with new bytes;
+ * refresh esm.sh integrity via Deno at check time (Supabase Integration bundles
+ * without a frozen lock in production).
  */
 import { execFileSync } from 'child_process';
-import { existsSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
+import {
+  listEdgeFunctionIndexFiles,
+  resolveDeno,
+  writeEffectiveDenoLock,
+} from './deno-lock-esm-refresh.mjs';
 
-const functionsRoot = join(process.cwd(), 'supabase/functions');
 const config = join(process.cwd(), 'supabase/functions/deno.json');
 const lock = join(process.cwd(), 'supabase/functions/deno.lock');
-
-function resolveDeno() {
-  const homeBin = join(process.env.HOME ?? '', '.deno', 'bin', 'deno');
-  if (existsSync(homeBin)) return homeBin;
-  return 'deno';
-}
-
 const deno = resolveDeno();
-const indexFiles = readdirSync(functionsRoot)
-  .map((name) => join(functionsRoot, name, 'index.ts'))
-  .filter((path) => {
-    try {
-      return statSync(path).isFile();
-    } catch {
-      return false;
-    }
-  })
-  .sort();
+const indexFiles = listEdgeFunctionIndexFiles();
 
 if (indexFiles.length === 0) {
   console.error('No supabase/functions/*/index.ts entry points found.');
   process.exit(1);
 }
 
-console.log(`Checking ${indexFiles.length} Edge Functions with frozen deno.lock\n`);
+const { effectiveLockPath, refreshedUrls } = writeEffectiveDenoLock({
+  lockPath: lock,
+  configPath: config,
+  deno,
+  entryFiles: indexFiles,
+});
+
+if (refreshedUrls.length > 0) {
+  console.log(
+    `Refreshed ${refreshedUrls.length} esm.sh integrity hash(es) for lock check (byte drift tolerated).`,
+  );
+  if (refreshedUrls.length <= 5) {
+    for (const url of refreshedUrls) {
+      console.log(`  • ${url}`);
+    }
+  }
+  console.log('');
+}
+
+console.log(
+  `Checking ${indexFiles.length} Edge Functions with frozen version pins (effective lock)\n`,
+);
 
 for (const entry of indexFiles) {
   const rel = entry.replace(`${process.cwd()}/`, '');
-  console.log(`▶ deno cache --frozen ${rel}`);
+  console.log(`▶ deno cache --frozen-lockfile ${rel}`);
   execFileSync(
     deno,
-    ['cache', `--config=${config}`, `--lock=${lock}`, '--frozen', entry],
+    ['cache', `--config=${config}`, `--lock=${effectiveLockPath}`, '--frozen-lockfile', entry],
     { stdio: 'inherit', env: process.env },
   );
 }
 
-console.log('\n✓ All Edge Function entry points match the frozen lockfile.');
+console.log('\n✓ All Edge Function entry points match committed version pins.');
