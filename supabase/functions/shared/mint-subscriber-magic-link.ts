@@ -1,4 +1,4 @@
-import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import type { SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
 
 export type MintSubscriberMagicLinkResult =
   | { ok: true; hashed_token: string; email: string }

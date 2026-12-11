@@ -35,6 +35,20 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: npm run lint
 
+      - name: Set up Deno
+        if: matrix.os == 'ubuntu-latest'
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.8
+
+      - name: Edge Function Deno tests (frozen lockfile)
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run test:deno
+
+      - name: Edge Function lockfile (frozen cache per entry)
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run check:deno-edge-lock
+
       - name: Run tests (with coverage on Ubuntu)
         if: matrix.os == 'ubuntu-latest'
         run: npm run test:coverage
