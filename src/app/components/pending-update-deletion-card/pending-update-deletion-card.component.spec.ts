@@ -253,24 +253,6 @@ describe('PendingUpdateDeletionCardComponent', () => {
       });
     });
 
-    it.skip('should show Approving text and disable button while approving (skipped - change detection issue)', async () => {
-      const { fixture } = await render(PendingUpdateDeletionCardComponent, {
-        componentProperties: {
-          deletionRequest: mockDeletionRequest
-        }
-      });
-
-      // Manually set isApproving and trigger change detection
-      fixture.componentInstance.isApproving = true;
-      fixture.componentRef.changeDetectorRef.detectChanges();
-      await fixture.whenStable();
-
-      // The button text should change (with regex to handle whitespace)
-      const button = fixture.nativeElement.querySelector('button');
-      expect(button?.textContent).toMatch(/Approving.../);
-      expect(button?.hasAttribute('disabled')).toBe(true);
-    });
-
     it('should hide approve button when showing denial form', async () => {
       const user = userEvent.setup();
 

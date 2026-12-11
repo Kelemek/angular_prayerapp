@@ -1,6 +1,6 @@
 import type { PrayerRequest } from './prayer-types';
 
-export function sortPrayersByLatestActivity(prayers: PrayerRequest[]): PrayerRequest[] {
+function sortPrayersByLatestActivity(prayers: PrayerRequest[]): PrayerRequest[] {
   return prayers
     .map((prayer) => ({
       prayer,

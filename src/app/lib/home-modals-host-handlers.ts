@@ -1,4 +1,3 @@
-import type { PrayerRequest, PrayerUpdate } from "../services/prayer.service";
 import type { HelpSection } from "../types/help-content";
 import type {
   BibleTranslation,
@@ -47,6 +46,3 @@ export interface HomeModalsHostHandlers {
   confirmVerseMemorizationTranslation(translation: BibleTranslation): void;
   cancelVerseMemorizationTranslation(): void;
 }
-
-export type HomeModalsHostEditingPrayer = PrayerRequest | null;
-export type HomeModalsHostEditingUpdate = PrayerUpdate | null;

@@ -40,7 +40,7 @@ export interface MemorizationPracticeSessionRecord {
   completed: boolean;
 }
 
-export type MemorizationInProgressPhase =
+type MemorizationInProgressPhase =
   | { kind: 'betweenRounds'; completedRoundIndex: number }
   | { kind: 'inRound'; roundIndex: number };
 
@@ -71,7 +71,7 @@ export type MemorizationInProgressSavePayload = Omit<
   'updatedAt'
 >;
 
-export type MemorizationItemKind = 'verse' | 'bibleBooks';
+type MemorizationItemKind = 'verse' | 'bibleBooks';
 
 export type BibleBooksMemorizationScope = 'all' | 'ot' | 'nt';
 

@@ -16,25 +16,6 @@ export function masteryTierFromCompletedCount(completedCount: number): MasteryTi
   return 2;
 }
 
-export function masteryLevelLabel(tier: MasteryTier): string {
-  switch (tier) {
-    case 0:
-      return 'Learning';
-    case 1:
-      return 'Practicing';
-    case 2:
-      return 'Mastered';
-    default: {
-      const _exhaustive: never = tier;
-      return _exhaustive;
-    }
-  }
-}
-
-export function kindLabelForMemorizedItem(kind: 'verse' | 'bibleBooks'): string {
-  return kind === 'bibleBooks' ? 'Bible books' : 'Verse';
-}
-
 function compareCandidates(
   a: MemorizationSpotlightCandidate,
   b: MemorizationSpotlightCandidate

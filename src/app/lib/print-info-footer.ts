@@ -67,7 +67,7 @@ export function buildPrintInfoFooterHtml(qrSrc: string): string {
   </div>`;
 }
 
-export function getGlobalFetch(): typeof fetch | undefined {
+function getGlobalFetch(): typeof fetch | undefined {
   if (typeof window !== 'undefined' && typeof window.fetch === 'function') {
     return window.fetch.bind(window);
   }

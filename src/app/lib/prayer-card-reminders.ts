@@ -5,7 +5,7 @@ import {
   type PrayerItemReminder,
 } from '../types/prayer-item-reminder';
 
-export async function loadPrayerCardItemReminders(
+async function loadPrayerCardItemReminders(
   prayerItemReminderService: PrayerItemReminderService
 ): Promise<PrayerItemReminder[]> {
   try {

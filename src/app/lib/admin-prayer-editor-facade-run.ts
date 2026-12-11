@@ -36,7 +36,7 @@ export interface PrayerEditorFacadeErrorTarget {
   sectionExpanded: boolean;
 }
 
-export interface PrayerEditorFacadeDepsHost {
+interface PrayerEditorFacadeDepsHost {
   supabaseService: SupabaseService;
   toast: ToastService;
   prayerService: PrayerService;
@@ -130,7 +130,7 @@ export async function runPrayerEditorFacadeSearch(
   }
 }
 
-export function buildPrayerEditorFacadeSaveRunnerCallbacks(
+function buildPrayerEditorFacadeSaveRunnerCallbacks(
   deps: PrayerEditorFacadeDepsHost,
   target: PrayerEditorFacadeErrorTarget,
 ): {
@@ -153,7 +153,7 @@ export function buildPrayerEditorFacadeSaveRunnerCallbacks(
   };
 }
 
-export function buildPrayerEditorFacadeSaveOutcomeCallbacks(
+function buildPrayerEditorFacadeSaveOutcomeCallbacks(
   deps: PrayerEditorFacadeDepsHost,
   loadPageData: () => void,
 ): {

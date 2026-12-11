@@ -1,7 +1,7 @@
 import { isMemberPrayerId } from './prayer-card-kind';
 import { isCurrentUserPrayerRequester } from './prayer-card-user-context';
 
-export type PrayerCardPolicy = 'everyone' | 'original-requestor' | 'admin-only';
+type PrayerCardPolicy = 'everyone' | 'original-requestor' | 'admin-only';
 
 export interface PrayerCardPermissionContext {
   prayerId: string;

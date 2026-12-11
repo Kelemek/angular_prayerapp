@@ -1,27 +1,23 @@
 import { fromEvent, type Subscription } from 'rxjs';
 import type { PrayerRequest } from './prayer-types';
 
-export const PRAYER_SERVICE_INACTIVITY_ACTIVITY_EVENTS = [
+const PRAYER_SERVICE_INACTIVITY_ACTIVITY_EVENTS = [
   'mousedown',
   'keydown',
   'touchstart',
   'scroll',
 ] as const;
 
-export const PRAYER_APP_BECAME_VISIBLE_EVENT = 'app-became-visible';
+const PRAYER_APP_BECAME_VISIBLE_EVENT = 'app-became-visible';
 
-export const PRAYER_SERVICE_INACTIVITY_DETECTED_LOG =
+const PRAYER_SERVICE_INACTIVITY_DETECTED_LOG =
   '[PrayerService] Inactivity detected, next activity will trigger refresh';
 
-export function shouldSchedulePrayerResumeRefresh(): boolean {
+function shouldSchedulePrayerResumeRefresh(): boolean {
   return !document.hidden;
 }
 
-export function isPrayerAppDocumentVisible(): boolean {
-  return document.visibilityState === 'visible';
-}
-
-export function registerPrayerAppBecameVisibleListener(onVisible: () => void): void {
+function registerPrayerAppBecameVisibleListener(onVisible: () => void): void {
   window.addEventListener(PRAYER_APP_BECAME_VISIBLE_EVENT, () => {
     if (shouldSchedulePrayerResumeRefresh()) {
       onVisible();

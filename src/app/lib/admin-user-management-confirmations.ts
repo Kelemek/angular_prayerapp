@@ -6,7 +6,7 @@ export interface AdminUserConfirmationDialogState {
   isDangerous: boolean;
 }
 
-export type AdminUserConfirmationKind =
+type AdminUserConfirmationKind =
   | 'toggleReceiveEmails'
   | 'toggleReceivePush'
   | 'removeAdmin';

@@ -30,13 +30,13 @@ import {
   tokenizeReciteTranscript,
 } from './memorization-recite-tokenize';
 
-export type AlignTypableSubsequenceResult = {
+type AlignTypableSubsequenceResult = {
   results: ReciteAlignmentResult[];
   spokenAssignments: Array<{ spokenIndex: number; text: string; status: 'correct' | 'wrong' }>;
   finalSpokenIdx: number;
 };
 
-export function alignTypableSubsequence(
+function alignTypableSubsequence(
   tokens: MemorizationToken[],
   typableIndices: number[],
   spoken: string[],

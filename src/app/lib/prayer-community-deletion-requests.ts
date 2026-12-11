@@ -1,4 +1,4 @@
-export function buildDeletionRequesterName(firstName: string, lastName: string): string {
+function buildDeletionRequesterName(firstName: string, lastName: string): string {
   return `${firstName} ${lastName}`;
 }
 
@@ -46,13 +46,13 @@ export function buildUpdateDeletionRequestRow(
   };
 }
 
-export function prayerTitleFromDeletionNotifyRow(
+function prayerTitleFromDeletionNotifyRow(
   prayerRow: { title?: string } | null | undefined
 ): string {
   return prayerRow?.title || 'Unknown Prayer';
 }
 
-export function prayerTitleFromUpdateDeletionNotifyRow(
+function prayerTitleFromUpdateDeletionNotifyRow(
   updateRow: { prayers?: { title?: string }; author?: string; content?: string } | null | undefined
 ): { title: string; author?: string; content?: string } {
   return {
@@ -140,7 +140,7 @@ export function updateDeletionAdminNotificationFromRow(
   );
 }
 
-export function dispatchAdminNotificationSafe(
+function dispatchAdminNotificationSafe(
   send: () => Promise<unknown>,
   errorLog: string
 ): void {

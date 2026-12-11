@@ -25,7 +25,7 @@ export type TimeRange = 'week' | 'twoweeks' | 'month' | 'twomonths' | 'year' | '
 export type BookletTimeRange = 'week' | 'twoweeks' | 'month' | 'twomonths';
 
 /** Metadata for booklet prompt fragments: inlined into JSON so the measure script can drop misleading "(continued)" lines when scroll-height packing differs from server weights. */
-export interface BookletPromptPackMeta {
+interface BookletPromptPackMeta {
   typeName: string;
   batchIndex: number;
   batchPrompts: unknown[];

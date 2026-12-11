@@ -34,7 +34,7 @@ const c = sorted[0]?.content;
 return typeof c === 'string' && c.trim().length ? c.trim() : null;
 }
 
-export function estimateBookletCompactUpdatesBlockWeight(updateMarkdown: string): number {
+function estimateBookletCompactUpdatesBlockWeight(updateMarkdown: string): number {
 const m = updateMarkdown ?? '';
 if (!m.length) {
   return PRINT_BOOKLET_COMPACT_UPDATE_BOX_CHROME_CHARS;
@@ -86,7 +86,7 @@ if (compactUpdatesMarkdown && compactUpdatesMarkdown.length > 0) {
 return w;
 }
 
-export function partitionBookletUnitsIntoChunks(units: { html: string; weight: number }[], panelBudget: number, sectionH2Reserve: number, bottomMarginSlack: number): BookletPackUnit[][] {
+function partitionBookletUnitsIntoChunks(units: { html: string; weight: number }[], panelBudget: number, sectionH2Reserve: number, bottomMarginSlack: number): BookletPackUnit[][] {
 const partitions: { html: string; weight: number }[][] = [];
 let idx = 0;
 let pendingHeading = true;
@@ -186,7 +186,7 @@ const out = chunks.filter(c => c.length > 0);
 return out.length ? out : [''];
 }
 
-export function hardSplitBookletMarkdown(text: string, maxChars: number): string[] {
+function hardSplitBookletMarkdown(text: string, maxChars: number): string[] {
 const pieces: string[] = [];
 let rest = text.trim();
 const minChunk = Math.max(200, Math.floor(maxChars * 0.35));

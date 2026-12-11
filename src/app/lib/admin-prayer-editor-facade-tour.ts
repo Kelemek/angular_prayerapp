@@ -6,7 +6,7 @@ import {
   prayerEditorTourExpandSection,
 } from './admin-prayer-editor-tour-actions';
 
-export interface PrayerEditorTourSectionGateHost {
+interface PrayerEditorTourSectionGateHost {
   sectionExpanded: boolean;
   sectionInitialLoadDone: boolean;
 }

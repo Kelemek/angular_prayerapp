@@ -13,7 +13,7 @@ export type PersonalPrayerDisplayOrderUpdate = {
   displayOrder: number;
 };
 
-export const PERSONAL_CATEGORY_SWAP_TEMP_PREFIX = 999;
+const PERSONAL_CATEGORY_SWAP_TEMP_PREFIX = 999;
 
 export function uncategorizedCategoryRange(): CategoryDisplayOrderRange {
   return {
@@ -123,7 +123,7 @@ export function buildPrayerOrderDisplayOrderUpdates(
   });
 }
 
-export function buildDisplayOrderUpdatesWithPrefix(
+function buildDisplayOrderUpdatesWithPrefix(
   prayers: PrayerRequest[],
   prefix: number
 ): PersonalPrayerDisplayOrderUpdate[] {
@@ -163,7 +163,7 @@ export function buildCategorySwapFallbackSteps(
   };
 }
 
-export function filterValidCategoryNames(
+function filterValidCategoryNames(
   orderedCategories: (string | null)[]
 ): string[] {
   return orderedCategories.filter((c) => c !== null && c !== undefined) as string[];
@@ -176,7 +176,7 @@ export function rpcMutationSucceeded(data: unknown): boolean {
   return Boolean((data[0] as { success?: boolean }).success);
 }
 
-export function rpcMutationErrorMessage(data: unknown): string | undefined {
+function rpcMutationErrorMessage(data: unknown): string | undefined {
   if (!data || !Array.isArray(data) || data.length === 0) {
     return undefined;
   }
@@ -340,7 +340,7 @@ export function buildPersonalCategoryRenameDbPayload(
   };
 }
 
-export function isReservedOrExistingCategoryName(
+function isReservedOrExistingCategoryName(
   newName: string,
   existingNames: string[],
   reservedNames: string[] = []

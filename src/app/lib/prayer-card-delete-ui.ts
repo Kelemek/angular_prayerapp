@@ -11,7 +11,7 @@ export interface PrayerCardDeleteUiState {
 
 export type PrayerCardDeleteUiPatch = Partial<PrayerCardDeleteUiState>;
 
-export const PRAYER_CARD_UPDATE_DELETE_CONFIRM = {
+const PRAYER_CARD_UPDATE_DELETE_CONFIRM = {
   title: 'Delete Update',
   message:
     'Are you sure you want to delete this update? This action cannot be undone.',

@@ -5,7 +5,7 @@ export const PRAYER_EDITOR_MAIN_SEARCH_MIN_CHARS = 2;
 export const PRAYER_EDITOR_MAIN_SEARCH_DEBOUNCE_MS = 350;
 export const PRAYER_EDITOR_MAIN_SEARCH_RESULT_LIMIT = 100;
 
-export const PRAYER_EDITOR_LIST_SELECT =
+const PRAYER_EDITOR_LIST_SELECT =
   'id,title,requester,email,status,created_at,denial_reason,description,approval_status,prayer_for,prayer_updates(id,content,author,author_email,created_at,denial_reason,approval_status)';
 
 export function applyPrayerEditorListFilters(

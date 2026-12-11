@@ -2,7 +2,7 @@
 export const HOME_PERSONAL_CATEGORY_DRAG_SCROLL_LOCK_CLASS =
   "home-personal-category-drag-scroll-lock";
 
-export const HOME_PERSONAL_CATEGORY_DRAG_SCROLL_LOCK_SELECTOR =
+const HOME_PERSONAL_CATEGORY_DRAG_SCROLL_LOCK_SELECTOR =
   ".main-page-shell .safe-area-viewport";
 
 export function lockHomePersonalCategoryDragScroll(): HTMLElement | null {

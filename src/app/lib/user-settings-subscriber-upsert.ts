@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export async function fetchEmailSubscriberId(
+async function fetchEmailSubscriberId(
   client: SupabaseClient,
   email: string,
 ): Promise<{ id: string } | null> {

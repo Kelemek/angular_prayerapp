@@ -1,11 +1,5 @@
 import type { PrayerTypeRecord } from '../types/prayer';
 
-export type PrayerTypeRowAction =
-  | { type: 'edit' }
-  | { type: 'delete' }
-  | { type: 'toggleBooklet' }
-  | { type: 'toggleActive' };
-
 export function formatPrayerTypeDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString();
 }

@@ -12,14 +12,14 @@ export interface PrayerEditorSearchRunParams {
   resultLimit: number;
 }
 
-export interface PrayerEditorSearchRunSuccess {
+interface PrayerEditorSearchRunSuccess {
   ok: true;
   allPrayers: PrayerEditorPrayer[];
   totalItems: number;
   currentPage: number;
 }
 
-export interface PrayerEditorSearchRunFailure {
+interface PrayerEditorSearchRunFailure {
   ok: false;
   error: unknown;
 }

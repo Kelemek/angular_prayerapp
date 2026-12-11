@@ -23,10 +23,10 @@ function discoverInfoPreviewResourceDirs(): string[] {
 }
 
 /** Directories searched when resolving external templates for Info preview specs. */
-export const INFO_PREVIEW_COMPONENT_RESOURCE_DIRS: readonly string[] =
+const INFO_PREVIEW_COMPONENT_RESOURCE_DIRS: readonly string[] =
   discoverInfoPreviewResourceDirs();
 
-export function readInfoPreviewComponentResource(
+function readInfoPreviewComponentResource(
   url: string,
   primaryDirs: readonly string[] = []
 ): string {

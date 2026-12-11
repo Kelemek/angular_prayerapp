@@ -27,14 +27,14 @@ export function tablesForManualBackup(tables: string[]): string[] {
   return tables.filter((table) => table !== 'verification_codes');
 }
 
-export type ManualBackupSuccess = {
+type ManualBackupSuccess = {
   ok: true;
   totalRecords: number;
   durationSeconds: number;
   summary: Record<string, number>;
 };
 
-export type ManualBackupFailure = {
+type ManualBackupFailure = {
   ok: false;
   errorMessage: string;
 };

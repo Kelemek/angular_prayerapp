@@ -1,6 +1,6 @@
 /** Maps hourly spotlight internal key (`c:{id}` / `p:{id}` / `g:{id}`) to navigation. */
 
-export function parseHourlySpotlightKey(
+function parseHourlySpotlightKey(
   key: string | null | undefined,
 ): { prefix: 'c' | 'p' | 'g'; id: string } | null {
   if (!key) return null;

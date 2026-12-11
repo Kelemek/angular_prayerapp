@@ -76,7 +76,7 @@ export interface PromptManagerFacadeDeleteHost {
   handleSearch: () => Promise<void>;
 }
 
-export function buildPromptManagerDeleteRunnerCallbacks(
+function buildPromptManagerDeleteRunnerCallbacks(
   host: PromptManagerFacadeDeleteHost,
   toast: ToastService,
   notifySaved: () => void,

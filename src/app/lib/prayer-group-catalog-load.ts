@@ -43,9 +43,3 @@ export function groupPrayerUpdatesByPrayerId(
   return map;
 }
 
-export function publishGroupPrayerCatalogSnapshot(
-  snapshot: GroupPrayerCatalogSnapshot,
-  publish: (snapshot: GroupPrayerCatalogSnapshot) => void,
-): void {
-  publish(snapshot);
-}

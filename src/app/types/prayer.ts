@@ -80,23 +80,6 @@ export interface UpdateDeletionRequest {
   updated_at: string;
 }
 
-export interface StatusChangeRequest {
-  id: string;
-  prayer_id: string;
-  requested_status: PrayerStatus;
-  reason?: string | null;
-  requested_by: string;
-  requested_email?: string | null;
-  approval_status: 'pending' | 'approved' | 'denied';
-  reviewed_by?: string | null;
-  reviewed_at?: string | null;
-  denial_reason?: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-
-
 export const PrayerStatus = {
   CURRENT: 'current',
   ANSWERED: 'answered',
@@ -105,7 +88,7 @@ export const PrayerStatus = {
 
 export type PrayerStatus = typeof PrayerStatus[keyof typeof PrayerStatus];
 
-export type PrayerContentKind = 'standard' | 'verse_memorization';
+type PrayerContentKind = 'standard' | 'verse_memorization';
 
 // Permission levels for user actions
 export type AllowanceLevel = 'everyone' | 'admin-only' | 'original-requestor';
@@ -150,43 +133,4 @@ export interface PrayerPrompt {
   updated_at: string;
   /** Per-user Pray For tally for the current viewer (not shared). */
   prayed_for_count?: number;
-}
-
-export interface PrayerFilters {
-  status?: PrayerStatus;
-  searchTerm?: string;
-  email?: string;
-}
-
-export interface PersonalPrayerRequest {
-  id: string;
-  title: string;
-  description: string;
-  prayer_for: string;
-  status: PrayerStatus;
-  user_email: string;
-  created_at: string;
-  updated_at: string;
-  updates?: PersonalPrayerUpdate[];
-}
-
-export interface PersonalPrayerUpdate {
-  id: string;
-  personal_prayer_id: string;
-  content: string;
-  author: string;
-  author_email: string;
-  mark_as_answered?: boolean;
-  created_at: string;
-  updated_at?: string;
-}
-
-export interface PersonalPrayerDeletionRequest {
-  id: string;
-  personal_prayer_id: string;
-  reason?: string | null;
-  requested_by: string;
-  requested_email: string;
-  created_at: string;
-  updated_at: string;
 }

@@ -3,7 +3,7 @@ import type { PrayerRequest } from '../types/prayer';
 
 export type AdminTab = 'prayers' | 'deletions' | 'accounts' | 'settings';
 
-export type AdminPendingUpdate = AdminData['pendingUpdates'][number];
+type AdminPendingUpdate = AdminData['pendingUpdates'][number];
 
 export interface ConsolidatedApproval {
   prayer: PrayerRequest;

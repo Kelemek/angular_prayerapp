@@ -39,12 +39,12 @@ const DUPLEX_GRID_ROWS = 3;
 const FOLDABLE_GRID_COLS = 1;
 const FOLDABLE_GRID_ROWS = 3;
 /** US Letter in points (72 pt = 1 in). WebKit print handles pt more reliably than in. */
-export const MEMORIZATION_PRINT_PAGE_WIDTH_PT = 612;
+const MEMORIZATION_PRINT_PAGE_WIDTH_PT = 612;
 export const MEMORIZATION_PRINT_PAGE_HEIGHT_PT = 792;
 export const MEMORIZATION_PRINT_PAGE_MARGIN_PT = 36;
 /** Shrink content box below printable height so cut lines do not spill to page 2 in Safari. */
 export const MEMORIZATION_PRINT_CONTENT_HEIGHT_FUDGE_PT = 32;
-export const MEMORIZATION_PRINT_CELL_GUTTER_PX = 2;
+const MEMORIZATION_PRINT_CELL_GUTTER_PX = 2;
 
 const PT_PER_IN = 72;
 const PX_PER_IN = 96;
@@ -59,7 +59,7 @@ export interface MemorizationPrintLayout {
   gridRows: number;
 }
 
-export function memorizationCardsPerSheet(
+function memorizationCardsPerSheet(
   sheetStyle: MemorizationPrintSheetStyle
 ): number {
   return sheetStyle === 'foldable'

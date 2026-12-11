@@ -15,38 +15,24 @@ export const HOME_HEADER_LOGO_TOOLBAR_SLOT_CLASS =
   "[&_p]:hidden [&_p]:sm:block";
 
 /** Folder-tab chrome shared by Home and the Info filter mock (label typography included). */
-export const HOME_FILTER_TAB_BASE_CLASS =
+const HOME_FILTER_TAB_BASE_CLASS =
   "flex-1 min-w-0 px-3 py-2 text-center text-base font-semibold leading-tight text-gray-700 dark:text-gray-300 transition-all duration-200 cursor-pointer relative flex flex-col items-center justify-center";
 
 /** Slightly tinted off-white for inactive chips (not pure white on cream canvas). */
 export const HOME_INACTIVE_SURFACE_BG_CLASS =
   "bg-church-surface-inactive dark:bg-gray-800";
 
-/** Rest + hover fill for unselected folder tabs (see bg-home-filter-tab-inactive). */
-export const HOME_FILTER_TAB_INACTIVE_BG_CLASS = "bg-home-filter-tab-inactive";
-
 /** Slightly darker than gray-300 so borders read on tinted inactive fills. */
 export const HOME_INACTIVE_SURFACE_BORDER_CLASS =
   "border border-church-surface-inactive-border dark:border-gray-600";
 
-export const HOME_FILTER_TAB_INACTIVE_BORDER_CLASS =
-  "border border-church-surface-inactive-tab-border dark:border-gray-700";
-
-export const HOME_FILTER_TAB_INACTIVE_CLASS = [
-  HOME_FILTER_TAB_INACTIVE_BG_CLASS,
-  HOME_FILTER_TAB_INACTIVE_BORDER_CLASS,
-].join(" ");
-
 /** Church green medium edge on Home header bottom and shared modal/toolbar borders. */
-export const HOME_SHELL_CHROME_BORDER_COLOR_CLASS =
+const HOME_SHELL_CHROME_BORDER_COLOR_CLASS =
   "border-[#2F5F54] dark:border-[#2F5F54]";
 
 export const HOME_SHELL_HEADER_BORDER_BOTTOM_CLASS = `border-b ${HOME_SHELL_CHROME_BORDER_COLOR_CLASS}`;
 
 export const HOME_SHELL_FOOTER_BORDER_TOP_CLASS = `border-t ${HOME_SHELL_CHROME_BORDER_COLOR_CLASS}`;
-
-/** Shared CSS class for modal panel outer edge (see `.modal-panel-edge` in styles.css). */
-export const MODAL_PANEL_EDGE_CLASS = "modal-panel-edge";
 
 /** 1px church green edge on memorize cards, home search, and similar shells. */
 export const CHURCH_GREEN_SHELL_BORDER_CLASS =
@@ -126,30 +112,30 @@ export const HOME_TAB_CSS_VAR = {
 } as const;
 
 /** Static literals so Tailwind content-scan emits `bg-[var(--home-tab-*)]` utilities. */
-export const HOME_TAB_PUBLIC_ACTIVE_FILL_CLASS =
+const HOME_TAB_PUBLIC_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-public-bg)] dark:bg-[var(--home-tab-public-bg-dark)] border-[var(--home-tab-public-border)] dark:border-[var(--home-tab-public-border)]";
 export const HOME_TAB_GROUPS_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-groups-bg)] dark:bg-[var(--home-tab-groups-bg-dark)] border-[var(--home-tab-groups-border)] dark:border-[var(--home-tab-groups-border)]";
-export const HOME_TAB_MEMBERS_ACTIVE_FILL_CLASS =
+const HOME_TAB_MEMBERS_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-members-bg)] dark:bg-[var(--home-tab-members-bg-dark)] border-[var(--home-tab-members-border)] dark:border-[var(--home-tab-members-border)]";
-export const HOME_TAB_PERSONAL_ACTIVE_FILL_CLASS =
+const HOME_TAB_PERSONAL_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-personal-bg)] dark:bg-[var(--home-tab-personal-bg-dark)] border-[var(--home-tab-personal-border)] dark:border-[var(--home-tab-personal-border)]";
-export const HOME_TAB_MEMORIZE_ACTIVE_FILL_CLASS =
+const HOME_TAB_MEMORIZE_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-memorize-bg)] dark:bg-[var(--home-tab-memorize-bg-dark)] border-[var(--home-tab-memorize-border)] dark:border-[var(--home-tab-memorize-border)]";
-export const HOME_TAB_PROMPTS_ACTIVE_FILL_CLASS =
+const HOME_TAB_PROMPTS_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-prompts-bg)] dark:bg-[var(--home-tab-prompts-bg-dark)] border-[var(--home-tab-prompts-border)] dark:border-[var(--home-tab-prompts-border)]";
 
 export const HOME_TAB_PUBLIC_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-public-inactive-bg)] dark:bg-[var(--home-tab-public-inactive-bg-dark)] border-2 border-[var(--home-tab-public-inactive-border)] dark:border-[var(--home-tab-public-inactive-border-dark)] home-filter-tab-inactive-chrome";
-export const HOME_TAB_GROUPS_INACTIVE_FILL_CLASS =
+const HOME_TAB_GROUPS_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-groups-inactive-bg)] dark:bg-[var(--home-tab-groups-inactive-bg-dark)] border-2 border-[var(--home-tab-groups-inactive-border)] dark:border-[var(--home-tab-groups-inactive-border-dark)] home-filter-tab-inactive-chrome";
-export const HOME_TAB_MEMBERS_INACTIVE_FILL_CLASS =
+const HOME_TAB_MEMBERS_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-members-inactive-bg)] dark:bg-[var(--home-tab-members-inactive-bg-dark)] border-2 border-[var(--home-tab-members-inactive-border)] dark:border-[var(--home-tab-members-inactive-border-dark)] home-filter-tab-inactive-chrome";
-export const HOME_TAB_PERSONAL_INACTIVE_FILL_CLASS =
+const HOME_TAB_PERSONAL_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-personal-inactive-bg)] dark:bg-[var(--home-tab-personal-inactive-bg-dark)] border-2 border-[var(--home-tab-personal-inactive-border)] dark:border-[var(--home-tab-personal-inactive-border-dark)] home-filter-tab-inactive-chrome";
-export const HOME_TAB_MEMORIZE_INACTIVE_FILL_CLASS =
+const HOME_TAB_MEMORIZE_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-memorize-inactive-bg)] dark:bg-[var(--home-tab-memorize-inactive-bg-dark)] border-2 border-[var(--home-tab-memorize-inactive-border)] dark:border-[var(--home-tab-memorize-inactive-border-dark)] home-filter-tab-inactive-chrome";
-export const HOME_TAB_PROMPTS_INACTIVE_FILL_CLASS =
+const HOME_TAB_PROMPTS_INACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-prompts-inactive-bg)] dark:bg-[var(--home-tab-prompts-inactive-bg-dark)] border-2 border-[var(--home-tab-prompts-inactive-border)] dark:border-[var(--home-tab-prompts-inactive-border-dark)] home-filter-tab-inactive-chrome";
 
 export const HOME_PUBLIC_SUB_FILTER_GROUP_CLASS =
@@ -164,7 +150,7 @@ export const HOME_PROMPTS_SUB_FILTER_GROUP_CLASS =
   "rounded-b-lg bg-[var(--home-tab-prompts-sub-filter-bg)] dark:bg-[var(--home-tab-prompts-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-prompts-border)] dark:border-[var(--home-tab-prompts-border)] px-3 py-2";
 
 /** Light-mode Personal tab/panel fill — driven by `--home-tab-personal-*`. */
-export const HOME_PERSONAL_FILL_LIGHT_CLASS =
+const HOME_PERSONAL_FILL_LIGHT_CLASS =
   "bg-[var(--home-tab-personal-bg)] dark:bg-[var(--home-tab-personal-bg-dark)]";
 
 export const HOME_FILTER_TAB_INACTIVE_FILL = {
@@ -190,7 +176,7 @@ export const HOME_FILTER_TAB_ACTIVE_FILL = {
 } as const;
 
 /** Top + sides only so the tab joins the folder panel (no bottom stroke). */
-export const HOME_FILTER_TAB_CONNECTED_BORDER_CLASS =
+const HOME_FILTER_TAB_CONNECTED_BORDER_CLASS =
   "border-t-[2px] border-x-[2px] border-b-0 z-10";
 
 export function homeFilterTabClass(options: {
@@ -211,7 +197,7 @@ export function homeFilterTabClass(options: {
 }
 
 /** Shared sizing for Home secondary filter chips (Public status, Personal, Prompt types). */
-export const HOME_SUB_FILTER_CHIP_SIZE_CLASS =
+const HOME_SUB_FILTER_CHIP_SIZE_CLASS =
   "h-9 px-3 rounded-lg text-xs font-medium leading-none";
 
 /** Button styles for equal-width chips; host uses flex-1 via HomeSubFilterChipComponent.stretch. */
@@ -233,12 +219,6 @@ export const HOME_SUB_FILTER_CHIP_WRAP_STRETCH_CLASS = [
   "whitespace-nowrap",
 ].join(" ");
 
-/** Content-sized chip with left padding for a drag handle (personal categories). */
-export const HOME_SUB_FILTER_CHIP_DRAG_WRAP_CLASS = [
-  "relative inline-flex h-9 items-center justify-center whitespace-nowrap transition-all pl-7 pr-3",
-  "rounded-lg text-xs font-medium leading-none",
-].join(" ");
-
 /** Flex item: equal split up to 2/row (3 on sm+); grows to fit label or full row when needed. */
 export const HOME_WRAP_FILTER_CHIP_FLEX_CLASS = [
   "relative flex min-w-max flex-[1_1_0]",
@@ -246,27 +226,9 @@ export const HOME_WRAP_FILTER_CHIP_FLEX_CLASS = [
   "sm:max-w-[min(100%,max(calc((100%-1rem)/3),max-content))]",
 ].join(" ");
 
-/** Solo-row flex item: full row width, no min-w-max (avoids conflicting with truncation). */
-export const HOME_WRAP_FILTER_CHIP_SOLO_FLEX_CLASS =
-  "relative flex min-w-0 w-full max-w-full flex-[1_1_0]";
-
-/** @deprecated Use {@link HOME_WRAP_FILTER_CHIP_FLEX_CLASS}. */
-export const HOME_PERSONAL_CATEGORY_CHIP_FLEX_CLASS =
-  HOME_WRAP_FILTER_CHIP_FLEX_CLASS;
-
-/** @deprecated Use {@link HOME_WRAP_FILTER_CHIP_SOLO_FLEX_CLASS}. */
-export const HOME_PERSONAL_CATEGORY_CHIP_SOLO_FLEX_CLASS =
-  HOME_WRAP_FILTER_CHIP_SOLO_FLEX_CLASS;
-
 /** Button inside category chip when it shares a row with others. */
 export const HOME_SUB_FILTER_CHIP_DRAG_STRETCH_CLASS = [
   "relative flex h-9 w-full min-w-max items-center justify-center gap-1 text-center transition-all pl-7 pr-3",
-  "rounded-lg text-xs font-medium leading-none whitespace-nowrap",
-].join(" ");
-
-/** Full-width solo-row chip button; label may truncate when constrained. */
-export const HOME_SUB_FILTER_CHIP_DRAG_SOLO_STRETCH_CLASS = [
-  "relative flex h-9 w-full min-w-0 items-center gap-1 overflow-hidden text-center transition-all pl-7 pr-3",
   "rounded-lg text-xs font-medium leading-none whitespace-nowrap",
 ].join(" ");
 
@@ -274,7 +236,7 @@ export const HOME_SUB_FILTER_CHIP_DRAG_SOLO_STRETCH_CLASS = [
 export const HOME_SUB_FILTER_CHIP_ROW_CLASS =
   "flex w-full flex-wrap items-center gap-2";
 
-export const HOME_SUB_FILTER_CHIP_INACTIVE_CLASS = [
+const HOME_SUB_FILTER_CHIP_INACTIVE_CLASS = [
   HOME_INACTIVE_SURFACE_BG_CLASS,
   "text-gray-700 dark:text-gray-300",
   HOME_INACTIVE_SURFACE_BORDER_CLASS,
@@ -284,7 +246,7 @@ export const HOME_SUB_FILTER_CHIP_INACTIVE_CLASS = [
 export const HOME_PUBLIC_PANEL_CHIP_ACTIVE_FILL_CLASS =
   "bg-home-panel-blue-chip-active dark:bg-home-panel-blue-chip-active-dark";
 
-export const HOME_PERSONAL_PANEL_CHIP_ACTIVE_FILL_CLASS =
+const HOME_PERSONAL_PANEL_CHIP_ACTIVE_FILL_CLASS =
   "bg-home-panel-personal-chip-active dark:bg-home-panel-personal-chip-active-dark";
 
 export const HOME_PROMPTS_PANEL_CHIP_ACTIVE_FILL_CLASS =
@@ -413,11 +375,3 @@ export const HOME_TAB_TAILWIND_SCAN_ANCHOR = [
   "hover:border-[var(--home-tab-memorize-border)]",
   "hover:border-[var(--home-tab-prompts-border)]",
 ].join(" ");
-
-/** Default tab accent borders (CSS variables resolve per theme on html). */
-export const HOME_FILTER_TAB_BORDER = {
-  public: "var(--home-tab-public-border)",
-  personal: "var(--home-tab-personal-border)",
-  prompts: "var(--home-tab-prompts-border)",
-  memorize: "var(--home-tab-memorize-border)",
-} as const;

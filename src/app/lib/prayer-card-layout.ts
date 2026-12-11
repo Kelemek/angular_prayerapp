@@ -27,10 +27,6 @@ export const PRAYER_UPDATE_ROW_SHELL_SURFACE_CLASS = 'prayer-update-row-shell';
 /** Transparent wrapper; body shows shell inset (same as default Light). */
 export const PRAYER_UPDATE_ROW_BODY_SURFACE_CLASS = 'prayer-update-row-body';
 
-/** @deprecated Use global `--color-card-meta-header-band` on update rows (Light mode pattern). */
-export const PRAYER_UPDATE_ROW_HEADER_BAND_SURFACE_CLASS =
-  'prayer-update-row-header-band';
-
 /** Top radius for meta header bands inside a 2px `rounded-lg` home shell. */
 export const PRAYER_CARD_HEADER_BAND_ROUNDED_CLASSES = `${CARD_SHELL_HEADER_BAND_ROUNDED} ${CARD_SHELL_RADIUS_LG} ${CARD_SHELL_BORDER_W_2}`;
 
@@ -51,11 +47,11 @@ export function getUpdateRowHeaderBandRoundedClasses(
 export const PRAYER_CARD_HEADER_BLEED_CLASSES = '-mx-4 sm:-mx-6';
 
 /** Presentation slide cards — tighter on mobile, p-8 from md up for projector slides. */
-export const PRESENTATION_CARD_SHELL_PADDING_CLASSES =
+const PRESENTATION_CARD_SHELL_PADDING_CLASSES =
   'px-4 sm:px-6 md:px-8';
 export const PRESENTATION_CARD_HEADER_BLEED_CLASSES =
   '-mx-4 sm:-mx-6 md:-mx-8';
-export const PRESENTATION_CARD_HEADER_INSET_CLASSES =
+const PRESENTATION_CARD_HEADER_INSET_CLASSES =
   'px-4 sm:px-6 md:px-8';
 
 /** Inset padding for content aligned with the card body on sm+. */
@@ -77,24 +73,24 @@ export const PRAYER_CARD_PERSONAL_CATEGORY_HEADER_TEXT_CLASSES =
   'text-[12px] sm:text-[14px]';
 
 /** Uniform meta-header icon box (16px) so flex gaps look even between glyphs. */
-export const PRAYER_CARD_META_HEADER_ICON_SIZE_CLASSES = 'block size-[16px] shrink-0';
+const PRAYER_CARD_META_HEADER_ICON_SIZE_CLASSES = 'block size-[16px] shrink-0';
 
 /** Shared flex centering for meta-header icon hit targets. */
 export const PRAYER_CARD_META_HEADER_ICON_BUTTON_BASE_CLASSES =
   'inline-flex items-center justify-center shrink-0';
 
 /** Icon hit-area padding in meta header bands (fixed px; does not scale with text size). */
-export const PRAYER_CARD_META_HEADER_ICON_BUTTON_PADDING_CLASSES = 'p-[4px]';
+const PRAYER_CARD_META_HEADER_ICON_BUTTON_PADDING_CLASSES = 'p-[4px]';
 
 /** Horizontal padding around center date/time in meta header bands (px-2 is rem and scales). */
-export const PRAYER_CARD_META_HEADER_CENTER_PADDING_CLASSES = 'px-[8px]';
+const PRAYER_CARD_META_HEADER_CENTER_PADDING_CLASSES = 'px-[8px]';
 
 /** Meta header band min height — fixed px (not min-h-9 rem) so the band stays stable when Settings text size changes. */
-export const PRAYER_CARD_META_HEADER_MIN_HEIGHT_CLASSES = 'min-h-[36px]';
+const PRAYER_CARD_META_HEADER_MIN_HEIGHT_CLASSES = 'min-h-[36px]';
 
 /** Fixed px type for meta header bands (Tailwind text-xs/sm use rem and scale with Settings text size). */
-export const PRAYER_CARD_META_HEADER_TEXT_XS_CLASSES = 'text-[12px]';
-export const PRAYER_CARD_META_HEADER_TEXT_SM_CLASSES = 'text-[14px]';
+const PRAYER_CARD_META_HEADER_TEXT_XS_CLASSES = 'text-[12px]';
+const PRAYER_CARD_META_HEADER_TEXT_SM_CLASSES = 'text-[14px]';
 
 export type MetaHeaderBandSize = 'sm';
 

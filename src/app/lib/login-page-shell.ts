@@ -5,7 +5,7 @@ import { loginRequiresApproval } from "./login-phase";
 import type { Router } from "@angular/router";
 import { navigateLoginDestination } from "./login-internal-navigation";
 
-export interface LoginPageShellHandlers {
+interface LoginPageShellHandlers {
   submitEmail(event: Event): Promise<void>;
   verifyMfa(): Promise<void>;
   resendMfa(): Promise<void>;

@@ -38,16 +38,16 @@ export const THEME_STORAGE_MODE_KEY = 'themeMode';
 export const LEGACY_THEME_STORAGE_KEY = 'theme';
 
 /** Browser chrome color. Keep in sync with the boot script in src/index.html. */
-export const THEME_COLOR_LIGHT = '#E8E5E1';
-export const THEME_COLOR_DARK = '#1F2937';
-export const THEME_COLOR_BLACK = '#000000';
-export const THEME_COLOR_BLOSSOM = '#FCE8EE';
-export const THEME_COLOR_BLOSSOM_DARK = '#2D1A28';
+const THEME_COLOR_LIGHT = '#E8E5E1';
+const THEME_COLOR_DARK = '#1F2937';
+const THEME_COLOR_BLACK = '#000000';
+const THEME_COLOR_BLOSSOM = '#FCE8EE';
+const THEME_COLOR_BLOSSOM_DARK = '#2D1A28';
 export const THEME_COLOR_CHRISTMAS_LIGHT = '#F0E2C4';
-export const THEME_COLOR_CHRISTMAS_DARK = '#0A1F18';
+const THEME_COLOR_CHRISTMAS_DARK = '#0A1F18';
 /** High-contrast light “Day” — bright paper, distinct from Default warm gray. */
 /** Matches `html.day` `--surface-page` in styles.css and boot `theme-color` in index.html */
-export const THEME_COLOR_DAY = '#94A3B8';
+const THEME_COLOR_DAY = '#94A3B8';
 
 const THEME_FAMILIES: readonly ThemeFamily[] = [
   'default',
@@ -58,7 +58,7 @@ const THEME_FAMILIES: readonly ThemeFamily[] = [
 
 const THEME_MODES: readonly ThemeMode[] = ['light', 'dark', 'system'];
 
-export const THEME_HTML_OVERLAY_CLASSES = [
+const THEME_HTML_OVERLAY_CLASSES = [
   'black',
   'blossom',
   'blossom-dark',
@@ -137,7 +137,7 @@ export function resolveThemeFromSelection(
   return mode === 'light' ? lightVariantForFamily(family) : darkVariantForFamily(family);
 }
 
-export function isEffectiveDarkResolved(resolved: ResolvedTheme): boolean {
+function isEffectiveDarkResolved(resolved: ResolvedTheme): boolean {
   return (
     resolved === 'dark' ||
     resolved === 'black' ||
@@ -147,7 +147,7 @@ export function isEffectiveDarkResolved(resolved: ResolvedTheme): boolean {
 }
 
 /** Updates meta[name=theme-color] from a resolved paint theme. */
-export function syncThemeColorMeta(resolved: ResolvedTheme): void {
+function syncThemeColorMeta(resolved: ResolvedTheme): void {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!(meta instanceof HTMLMetaElement)) {
     return;
