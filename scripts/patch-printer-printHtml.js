@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Applies the printHtml UI-thread fix to @capgo/capacitor-printer after patch-package.
+ * Applies the printHtml UI-thread fix to @capgo/capacitor-printer (postinstall).
  * Run from repo root. Safe to run multiple times (idempotent).
  */
 
