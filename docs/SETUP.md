@@ -621,6 +621,6 @@ npm run build
 
 ## Next Steps
 
-- Read [FEATURES.md](FEATURES.md) to learn all features
+- Read [README.md](README.md) for product capabilities and doc index
 - Read [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues
 - Read [DEVELOPMENT.md](DEVELOPMENT.md) if you'll be coding
