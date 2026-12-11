@@ -36,7 +36,38 @@ import {
 import {
   buildMfaMockUser,
   completeRestoredAuthSession as completeRestoredAuthSessionFlow } from '../../lib/admin-auth-session-restore';
-import { safeInternalReturnUrl } from '../../lib/safe-internal-return-url';
+import {
+  ADMIN_CHECK_RETRY_MS,
+  APPROVAL_ADMIN_EMAIL_STORAGE_KEY,
+  APPROVAL_SESSION_VALIDATED_STORAGE_KEY,
+  adminCheckEmailFromSources,
+  approvalSessionEmailToRecheck,
+  blockedCheckEmail,
+  blockedCheckIsDue,
+  isAdminFromEdgePayload,
+  normalizedAdminEmail,
+  requireSiteLoginEnabled,
+  shouldPublishAdminEligibility as shouldPublishAdminEligibilityFromState,
+  subscriberRowIsBlocked } from '../../lib/admin-auth-eligibility';
+import {
+  AUTH_STATE_SIGNED_OUT_CACHE_CATEGORIES,
+  LOGOUT_CACHE_CATEGORIES,
+  logoutUserEmail,
+  planAfterAccessTokenRevoke } from '../../lib/admin-auth-logout-plan';
+import {
+  authErrorMessage,
+  mfaVerifyDataErrorMessage,
+  mfaHashedTokenWasMinted,
+  mfaVerifyTransportErrorMessage,
+  missingMfaSessionResult } from '../../lib/admin-auth-mfa-result';
+import {
+  parsePersistedSessionStart,
+  restoredLoginDestination,
+  shouldOpenShellBeforeSubscriberLink,
+  USER_ACTIVITY_DOM_EVENTS } from '../../lib/admin-auth-session-shell';
+import {
+  readStoredAccessTokenFromEntries,
+  supabaseAuthTokenKeysToRemove } from '../../lib/admin-auth-stored-session';
 import {
   clearMfaAuthLocalStorage,
   clearNativeAuthBridge,
@@ -99,8 +130,6 @@ export class AdminAuthService {
   private sessionEpoch = 0;
   /** Latest admin eligibility check; stale in-flight results must not overwrite newer ones. */
   private adminEligibilityEpoch = 0;
-  private static readonly ADMIN_CHECK_RETRY_MS = 1500;
-  private static readonly BLOCKED_CHECK_INTERVAL_MS = 60_000;
   private readonly subscriberAuthLinkByEmail = new Map<string, Promise<boolean>>();
   private readonly inFlightAdminEligibility = new Map<string, Promise<boolean>>();
   private restoreBudgetTimer: ReturnType<typeof setTimeout> | undefined;
@@ -343,7 +372,7 @@ export class AdminAuthService {
       } catch (error) {
         console.warn('[AdminAuth] refreshSession failed:', error);
         refreshError = {
-          message: error instanceof Error ? error.message : 'refreshSession failed' };
+          message: authErrorMessage(error, 'refreshSession failed') };
       }
       if (refreshError) {
         console.debug(
@@ -365,11 +394,11 @@ export class AdminAuthService {
     }
 
     if (
-      this.isAuthenticatedSubject.value ||
-      (!session?.user && !mfaEmail)
+      shouldOpenShellBeforeSubscriberLink({
+        isAuthenticated: this.isAuthenticatedSubject.value,
+        hasSessionUser: Boolean(session?.user),
+        hasMfaEmail: Boolean(mfaEmail) })
     ) {
-      // Saved MFA is already signed in, or there is nothing to restore.
-      // Do not wait on the subscriber link before the route can paint.
       this.releaseAuthShell();
     }
 
@@ -473,10 +502,9 @@ export class AdminAuthService {
         this.sessionStart = null;
         this.persistSessionStart(null);
 
-        this.cacheService.invalidateCategory('personalPrayers');
-        this.cacheService.invalidateCategory('prayers');
-        this.cacheService.invalidateCategory('prompts');
-        this.cacheService.invalidateCategory('badgeReadState');
+        for (const category of AUTH_STATE_SIGNED_OUT_CACHE_CATEGORIES) {
+          this.cacheService.invalidateCategory(category);
+        }
 
         if (userEmail) {
           localStorage.removeItem(`last_activity_update_${userEmail}`);
@@ -518,9 +546,11 @@ export class AdminAuthService {
         }
         
         // Check approval session
-        const approvalEmail = localStorage.getItem('approvalAdminEmail');
-        const sessionValidated = localStorage.getItem('approvalSessionValidated');
-        if (approvalEmail && sessionValidated === 'true') {
+        const approvalEmail = approvalSessionEmailToRecheck(
+          localStorage.getItem(APPROVAL_ADMIN_EMAIL_STORAGE_KEY),
+          localStorage.getItem(APPROVAL_SESSION_VALIDATED_STORAGE_KEY)
+        );
+        if (approvalEmail) {
           this.isEmailAdmin(approvalEmail).then(isAdmin => {
             this.isAdminSubject.next(isAdmin);
             this.hasAdminEmailSubject.next(isAdmin);
@@ -548,20 +578,11 @@ export class AdminAuthService {
     if (this.ignoreSessionRestore || !this.isAuthenticatedSubject.value) {
       return;
     }
-    const url = this.router.url;
-    if (typeof url !== 'string' || !url.startsWith('/login')) {
+    const destination = restoredLoginDestination(this.router.url);
+    if (destination === null) {
       return;
     }
-    const query = url.includes('?') ? url.slice(url.indexOf('?') + 1) : '';
-    const params = new URLSearchParams(query);
-    if (
-      params.get('sessionExpired') === 'true' ||
-      params.get('blocked') === 'true'
-    ) {
-      return;
-    }
-    const returnUrl = params.get('returnUrl') ?? '/';
-    void this.router.navigateByUrl(safeInternalReturnUrl(returnUrl));
+    void this.router.navigateByUrl(destination);
   }
 
   /**
@@ -630,19 +651,11 @@ export class AdminAuthService {
     );
   }
 
-  /** Prefer session email, then MFA / cached login email (native often has the latter first). */
   private resolveAdminCheckEmail(user?: User | null): string {
-    const fromUser = user?.email?.trim();
-    if (fromUser) {
-      return fromUser;
-    }
-    const mfaEmail = localStorage
-      .getItem(MFA_AUTHENTICATED_EMAIL_STORAGE_KEY)
-      ?.trim();
-    if (mfaEmail) {
-      return mfaEmail;
-    }
-    return localStorage.getItem('prayerapp_user_email')?.trim() ?? '';
+    return adminCheckEmailFromSources({
+      userEmail: user?.email,
+      mfaEmail: localStorage.getItem(MFA_AUTHENTICATED_EMAIL_STORAGE_KEY),
+      cachedLoginEmail: localStorage.getItem('prayerapp_user_email') });
   }
 
   /**
@@ -660,16 +673,13 @@ export class AdminAuthService {
   }
 
   private shouldPublishAdminEligibility(epoch: number): boolean {
-    if (epoch !== this.adminEligibilityEpoch || this.ignoreSessionRestore) {
-      return false;
-    }
-    if (this.logoutBlocksSessionRestore()) {
-      return false;
-    }
-    if (!this.isAuthenticatedSubject.value && !this.userSubject.value) {
-      return false;
-    }
-    return true;
+    return shouldPublishAdminEligibilityFromState({
+      epoch,
+      currentEpoch: this.adminEligibilityEpoch,
+      ignoreSessionRestore: this.ignoreSessionRestore,
+      logoutBlocksSessionRestore: this.logoutBlocksSessionRestore(),
+      isAuthenticated: this.isAuthenticatedSubject.value,
+      hasUser: Boolean(this.userSubject.value) });
   }
 
   private publishAdminEligibility(isAdmin: boolean, epoch: number): void {
@@ -703,11 +713,11 @@ export class AdminAuthService {
     }
 
     console.log('[AdminAuth] Admin check result:', data);
-    return data?.is_admin === true;
+    return isAdminFromEdgePayload(data);
   }
 
   private async applyAdminEmailEligibility(email: string): Promise<boolean> {
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = normalizedAdminEmail(email);
     if (!normalizedEmail) {
       return false;
     }
@@ -749,7 +759,7 @@ export class AdminAuthService {
         firstError
       );
       await new Promise<void>((resolve) => {
-        setTimeout(resolve, AdminAuthService.ADMIN_CHECK_RETRY_MS);
+        setTimeout(resolve, ADMIN_CHECK_RETRY_MS);
       });
       if (epoch !== this.adminEligibilityEpoch) {
         return false;
@@ -781,13 +791,13 @@ export class AdminAuthService {
   }
 
   checkBlockedStatusInBackground(returnUrl?: string): void {
-    const email = this.userSubject.value?.email?.trim().toLowerCase() ?? '';
+    const email = blockedCheckEmail(this.userSubject.value?.email);
     if (!email) {
       return;
     }
 
     const now = Date.now();
-    if (now - this.lastBlockedCheck < AdminAuthService.BLOCKED_CHECK_INTERVAL_MS) {
+    if (!blockedCheckIsDue(now, this.lastBlockedCheck)) {
       return;
     }
     this.lastBlockedCheck = now;
@@ -807,7 +817,7 @@ export class AdminAuthService {
         return;
       }
 
-      const isBlocked = data && Array.isArray(data) && data.length > 0 && data[0]?.is_blocked;
+      const isBlocked = subscriberRowIsBlocked(data);
       if (isBlocked) {
         console.log('[AdminAuth] User is blocked - logging out');
         void this.logout({ skipNavigation: true });
@@ -824,9 +834,7 @@ export class AdminAuthService {
   }
 
   private trackUserActivity(): void {
-    const events = ['mousedown', 'keydown', 'scroll', 'touchstart'];
-    
-    events.forEach(event => {
+    USER_ACTIVITY_DOM_EVENTS.forEach(event => {
       document.addEventListener(event, () => {
         this.lastActivity = Date.now();
       });
@@ -848,11 +856,9 @@ export class AdminAuthService {
 
   private getPersistedSessionStart(): number | null {
     try {
-      const stored = localStorage.getItem(ADMIN_SESSION_START_STORAGE_KEY);
-      if (stored) {
-        const timestamp = parseInt(stored, 10);
-        if (!isNaN(timestamp)) return timestamp;
-      }
+      return parsePersistedSessionStart(
+        localStorage.getItem(ADMIN_SESSION_START_STORAGE_KEY)
+      );
     } catch (e) {
       console.error('Error reading session start:', e);
     }
@@ -885,7 +891,7 @@ export class AdminAuthService {
         .eq('id', 1)
         .maybeSingle();
       
-      const siteProtectionEnabled = settings?.require_site_login ?? true;
+      const siteProtectionEnabled = requireSiteLoginEnabled(settings);
       console.log('[AdminAuth] Site protection enabled:', siteProtectionEnabled);
       
       // If site protection is enabled, allow any email
@@ -929,7 +935,7 @@ export class AdminAuthService {
       console.error('[AdminAuth] Unexpected error sending MFA code:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: authErrorMessage(error, 'Unknown error')
       };
     }
   }
@@ -957,7 +963,7 @@ export class AdminAuthService {
       const email = localStorage.getItem(MFA_LOGIN_CODE_USER_EMAIL_KEY);
       
       if (!codeId || !email) {
-        return { success: false, error: 'No MFA session found. Please request a code again.' };
+        return missingMfaSessionResult();
       }
 
       // Use existing verify-code function
@@ -970,22 +976,12 @@ export class AdminAuthService {
 
       if (error) {
         console.error('[AdminAuth] Verify code error:', error);
-        // Provide user-friendly error message
-        let errorMessage = 'The verification code you entered is incorrect. Please try again.';
-        if (error.message && error.message.includes('non-2xx')) {
-          errorMessage = 'The verification code you entered is incorrect. Please try again.';
-        }
-        return { success: false, error: errorMessage };
+        return { success: false, error: mfaVerifyTransportErrorMessage() };
       }
 
       if (data.error) {
         console.error('[AdminAuth] Code verification failed:', data.error);
-        // Use the detailed error from the Edge Function or provide a friendly fallback
-        let errorMessage = 'Verification failed. Please try again.';
-        if (data.error === 'Invalid verification code') {
-          errorMessage = 'The code you entered is incorrect. Please check and try again.';
-        }
-        return { success: false, error: errorMessage };
+        return { success: false, error: mfaVerifyDataErrorMessage(data.error) };
       }
 
       this.sessionEpoch += 1;
@@ -1000,10 +996,7 @@ export class AdminAuthService {
       if (!linkResult.ok) {
         this.removeStoredSupabaseSession();
         await this.signOutBounded('signOut stale JWT after MFA');
-        const mintedSession =
-          typeof data.hashed_token === 'string' &&
-          data.hashed_token.trim().length > 0;
-        if (!mintedSession) {
+        if (!mfaHashedTokenWasMinted(data.hashed_token)) {
           return { success: true, isAdmin: false };
         }
         return { success: false, error: linkResult.error };
@@ -1039,7 +1032,7 @@ export class AdminAuthService {
       console.error('[AdminAuth] Unexpected error verifying MFA:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: authErrorMessage(error, 'Unknown error')
       };
     }
   }
@@ -1052,9 +1045,10 @@ export class AdminAuthService {
    * skipNavigation is for the blocked-user path, which adds its own query params.
    */
   async logout(options?: { skipNavigation?: boolean }): Promise<void> {
-    const userEmail =
-      this.userSubject.value?.email ||
-      localStorage.getItem(MFA_AUTHENTICATED_EMAIL_STORAGE_KEY);
+    const userEmail = logoutUserEmail(
+      this.userSubject.value?.email,
+      localStorage.getItem(MFA_AUTHENTICATED_EMAIL_STORAGE_KEY)
+    );
     const epoch = ++this.sessionEpoch;
     this.ignoreSessionRestore = true;
     const loggedOutToken = this.readStoredAccessToken();
@@ -1129,14 +1123,10 @@ export class AdminAuthService {
     }
   }
 
-  /** Drop shared caches before /login so a fast re-login cannot read the previous account. */
   private invalidateLogoutCaches(userEmail: string | null): void {
-    this.cacheService.invalidateCategory('personalPrayers');
-    this.cacheService.invalidateCategory('prayers');
-    this.cacheService.invalidateCategory('prompts');
-    this.cacheService.invalidateCategory('planningCenterListData');
-    this.cacheService.invalidateCategory('memberPrayerUpdates');
-    this.cacheService.invalidateCategory('badgeReadState');
+    for (const category of LOGOUT_CACHE_CATEGORIES) {
+      this.cacheService.invalidateCategory(category);
+    }
     if (userEmail) {
       try {
         this.injector.get(PlanningCenterListService).invalidateForUser(userEmail);
@@ -1177,78 +1167,46 @@ export class AdminAuthService {
       await this.revokeAccessToken(token);
     }
     const current = this.readStoredAccessToken();
-    if (token && current === token) {
+    const plan = planAfterAccessTokenRevoke({
+      epoch,
+      currentEpoch: this.sessionEpoch,
+      revokedToken: token,
+      currentStoredToken: current });
+    if (plan.removeStoredSession) {
       this.removeStoredSupabaseSession();
     }
-    if (this.sessionEpoch !== epoch) {
-      return;
+    if (plan.signOut) {
+      await this.signOutBounded('signOut on logout');
     }
-    if (token && current && current !== token) {
-      return;
-    }
-    await this.signOutBounded('signOut on logout');
   }
 
   private removeStoredSupabaseSession(): void {
     const keys: string[] = [];
     for (let i = 0; i < localStorage.length; i += 1) {
       const key = localStorage.key(i);
-      if (key && /^sb-.+-auth-token(?:\.\d+)?$/.test(key)) {
+      if (key) {
         keys.push(key);
       }
     }
-    for (const key of keys) {
+    for (const key of supabaseAuthTokenKeysToRemove(keys)) {
       localStorage.removeItem(key);
     }
   }
 
-  /** Supabase persists the session under `sb-*-auth-token` before any await. */
   private readStoredAccessToken(): string | null {
     try {
-      const bases = new Set<string>();
+      const entries: [string, string | null][] = [];
       for (let i = 0; i < localStorage.length; i += 1) {
         const key = localStorage.key(i);
-        const match = key?.match(/^(sb-.+-auth-token)(?:\.\d+)?$/);
-        if (match?.[1]) {
-          bases.add(match[1]);
+        if (key) {
+          entries.push([key, localStorage.getItem(key)]);
         }
       }
-      for (const base of bases) {
-        const direct = localStorage.getItem(base);
-        const raw = direct ?? this.readChunkedStorage(base);
-        const token = this.accessTokenFromStoredSession(raw);
-        if (token) {
-          return token;
-        }
-      }
+      return readStoredAccessTokenFromEntries(entries);
     } catch (error) {
       console.warn('[AdminAuth] Could not read stored access token:', error);
     }
     return null;
-  }
-
-  private readChunkedStorage(base: string): string | null {
-    let joined = '';
-    for (let i = 0; i < 8; i += 1) {
-      const part = localStorage.getItem(`${base}.${i}`);
-      if (part == null) {
-        break;
-      }
-      joined += part;
-    }
-    return joined || null;
-  }
-
-  private accessTokenFromStoredSession(raw: string | null): string | null {
-    if (!raw) {
-      return null;
-    }
-    const parsed = JSON.parse(raw) as {
-      access_token?: unknown;
-      currentSession?: { access_token?: unknown };
-    };
-    const token = parsed.access_token ?? parsed.currentSession?.access_token;
-    return typeof token === 'string' && token.length > 0 ? token : null;
   }
 
   private async readSessionAccessToken(): Promise<string | null> {
@@ -1348,7 +1306,7 @@ export class AdminAuthService {
       });
 
       if (!error && data && data[0]) {
-        this.requireSiteLoginSubject.next(data[0].require_site_login ?? true);
+        this.requireSiteLoginSubject.next(requireSiteLoginEnabled(data[0]));
       }
     } catch (error) {
       console.error('Error reloading site protection setting:', error);
