@@ -60,7 +60,7 @@ npm run build
 |---------|----------------|
 | `npm run lint` | ESLint, errors only (`--quiet`) |
 | `npm run verify` | `npm run typecheck` (`ng build --configuration development`), then `npm test -- --run` (Vitest, one shot) |
-| `npm run test:deno` | Edge Function Deno tests with the frozen lockfile |
+| `npm run test:deno` | Edge Function Deno tests (frozen version pins; esm.sh hashes refreshed at run time) |
 
 `pre-handoff` does not run production `npm run build` (`node scripts/write-web-build-info.mjs && ng build`). Run that second command as well.
 
