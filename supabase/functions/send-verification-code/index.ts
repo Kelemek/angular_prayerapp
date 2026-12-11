@@ -1,4 +1,3 @@
-// @ts-nocheck - Deno Edge Function
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0'
 import { hashVerificationCode } from './verification-code-hash.ts'
 
@@ -242,11 +241,14 @@ Deno.serve(async (req: Request) => {
       }
     });
 
-  } catch (error) {
+  } catch (error: unknown) {
     console.error('❌ Unexpected error:', error);
+    const details = error instanceof Error
+      ? error.message
+      : (error as { message?: string }).message;
     return new Response(JSON.stringify({
       error: 'Internal server error',
-      details: error.message
+      details
     }), {
       status: 500,
       headers: {
@@ -258,7 +260,7 @@ Deno.serve(async (req: Request) => {
 });
 
 function getActionDescription(actionType: string): string {
-  const descriptions = {
+  const descriptions: Record<string, string> = {
     'prayer_submission': 'submit a prayer request',
     'prayer_update': 'add a prayer update',
     'deletion_request': 'request a prayer deletion',
