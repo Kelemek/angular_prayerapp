@@ -1,15 +1,64 @@
 /**
- * Edge reminder email markdown → safe HTML / plain text (Deno-compatible logic).
- * Keep in sync with inline helpers in:
- * - supabase/functions/send-user-prayer-item-reminders/index.ts
- * - supabase/functions/send-user-hourly-prayer-reminders/index.ts
+ * TipTap markdown to email HTML and plain text.
+ *
+ * Shared by send-user-hourly-prayer-reminders, send-user-prayer-item-reminders,
+ * and notify-group-activity. Marked stays pinned at 15.0.12, the version those
+ * functions inlined. Plain-text transforms match src/lib/markdown-core.ts; the
+ * copy lives in this folder so the Supabase bundle stays inside supabase/functions.
+ * email-markdown_test.ts checks HTML and text against bytes captured from the
+ * three inline copies before this module replaced them.
  */
-import { Marked } from 'marked';
-import {
-  normalizeMarkedDelToStrike,
-  preprocessMarkdownForMarked,
-  stripMarkdownSyntaxToPlainText,
-} from './markdown-core';
+import { Marked } from 'https://esm.sh/marked@15.0.12';
+
+/** TipTap hard breaks: `\` + newline or two spaces + newline → plain newline. */
+function normalizeMarkdownHardBreaks(markdown: string): string {
+  return markdown.replace(/\\(\r?\n)/g, '\n').replace(/ {2,}(\r?\n)/g, '\n');
+}
+
+/**
+ * TipTap's Underline mark serializes as ++text++. Expand to `<u>` before `marked`
+ * (skipping fenced code blocks so literal ++ in code is preserved).
+ */
+function expandTiptapUnderlineForMarked(markdown: string): string {
+  const segments = markdown.split(/(```[\s\S]*?```)/g);
+  return segments
+    .map((segment) => {
+      if (segment.startsWith('```')) return segment;
+      return segment.replace(/\+\+([\s\S]+?)\+\+/g, '<u>$1</u>');
+    })
+    .join('');
+}
+
+/** marked emits `<del>` for GFM strikethrough; our allowlist uses `<s>`. */
+function normalizeMarkedDelToStrike(html: string): string {
+  return html.replace(/<\/?del\b([^>]*)>/gi, (tag) => tag.replace(/del/gi, 's'));
+}
+
+function preprocessMarkdownForMarked(markdown: string): string {
+  return expandTiptapUnderlineForMarked(normalizeMarkdownHardBreaks(markdown));
+}
+
+/**
+ * Strip markdown syntax to plain text; preserves paragraph breaks (does not collapse whitespace).
+ */
+function stripMarkdownSyntaxToPlainText(markdown: string): string {
+  let text = normalizeMarkdownHardBreaks(markdown);
+  text = text.replace(/```[\s\S]*?```/g, (m) => m.replace(/```/g, '').trim());
+  text = text.replace(/`([^`]+)`/g, '$1');
+  text = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1');
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
+  text = text.replace(/(\*\*\*|___)(.*?)\1/g, '$2');
+  text = text.replace(/(\*\*|__)(.*?)\1/g, '$2');
+  text = text.replace(/(\*|_)(.*?)\1/g, '$2');
+  text = text.replace(/~~(.*?)~~/g, '$1');
+  text = text.replace(/\+\+([\s\S]+?)\+\+/g, '$1');
+  text = text.replace(/^\s{0,3}#{1,6}\s+/gm, '');
+  text = text.replace(/^\s{0,3}>\s?/gm, '');
+  text = text.replace(/^\s*[-*+]\s+/gm, '');
+  text = text.replace(/^\s*\d+\.\s+/gm, '');
+  text = text.replace(/\n{3,}/g, '\n\n');
+  return text.trim();
+}
 
 const MARKDOWN_ALLOWED_TAGS = [
   'p',
@@ -78,7 +127,9 @@ function isSafeImageSrc(value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed) return false;
   const lower = trimmed.toLowerCase();
-  if (lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:')) {
+  if (
+    lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:')
+  ) {
     return false;
   }
   if (lower.startsWith('https://')) return true;
@@ -180,7 +231,7 @@ function enhanceSanitizedHtml(html: string): string {
     .replace(/<li(?![^>]*\bstyle=)([^>]*)>/gi, `<li style="${MARKDOWN_INLINE_STYLES['LI']}"$1>`)
     .replace(
       /<blockquote(?![^>]*\bstyle=)([^>]*)>/gi,
-      `<blockquote style="${MARKDOWN_INLINE_STYLES['BLOCKQUOTE']}"$1>`
+      `<blockquote style="${MARKDOWN_INLINE_STYLES['BLOCKQUOTE']}"$1>`,
     )
     .replace(/<u(?![^>]*\bstyle=)([^>]*)>/gi, `<u style="${MARKDOWN_INLINE_STYLES['U']}"$1>`)
     .replace(/<a\b([^>]*\bhref="([^"]*)"[^>]*)>/gi, (_match, rest: string, href: string) => {
@@ -206,7 +257,7 @@ export function markdownToSafeHtml(markdown: string | null | undefined): string 
   const preprocessed = preprocessMarkdownForMarked(String(markdown));
   const parsed = getMarked().parse(preprocessed, { async: false });
   const rawHtml = normalizeMarkedDelToStrike(
-    typeof parsed === 'string' ? parsed : String(parsed)
+    typeof parsed === 'string' ? parsed : String(parsed),
   );
   return stripToAllowlistedHtml(rawHtml);
 }
@@ -216,7 +267,7 @@ export function markdownToPlainText(markdown: string | null | undefined): string
   return stripMarkdownSyntaxToPlainText(String(markdown));
 }
 
-function escapeHtml(s: string): string {
+export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -225,12 +276,12 @@ function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function truncateText(s: string, maxLen: number): string {
+export function truncateText(s: string, maxLen: number): string {
   if (s.length <= maxLen) return s;
   return `${s.slice(0, maxLen - 1)}…`;
 }
 
-function buildPrayerUpdateBlockHtml(updateHtml: string): string {
+export function buildPrayerUpdateBlockHtml(updateHtml: string): string {
   if (!updateHtml) return '';
   return `<p style="margin: 15px 0 10px 0;"><strong>Update</strong></p><div style="background-color:#ffffff;padding:15px;border-radius:6px;border-left:4px solid #3b82f6;margin:0;">${updateHtml}</div>`;
 }
@@ -274,11 +325,11 @@ const SPOTLIGHT_UPDATE_PLAIN_MAX = 2000;
 export function buildSpotlightEmailTemplateVars(
   appLink: string,
   spotlight: SpotlightEmailCandidate | null,
-  updateMarkdown: string
+  updateMarkdown: string,
 ): SpotlightEmailTemplateVars {
   const updatePlain = truncateText(
     markdownToPlainText(updateMarkdown),
-    SPOTLIGHT_UPDATE_PLAIN_MAX
+    SPOTLIGHT_UPDATE_PLAIN_MAX,
   );
   const updateHtml = updatePlain ? markdownToSafeHtml(updateMarkdown) : '';
   const spotlightUpdateBlockHtml = buildPrayerUpdateBlockHtml(updateHtml);
@@ -304,7 +355,7 @@ export function buildSpotlightEmailTemplateVars(
 
   const descriptionPlain = truncateText(
     markdownToPlainText(spotlight.description),
-    SPOTLIGHT_DESCRIPTION_PLAIN_MAX
+    SPOTLIGHT_DESCRIPTION_PLAIN_MAX,
   );
 
   return {
@@ -332,5 +383,53 @@ export function buildSpotlightEmailTemplateVars(
       spotlightUpdateBlockHtml,
       spotlightLatestUpdateHtml,
     },
+  };
+}
+
+/** Item-reminder email parts. Same expressions the inline helper used at that call site. */
+export function renderPrayerItemReminderEmailParts(
+  descriptionRaw: string,
+  prayerTitle: string,
+  updateRaw: string,
+): {
+  prayerDescriptionText: string;
+  prayerDescriptionHtml: string;
+  updateContentText: string;
+  updateContentHtml: string;
+  updateBlockHtml: string;
+} {
+  const prayerDescriptionText = markdownToPlainText(descriptionRaw) || prayerTitle;
+  const prayerDescriptionHtml = markdownToSafeHtml(descriptionRaw) || escapeHtml(prayerTitle);
+  const updateContentText = markdownToPlainText(updateRaw);
+  const updateContentHtml = markdownToSafeHtml(updateRaw);
+  const updateBlockHtml = buildPrayerUpdateBlockHtml(updateContentHtml);
+  return {
+    prayerDescriptionText,
+    prayerDescriptionHtml,
+    updateContentText,
+    updateContentHtml,
+    updateBlockHtml,
+  };
+}
+
+/** Group-activity prayer description. Raw markdown stays on the caller; these two fields are rendered. */
+export function renderNotifyGroupActivityPrayerMarkdown(descriptionRaw: string): {
+  prayerDescriptionText: string;
+  prayerDescriptionHtml: string;
+} {
+  return {
+    prayerDescriptionText: markdownToPlainText(descriptionRaw),
+    prayerDescriptionHtml: markdownToSafeHtml(descriptionRaw),
+  };
+}
+
+/** Group-activity update body, including the answered-prayer fallback sentence. */
+export function renderNotifyGroupActivityUpdateMarkdown(content: string): {
+  updateContentText: string;
+  updateContentHtml: string;
+} {
+  return {
+    updateContentText: markdownToPlainText(content),
+    updateContentHtml: markdownToSafeHtml(content),
   };
 }

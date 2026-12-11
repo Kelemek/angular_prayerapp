@@ -25,6 +25,7 @@ const testFiles = [
   'supabase/functions/shared/reject-group-only-caller_test.ts',
   'supabase/functions/shared/safe-subscriber-email_test.ts',
   'supabase/functions/shared/postgrest-retry_test.ts',
+  'supabase/functions/shared/email-markdown_test.ts',
   'supabase/functions/shared/planning-center-email-match_test.ts',
   'supabase/functions/scripture/cache-utils_test.ts',
   'supabase/functions/notify-group-activity/gates_test.ts',
