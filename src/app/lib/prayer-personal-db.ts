@@ -153,19 +153,3 @@ export async function rpcIncrementPersonalPrayedFor(
   return { data: result.data, error: result.error };
 }
 
-export async function rpcReorderPersonalPrayers(
-  client: SupabaseClient,
-  args: Record<string, unknown>
-): Promise<{ data: unknown; error: unknown }> {
-  const result = await client.rpc("reorder_personal_prayers", args);
-  return { data: result.data, error: result.error };
-}
-
-export async function rpcPersonalCategoryMutation(
-  client: SupabaseClient,
-  rpcName: "reorder_personal_prayer_categories" | "swap_personal_prayer_categories",
-  args: Record<string, unknown>
-): Promise<{ data: unknown; error: unknown }> {
-  const result = await client.rpc(rpcName, args);
-  return { data: result.data, error: result.error };
-}

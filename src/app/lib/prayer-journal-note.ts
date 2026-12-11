@@ -13,7 +13,7 @@ const JOURNAL_KINDS: readonly PrayerJournalKind[] = [
 
 const RAW_HTML_TAG = /<\/?[a-z][^>]*>/i;
 
-export const PRAYER_JOURNAL_CONTENT_MAX = 20000;
+const PRAYER_JOURNAL_CONTENT_MAX = 20000;
 
 export function isPrayerJournalKind(value: string): value is PrayerJournalKind {
   return (JOURNAL_KINDS as readonly string[]).includes(value);

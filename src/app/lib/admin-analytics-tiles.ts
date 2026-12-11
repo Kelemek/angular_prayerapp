@@ -110,7 +110,7 @@ export const ADMIN_SITE_ANALYTICS_TILES = [
   },
 ] as const satisfies readonly AdminAnalyticsTileFields[];
 
-export type AdminAnalyticsTileDef = (typeof ADMIN_SITE_ANALYTICS_TILES)[number];
+type AdminAnalyticsTileDef = (typeof ADMIN_SITE_ANALYTICS_TILES)[number];
 export type AdminAnalyticsStatKey = AdminAnalyticsTileDef['statKey'];
 
 type AdminAnalyticsStatKeyNamedLoading = Extract<AdminAnalyticsStatKey, 'loading'>;

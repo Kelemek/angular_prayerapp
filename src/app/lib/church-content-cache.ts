@@ -11,7 +11,7 @@ import {
   type PreferencesApi,
 } from './church-content-cache-layers';
 
-export { CHURCH_CACHE_KEEP_KEYS, CHURCH_CACHE_SERVICE_KEYS };
+export { CHURCH_CACHE_KEEP_KEYS,  };
 
 export type ChurchCacheStore = {
   invalidate(key: string): void;

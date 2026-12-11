@@ -1,5 +1,5 @@
 export const PRESENTATION_CARD_SLIDE_MS = 320;
-export const PRESENTATION_SWIPE_AXIS_SLOP_PX = 8;
+const PRESENTATION_SWIPE_AXIS_SLOP_PX = 8;
 
 export type SlideDirection = "next" | "previous";
 export type GestureAxis = "undecided" | "horizontal" | "vertical";
@@ -22,7 +22,7 @@ export type CardMotionState =
     }
   | { phase: "snap-back"; peek: SlideDirection | null };
 
-export type CardLayerTransition = "eased" | "none";
+type CardLayerTransition = "eased" | "none";
 
 export interface CardMotionView {
   currentTransform: string;

@@ -113,7 +113,7 @@ export async function probeLiveOriginReachable(options: {
 }
 
 /** Let the Capacitor WebView finish its first paint before cross-origin navigation. */
-export async function waitForCapacitorWebViewReady(): Promise<void> {
+async function waitForCapacitorWebViewReady(): Promise<void> {
   if (typeof document !== 'undefined' && document.readyState === 'loading') {
     await new Promise<void>((resolve) => {
       document.addEventListener('DOMContentLoaded', () => resolve(), {
@@ -275,7 +275,7 @@ export function startCapacitorLiveBootWatch(
 }
 
 /** Removes the foreground listener between Vitest cases. */
-export function stopCapacitorLiveBootWatchForTesting(): void {
+function stopCapacitorLiveBootWatchForTesting(): void {
   if (liveBootForegroundHandler && typeof window !== 'undefined') {
     window.removeEventListener('app-became-visible', liveBootForegroundHandler);
   }

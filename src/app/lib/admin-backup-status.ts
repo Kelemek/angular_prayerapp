@@ -1,4 +1,4 @@
-export type BackupLogStatus = 'success' | 'failed' | 'in_progress';
+type BackupLogStatus = 'success' | 'failed' | 'in_progress';
 
 export interface BackupLog {
   id: string;
@@ -11,7 +11,7 @@ export interface BackupLog {
   created_at: string;
 }
 
-export interface BackupJsonTable {
+interface BackupJsonTable {
   count?: number;
   error?: string;
   data: Record<string, unknown>[];

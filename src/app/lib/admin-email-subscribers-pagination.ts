@@ -16,15 +16,6 @@ export function emailSubscriberTotalPages(
   return Math.ceil(totalItems / pageSize) || 1;
 }
 
-export function emailSubscriberClampPage(
-  page: number,
-  totalItems: number,
-  pageSize: number,
-): number {
-  const totalPages = emailSubscriberTotalPages(totalItems, pageSize);
-  return Math.max(1, Math.min(page, totalPages));
-}
-
 export function emailSubscriberPaginationRange(
   currentPage: number,
   totalPages: number,

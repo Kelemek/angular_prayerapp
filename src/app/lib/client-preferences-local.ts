@@ -129,7 +129,7 @@ export function mayUseLegacyLocalKeysForEmail(normalizedEmail: string): boolean 
   }
 }
 
-export function markLegacyLocalKeysClaimed(normalizedEmail: string): void {
+function markLegacyLocalKeysClaimed(normalizedEmail: string): void {
   try {
     localStorage.setItem(
       CLIENT_PREFERENCES_LEGACY_CLAIM_KEY,
@@ -169,7 +169,7 @@ export function reconcileClientPreferencesWithDevice(
   return { preferences, divergedFromInput };
 }
 
-export function readClientPreferencesFromLocalMirrors(): ClientPreferences {
+function readClientPreferencesFromLocalMirrors(): ClientPreferences {
   const prefs: ClientPreferences = {
     presentationSettings: readPresentationSettings(),
     memorizeListView: loadMemorizeListView(),

@@ -3,7 +3,7 @@ import type { BadgeCachedItem, BadgeItemType } from './badge-types';
 export const BADGE_READ_PRAYERS_DATA_KEY = 'read_prayers_data';
 export const BADGE_READ_PROMPTS_DATA_KEY = 'read_prompts_data';
 
-export function badgeCacheStorageKey(type: BadgeItemType): string {
+function badgeCacheStorageKey(type: BadgeItemType): string {
   return type === 'prayers' ? 'prayers_cache' : 'prompts_cache';
 }
 

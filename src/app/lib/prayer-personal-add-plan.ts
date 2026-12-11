@@ -5,7 +5,7 @@ import {
   personalCategoryAtLimitMessage,
 } from './prayer-personal-update';
 
-export type PersonalCategoryMaxOrderQuery = (
+type PersonalCategoryMaxOrderQuery = (
   userEmail: string,
   category: string | null,
   range: CategoryDisplayOrderRange

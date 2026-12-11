@@ -61,9 +61,6 @@ export const TOUR_SETTINGS_FEEDBACK_DETAILS_ID = 'tour-settings-feedback-details
 export const TOUR_SETTINGS_THEME_ID = 'tour-settings-theme';
 /** Second step of theme tour: **High Contrast** family row in the Family dropdown (Day/Night resolved palettes). */
 export const TOUR_SETTINGS_THEME_HIGH_CONTRAST_ID = 'tour-settings-theme-high-contrast';
-export const TOUR_SETTINGS_THEME_BLOSSOM_ID = 'tour-settings-theme-blossom';
-export const TOUR_SETTINGS_THEME_CHRISTMAS_LIGHT_ID = 'tour-settings-theme-christmas-light';
-export const TOUR_SETTINGS_THEME_CHRISTMAS_DARK_ID = 'tour-settings-theme-christmas-dark';
 export const TOUR_SETTINGS_TEXT_SIZE_ID = 'tour-settings-text-size';
 export const TOUR_SETTINGS_PUSH_ID = 'tour-settings-push-notifications';
 export const TOUR_SETTINGS_BADGES_ID = 'tour-settings-badges';
@@ -83,8 +80,6 @@ export const TOUR_PRAYER_PRAY_FOR_ID = 'tour-prayer-pray-for';
 export const TOUR_PRAYER_REMINDER_BELL_ID = 'tour-prayer-reminder-bell';
 /** Home prayer list search field (`PrayerFiltersComponent`). */
 export const TOUR_BTN_SEARCH_ID = 'tour-btn-search';
-export const TOUR_BTN_SEARCH_MOBILE_ID = TOUR_BTN_SEARCH_ID;
-export const TOUR_BTN_SEARCH_DESKTOP_ID = TOUR_BTN_SEARCH_ID;
 export const TOUR_PRAYER_SEARCH_ID = 'tour-prayer-search';
 
 /** Hands-on Personal Prayers help tour — sample prayer (must match `PrayerFormComponent` + Home helpers). */
@@ -124,11 +119,6 @@ export const TOUR_PRESENTATION_SETTINGS_MODAL_ID = 'tour-presentation-settings-m
 export const TOUR_PRESENTATION_SETTING_THEME_ID = 'tour-presentation-setting-theme';
 export const TOUR_PRESENTATION_SETTING_THEME_HIGH_CONTRAST_ID =
   'tour-presentation-setting-theme-high-contrast';
-export const TOUR_PRESENTATION_SETTING_THEME_BLOSSOM_ID = 'tour-presentation-setting-theme-blossom';
-export const TOUR_PRESENTATION_SETTING_THEME_CHRISTMAS_LIGHT_ID =
-  'tour-presentation-setting-theme-christmas-light';
-export const TOUR_PRESENTATION_SETTING_THEME_CHRISTMAS_DARK_ID =
-  'tour-presentation-setting-theme-christmas-dark';
 export const TOUR_PRESENTATION_SETTING_SMART_ID = 'tour-presentation-setting-smart';
 export const TOUR_PRESENTATION_SETTING_DURATION_ID = 'tour-presentation-setting-duration';
 export const TOUR_PRESENTATION_SETTING_SMART_INFO_ID = 'tour-presentation-setting-smart-info';

@@ -5,7 +5,7 @@
  */
 
 /** TipTap hard breaks: `\` + newline or two spaces + newline → plain newline. */
-export function normalizeMarkdownHardBreaks(markdown: string): string {
+function normalizeMarkdownHardBreaks(markdown: string): string {
   return markdown.replace(/\\(\r?\n)/g, '\n').replace(/ {2,}(\r?\n)/g, '\n');
 }
 
@@ -13,7 +13,7 @@ export function normalizeMarkdownHardBreaks(markdown: string): string {
  * TipTap's Underline mark serializes as ++text++. Expand to `<u>` before `marked`
  * (skipping fenced code blocks so literal ++ in code is preserved).
  */
-export function expandTiptapUnderlineForMarked(markdown: string): string {
+function expandTiptapUnderlineForMarked(markdown: string): string {
   const segments = markdown.split(/(```[\s\S]*?```)/g);
   return segments
     .map((segment) => {

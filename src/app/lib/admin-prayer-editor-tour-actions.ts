@@ -49,7 +49,7 @@ export function prayerEditorManageTourAddUpdateState(
   return buildManageTourAddUpdatePrep(displayPrayers);
 }
 
-export function prayerEditorManageTourSectionExpand(
+function prayerEditorManageTourSectionExpand(
   gate: PrayerEditorSectionGate,
 ): PrayerEditorSectionGate & { runInitialSearch: boolean } {
   return prayerEditorTourExpandSection(gate);

@@ -1,7 +1,7 @@
 import { shouldOpenFixedPopoverUp } from '../../lib/fixed-popover-placement';
 
-export const CARD_ACTIONS_OVERFLOW_ITEM_HEIGHT_PX = 44;
-export const CARD_ACTIONS_OVERFLOW_PANEL_PADDING_PX = 8;
+const CARD_ACTIONS_OVERFLOW_ITEM_HEIGHT_PX = 44;
+const CARD_ACTIONS_OVERFLOW_PANEL_PADDING_PX = 8;
 export const CARD_ACTIONS_OVERFLOW_MIN_WIDTH_PX = 192;
 
 export function estimateCardActionsOverflowHeight(itemCount: number): number {

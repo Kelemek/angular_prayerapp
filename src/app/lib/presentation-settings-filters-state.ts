@@ -125,4 +125,4 @@ export function statusFiltersMatchApplied(
   );
 }
 
-export { toggleMultiSelectItem, isAllOptionsSelected };
+export { toggleMultiSelectItem,  };

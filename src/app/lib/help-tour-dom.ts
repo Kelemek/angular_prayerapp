@@ -178,14 +178,14 @@ export function getMemorizeEmptyStateEl(): HTMLElement | null {
   return document.getElementById(TOUR_MEMORIZE_EMPTY_STATE_ID);
 }
 
-export function getMemorizeSampleCardEl(): HTMLElement | null {
+function getMemorizeSampleCardEl(): HTMLElement | null {
   if (typeof document === 'undefined') {
     return null;
   }
   return document.getElementById(TOUR_MEMORIZE_SAMPLE_CARD_ID);
 }
 
-export function getMemorizeSampleTableEl(): HTMLElement | null {
+function getMemorizeSampleTableEl(): HTMLElement | null {
   if (typeof document === 'undefined') {
     return null;
   }

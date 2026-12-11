@@ -1,6 +1,6 @@
 import { promptManagerTourExpandSection } from './admin-prompt-manager-tour-actions';
 
-export interface PromptManagerTourSectionGateHost {
+interface PromptManagerTourSectionGateHost {
   sectionExpanded: boolean;
   sectionInitialLoadDone: boolean;
 }

@@ -17,7 +17,7 @@ export interface EmailSubscriberSearchRunParams {
   previousCsvSuccess: string | null;
 }
 
-export interface EmailSubscriberSearchRunSuccess {
+interface EmailSubscriberSearchRunSuccess {
   ok: true;
   allSubscribers: EmailSubscriberRow[];
   totalItems: number;
@@ -27,7 +27,7 @@ export interface EmailSubscriberSearchRunSuccess {
   csvSuccess: string | null;
 }
 
-export interface EmailSubscriberSearchRunFailure {
+interface EmailSubscriberSearchRunFailure {
   ok: false;
   error: string;
 }

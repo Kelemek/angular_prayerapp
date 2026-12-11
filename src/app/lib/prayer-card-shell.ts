@@ -3,7 +3,6 @@ import { isMemberPrayerId } from './prayer-card-kind';
 import {
   getPrayerCardVariantLayout,
   type PrayerCardVariant,
-  type PrayerCardVariantLayout,
 } from './prayer-card-layout';
 import {
   getPrayerStatusBorderClasses,
@@ -11,7 +10,7 @@ import {
 } from './prayer-status-header';
 
 /** Same 2px church-blue outline as Current cards (`getPrayerStatusBorderClasses('current')`). */
-export const PLANNING_CENTER_MEMBER_BORDER_CLASS =
+const PLANNING_CENTER_MEMBER_BORDER_CLASS =
   '!border-[#0047AB] dark:!border-[#0047AB]';
 
 export function getPrayerCardBorderClass(
@@ -36,19 +35,3 @@ export function getPrayerCardShellClasses(
   const border = variant === 'presentation' ? '' : borderClass;
   return joinCardShellClassParts(layout.shellBaseClasses, layout, border);
 }
-
-export function getPrayerCardShellClassesFromPrayer(
-  variant: PrayerCardVariant,
-  prayerId: string,
-  prayerStatus: string,
-  isPersonal: boolean
-): string {
-  const borderClass = getPrayerCardBorderClass(
-    prayerId,
-    prayerStatus,
-    isPersonal
-  );
-  return getPrayerCardShellClasses(variant, borderClass);
-}
-
-export type { PrayerCardVariantLayout };

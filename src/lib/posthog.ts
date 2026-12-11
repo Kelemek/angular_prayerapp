@@ -33,7 +33,7 @@ export function resetPostHogForTesting(): void {
   initialized = false;
 }
 
-export function isPostHogConfigured(): boolean {
+function isPostHogConfigured(): boolean {
   const key = environment.posthogKey?.trim();
   return !!key && key !== 'undefined';
 }
@@ -111,4 +111,4 @@ export function capturePostHogEvent(
   }
 }
 
-export { posthog };
+;

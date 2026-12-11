@@ -1,7 +1,7 @@
 import type { PrayerEditorPrayer } from './admin-prayer-editor-types';
 import { prayerEditorBulkStatusLabel } from './admin-prayer-editor-commands';
 
-export type PrayerEditorConfirmationKind =
+type PrayerEditorConfirmationKind =
   | 'deleteOne'
   | 'deleteMany'
   | 'bulkStatus'

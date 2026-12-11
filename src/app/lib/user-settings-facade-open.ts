@@ -6,7 +6,7 @@ import {
   getUserSettingsDisplayName,
   getUserSettingsUserInfo } from './user-settings-user-info';
 
-export function scheduleUserSettingsScrollToSection(host: UserSettingsFacade): void {
+function scheduleUserSettingsScrollToSection(host: UserSettingsFacade): void {
   if (!host.scrollToSectionId) {
     return;
   }

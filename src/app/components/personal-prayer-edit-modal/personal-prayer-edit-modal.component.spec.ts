@@ -760,9 +760,6 @@ describe('PersonalPrayerEditModalComponent', () => {
 
   describe('Category Dropdown - onCategoryKeyDown', () => {
     beforeEach(() => {
-      vi.useRealTimers();
-      component.ngOnInit();
-      vi.useFakeTimers();
       component.filteredCategories = ['Health', 'Family', 'Work'];
       component.showCategoryDropdown = true;
       component.selectedCategoryIndex = -1;
@@ -855,7 +852,7 @@ describe('PersonalPrayerEditModalComponent', () => {
       expect(component.selectCategory).not.toHaveBeenCalled();
     });
 
-    it.skip('should close dropdown with Escape key', () => {
+    it('should close dropdown with Escape key', () => {
       const event = {
         key: 'Escape',
         preventDefault: vi.fn()
@@ -905,7 +902,7 @@ describe('PersonalPrayerEditModalComponent', () => {
       expect(event.preventDefault).toHaveBeenCalled();
     });
 
-    it.skip('should call markForCheck after keyboard navigation', () => {
+    it('should call markForCheck after keyboard navigation', () => {
       vi.useRealTimers();
       const event = {
         key: 'ArrowDown',

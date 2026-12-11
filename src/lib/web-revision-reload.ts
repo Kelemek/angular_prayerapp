@@ -8,7 +8,7 @@ export const WEB_REVISION_RELOADED_FOR_KEY = 'cp_web_revision_reloaded_for';
 
 export const WEB_REVISION_CHECK_THROTTLE_MS = 60_000;
 
-export const WEB_REVISION_WATCH_INTERVAL_MS = 120_000;
+const WEB_REVISION_WATCH_INTERVAL_MS = 120_000;
 
 /** Mounted only while a memorize practice session is open. */
 export const MEMORIZATION_SESSION_SELECTOR = 'app-memorization-practice-session';
@@ -46,7 +46,7 @@ export function shouldSkipWebRevisionCheck(options: {
   return false;
 }
 
-export function isTextEntryControl(el: Element | null): boolean {
+function isTextEntryControl(el: Element | null): boolean {
   if (!el) {
     return false;
   }
@@ -69,7 +69,7 @@ export function isTextEntryControl(el: Element | null): boolean {
   return html.getAttribute('role') === 'textbox';
 }
 
-export function isElementVisible(el: Element): boolean {
+function isElementVisible(el: Element): boolean {
   const html = el as HTMLElement;
   if (!html.isConnected || html.hidden) {
     return false;
@@ -101,7 +101,7 @@ export function isMemorizationSessionActive(
  * True while the user is typing in a field, still inside a form/dialog, or has
  * unsaved text in a visible textarea / contenteditable.
  */
-export function isActivelyEditingForm(
+function isActivelyEditingForm(
   root: Document = document
 ): boolean {
   const focused = root.activeElement;

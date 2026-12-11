@@ -29,7 +29,7 @@ export function scriptureHoverPreviewModalWidthCapPx(viewportWidth: number): num
   return SCRIPTURE_HOVER_PREVIEW_MODAL_WIDTH_CAP_DEFAULT_PX;
 }
 
-export function scriptureHoverPreviewModalMaxHeightPx(
+function scriptureHoverPreviewModalMaxHeightPx(
   viewportHeight: number,
   pad: number
 ): number {
@@ -40,7 +40,7 @@ export function scriptureHoverPreviewModalMaxHeightPx(
   );
 }
 
-export function scriptureHoverPreviewLayoutViewportSize(): { w: number; h: number } {
+function scriptureHoverPreviewLayoutViewportSize(): { w: number; h: number } {
   const vv = window.visualViewport;
   const rawW = vv?.width ?? document.documentElement?.clientWidth ?? window.innerWidth;
   const rawH = vv?.height ?? document.documentElement?.clientHeight ?? window.innerHeight;

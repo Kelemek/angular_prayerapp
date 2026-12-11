@@ -249,7 +249,7 @@ export function personalPrayerRequestFromInsertedRow(
   };
 }
 
-export function prependPersonalPrayerToList(
+function prependPersonalPrayerToList(
   prayers: PrayerRequest[],
   newPrayer: PrayerRequest
 ): PrayerRequest[] {

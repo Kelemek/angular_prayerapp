@@ -3,8 +3,6 @@ import { wireGatedSupabaseMock } from "../../testing/supabase-service-mock";
 import { BehaviorSubject } from "rxjs";
 import { LoginComponent } from "./login.component";
 import { LoginAuthCoordinator } from "../../services/login-auth.coordinator";
-import { LoginMfaCoordinator } from "../../services/login-mfa.coordinator";
-import { LoginLifecycleCoordinator } from "../../services/login-lifecycle.coordinator";
 import { createLoginCoordinators } from "../../services/login-coordinator-wiring";
 import type { LoginPageBindings } from "../../services/login-page-bindings";
 
@@ -107,7 +105,7 @@ export const mockMatchMedia = (matches = false) => ({
   removeListener: vi.fn(),
 });
 
-export const mockPhasePanels = (focusMfaInput = vi.fn()) =>
+const mockPhasePanels = (focusMfaInput = vi.fn()) =>
   ({ focusMfaInput }) as unknown as LoginComponent["phasePanels"];
 
 let componentsToCleanup: LoginComponent[] = [];
@@ -130,13 +128,7 @@ export const cleanupLoginComponents = () => {
 export const authFor = (comp: LoginComponent) =>
   (comp as unknown as { loginAuth: LoginAuthCoordinator }).loginAuth;
 
-export const mfaFor = (comp: LoginComponent) =>
-  (comp as unknown as { mfa: LoginMfaCoordinator }).mfa;
-
-export const lifecycleFor = (comp: LoginComponent) =>
-  (comp as unknown as { lifecycle: LoginLifecycleCoordinator }).lifecycle;
-
-export const makeComponentWithMocks = (
+const makeComponentWithMocks = (
   adminAuth: LoginTestMocks["adminAuthService"],
   supabase: LoginTestMocks["supabaseService"],
   emailNotif: LoginTestMocks["emailNotificationService"],

@@ -9,7 +9,7 @@ import {
 } from './admin-prayer-editor-confirmation-apply';
 import { dispatchPrayerEditorConfirmation } from './admin-prayer-editor-confirmation-dispatch';
 
-export interface PrayerEditorConfirmationRunnerState {
+interface PrayerEditorConfirmationRunnerState {
   searchResults: Parameters<typeof prayerEditorConfirmationListState>[0]['searchResults'];
   allPrayers: Parameters<typeof prayerEditorConfirmationListState>[0]['allPrayers'];
   selectedPrayers: Set<string>;

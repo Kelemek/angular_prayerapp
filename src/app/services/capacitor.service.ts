@@ -15,13 +15,7 @@ export interface PushNotificationToken {
   platform: 'ios' | 'android' | 'web';
 }
 
-export interface PushNotificationPayload {
-  title: string;
-  body: string;
-  data?: Record<string, string>;
-}
-
-export type PushNotificationEventType =
+type PushNotificationEventType =
   | 'prayer_approved'
   | 'update_approved'
   | 'prayer_update'

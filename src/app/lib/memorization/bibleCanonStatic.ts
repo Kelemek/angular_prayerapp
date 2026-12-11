@@ -4,7 +4,7 @@
  * Re-run the script to refresh from aruljohn/Bible-kjv if needed.
  */
 
-export type BibleCanonTestament = 'ot' | 'nt'
+type BibleCanonTestament = 'ot' | 'nt'
 
 export interface BibleCanonBookStatic {
   id: string

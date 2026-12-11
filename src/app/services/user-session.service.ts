@@ -12,8 +12,8 @@ import { resolveClientPreferencesFromSubscriberRow } from '../lib/client-prefere
 import { reconcileClientPreferencesWithDevice } from '../lib/client-preferences-local';
 import { ChurchContentCacheService } from './church-content-cache.service';
 
-export const PRAYER_COOLDOWN_MIN_HOURS = 1;
-export const PRAYER_COOLDOWN_MAX_HOURS = 168;
+const PRAYER_COOLDOWN_MIN_HOURS = 1;
+const PRAYER_COOLDOWN_MAX_HOURS = 168;
 export const DEFAULT_PERSONAL_PRAYER_COOLDOWN_HOURS = 4;
 
 export function clampPrayerCooldownHours(

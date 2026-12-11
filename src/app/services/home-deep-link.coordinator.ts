@@ -10,14 +10,6 @@ export type HomeEmailFilterTab =
   | "archived"
   | "memorize";
 
-export type HomeDeepLinkQueryParamKey =
-  | "filter"
-  | "groupId"
-  | "prayerId"
-  | "promptId"
-  | "verseRef"
-  | "verseTranslation";
-
 const MAX_DEEP_LINK_SCROLL_BURSTS = 12;
 
 @Injectable()

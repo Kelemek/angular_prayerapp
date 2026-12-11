@@ -1,6 +1,6 @@
 import type { PrayerTypeRecord } from '../types/prayer';
 
-export type PrayerTypeConfirmationKind =
+type PrayerTypeConfirmationKind =
   | 'delete'
   | 'toggleBooklet'
   | 'toggleActive';

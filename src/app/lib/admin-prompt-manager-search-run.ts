@@ -3,12 +3,12 @@ import type { PrayerPrompt } from '../types/prayer';
 import { adminErrorMessage } from './admin-error-message';
 import { searchPrayerPrompts } from './admin-prompt-manager-fetch';
 
-export interface PromptManagerSearchRunSuccess {
+interface PromptManagerSearchRunSuccess {
   ok: true;
   prompts: PrayerPrompt[];
 }
 
-export interface PromptManagerSearchRunFailure {
+interface PromptManagerSearchRunFailure {
   ok: false;
   errorMessage: string;
 }

@@ -1,8 +1,8 @@
 /** Breathing room below optional top chrome when measuring legacy switcher hosts. */
-export const APP_TOP_CHROME_OVERLAY_GAP = '0.75rem';
+const APP_TOP_CHROME_OVERLAY_GAP = '0.75rem';
 
 /** Sticky app chrome above main content (legacy; org switcher moved to Settings). */
-export function measureAppTopChromeInsetPx(): number {
+function measureAppTopChromeInsetPx(): number {
   return 0;
 }
 

@@ -10,9 +10,7 @@ import {
   RECITE_VERSE_LIMIT_MESSAGE,
   isRecitePracticeMode } from '../memorization-recite/integration';
 import { type ReciteAttemptMetrics } from '../memorization-recite/memorization-recite-practice.component';
-import type { PracticeSessionResult } from '../services/memorization.service';
 import {
-  
   type MemorizationPracticeMode,
   type MemorizedItem } from '../types/memorization';
 import { pickRandomAllDoneMessage } from './memorization/memorizationEncouragementMessages';
@@ -106,7 +104,7 @@ import {
   runPracticeSessionOnPracticeInput } from './memorization-practice-session-round-run';
 import { MemorizationPracticeSessionFacadeBase } from './memorization-practice-session-facade-base';
 
-export type { PracticeSessionResult };
+;
 
 @Injectable()
 export class MemorizationPracticeSessionFacade

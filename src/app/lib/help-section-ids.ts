@@ -17,7 +17,7 @@ export const HELP_SECTION_ID_APP_SETTINGS = 'help_settings';
 export const HELP_SECTION_ID_FILTERING = 'help_filtering';
 
 /** Section ids that expose a **Start guided tour** button in the Help modal. */
-export const HELP_SECTION_IDS_WITH_UI_TOUR: ReadonlySet<string> = new Set([
+const HELP_SECTION_IDS_WITH_UI_TOUR: ReadonlySet<string> = new Set([
   HELP_SECTION_ID_PRAYERS,
   HELP_SECTION_ID_PROMPTS,
   HELP_SECTION_ID_ENCOURAGEMENT,

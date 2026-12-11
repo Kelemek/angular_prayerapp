@@ -8,7 +8,7 @@ import {
   AdminHelpDriverTourService,
 } from './admin-help-driver-tour.service';
 
-export type AdminHelpTourSettingsTab = 'email' | 'content' | 'tools';
+type AdminHelpTourSettingsTab = 'email' | 'content' | 'tools';
 
 export interface AdminHelpTourHost {
   closeHelp(): void;
@@ -21,7 +21,7 @@ export interface AdminHelpTourHost {
   getMemorizeRecommendations(): AdminHelpTourMemorizeRecommendations | undefined;
 }
 
-export interface AdminHelpTourEmailSettings {
+interface AdminHelpTourEmailSettings {
   prepareEmailSubscribersTour(): void;
   prepareEmailSubscribersOverviewTour(): void | Promise<void>;
   openAddSubscriberFormForTour(): void;
@@ -32,7 +32,7 @@ export interface AdminHelpTourEmailSettings {
   clearEmailSubscribersTourDemoForm(): void;
 }
 
-export interface AdminHelpTourPrayerSearch {
+interface AdminHelpTourPrayerSearch {
   preparePrayerEditorTourInitialState(): void;
   openCreatePrayerFormForTour(): void;
   preparePrayerEditorManageTourInitialState(): Promise<boolean>;
@@ -43,11 +43,11 @@ export interface AdminHelpTourPrayerSearch {
   resetPrayerEditorManageTourUi(): void;
 }
 
-export interface AdminHelpTourPrepare {
+interface AdminHelpTourPrepare {
   prepareTourInitialState(): Promise<unknown>;
 }
 
-export interface AdminHelpTourMemorizeRecommendations {
+interface AdminHelpTourMemorizeRecommendations {
   prepareTourInitialState(): Promise<boolean>;
 }
 

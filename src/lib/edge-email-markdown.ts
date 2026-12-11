@@ -216,7 +216,7 @@ export function markdownToPlainText(markdown: string | null | undefined): string
   return stripMarkdownSyntaxToPlainText(String(markdown));
 }
 
-export function escapeHtml(s: string): string {
+function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -225,12 +225,12 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export function truncateText(s: string, maxLen: number): string {
+function truncateText(s: string, maxLen: number): string {
   if (s.length <= maxLen) return s;
   return `${s.slice(0, maxLen - 1)}…`;
 }
 
-export function buildPrayerUpdateBlockHtml(updateHtml: string): string {
+function buildPrayerUpdateBlockHtml(updateHtml: string): string {
   if (!updateHtml) return '';
   return `<p style="margin: 15px 0 10px 0;"><strong>Update</strong></p><div style="background-color:#ffffff;padding:15px;border-radius:6px;border-left:4px solid #3b82f6;margin:0;">${updateHtml}</div>`;
 }

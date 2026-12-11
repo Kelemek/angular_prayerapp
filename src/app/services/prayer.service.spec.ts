@@ -721,10 +721,6 @@ describe('PrayerService', () => {
     expect((service as any).realtimeChannel).toBeNull();
   });
 
-  it.skip('inactivity timer callback executes when advanced', async () => {
-    // This test is skipped - the fake timer behavior is unreliable
-  });
-
   it('scheduleResumeRefresh after debounce calls ensureConnected and loadPrayers(true)', async () => {
     const loadSpy = vi.spyOn(service as any, 'loadPrayers').mockResolvedValue(undefined);
     const ensureSpy = vi.spyOn(supabase, 'ensureConnected').mockResolvedValue(undefined);
@@ -1742,10 +1738,6 @@ describe('PrayerService - Integration Tests', () => {
     );
         expect(s).toBeTruthy();
       }).not.toThrow();
-    });
-
-    it.skip('cleanup handles removeChannel errors gracefully', async () => {
-      // Skipped - property access issues with type casting
     });
 
     it('ngOnDestroy calls removeChannel when channel exists', () => {
@@ -5824,7 +5816,7 @@ describe('PrayerService - Integration Tests', () => {
         expect(result).toBe(false);
       });
 
-      it.skip('should handle database errors during reorder', async () => {
+      it('should handle database errors during reorder', async () => {
         const mockEmail = 'user@example.com';
         
         mockSupabaseService.client.auth = {
@@ -6839,7 +6831,7 @@ describe('PrayerService - Integration Tests', () => {
     });
 
     describe('updatePersonalPrayer', () => {
-      it.skip('should update prayer and refresh cache', async () => {
+      it('should update prayer and refresh cache', async () => {
         const mockEmail = 'user@example.com';
         
         mockSupabaseService.client.auth = {

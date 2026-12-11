@@ -23,8 +23,3 @@ export interface HelpSectionInput {
   icon: string;
   content: HelpContent[];
 }
-
-export interface HelpCategory {
-  category: string;
-  sections: HelpSection[];
-}

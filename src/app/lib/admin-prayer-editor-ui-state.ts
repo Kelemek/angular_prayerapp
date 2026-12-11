@@ -1,5 +1,4 @@
 import {
-  EMPTY_PRAYER_EDITOR_EDIT_FORM,
   EMPTY_PRAYER_EDITOR_EDIT_UPDATE_FORM,
   EMPTY_PRAYER_EDITOR_NEW_UPDATE,
   type PrayerEditorEditForm,
@@ -135,26 +134,6 @@ export function prayerEditorCancelEditUpdateState(): {
   editUpdateForm: PrayerEditorEditUpdateForm;
 } {
   return {
-    editingUpdateId: null,
-    editingUpdatePrayerId: null,
-    editUpdateForm: { ...EMPTY_PRAYER_EDITOR_EDIT_UPDATE_FORM },
-  };
-}
-
-export function prayerEditorResetTransientEditorState(): {
-  editingPrayer: null;
-  editForm: PrayerEditorEditForm;
-  addingUpdate: null;
-  newUpdate: PrayerEditorNewUpdate;
-  editingUpdateId: null;
-  editingUpdatePrayerId: null;
-  editUpdateForm: PrayerEditorEditUpdateForm;
-} {
-  return {
-    editingPrayer: null,
-    editForm: { ...EMPTY_PRAYER_EDITOR_EDIT_FORM },
-    addingUpdate: null,
-    newUpdate: { ...EMPTY_PRAYER_EDITOR_NEW_UPDATE },
     editingUpdateId: null,
     editingUpdatePrayerId: null,
     editUpdateForm: { ...EMPTY_PRAYER_EDITOR_EDIT_UPDATE_FORM },

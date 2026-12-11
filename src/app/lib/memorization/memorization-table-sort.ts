@@ -15,7 +15,7 @@ import type {
 } from './memorization-list-prefs';
 import { parseReference } from './parse-scripture-reference';
 
-export const MASTER_LEVEL_SORT_ORDER: Record<MemorizationMasterLevel, number> = {
+const MASTER_LEVEL_SORT_ORDER: Record<MemorizationMasterLevel, number> = {
   learning: 0,
   practicing: 1,
   mastered: 2,

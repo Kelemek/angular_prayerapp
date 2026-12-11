@@ -15,7 +15,7 @@ export interface PresentationControlsInputHost {
 }
 
 /** Skip presentation shortcuts while the user is typing in a form control or rich text editor. */
-export function shouldIgnorePresentationKeyboardEvent(
+function shouldIgnorePresentationKeyboardEvent(
   event: KeyboardEvent
 ): boolean {
   const target = event.target;
