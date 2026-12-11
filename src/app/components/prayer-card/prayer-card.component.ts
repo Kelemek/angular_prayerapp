@@ -35,10 +35,7 @@ import {
   shouldSkipPrayForExplanationModal,
 } from '../../lib/prayer-card-pray-for-modal';
 import { runPrayerCardPrayFor } from '../../lib/prayer-card-pray-for-run';
-import {
-  showPrayerCardGroupMarkAnsweredButton,
-  type PrayerCardPermissionContext,
-} from '../../lib/prayer-card-permissions';
+import { type PrayerCardPermissionContext } from '../../lib/prayer-card-permissions';
 import {
   ensurePrayerCardItemRemindersLoaded,
   remindersForPrayerCard,
@@ -55,11 +52,7 @@ import {
   buildPrayerCardDeletionRequest,
   buildPrayerCardUpdateDeletionRequest,
 } from '../../lib/prayer-card-delete-requests';
-import { prayerUpdateDeleteAction } from '../../lib/prayer-card-permissions';
-import {
-  getPrayerCardUserEmail,
-  isCurrentUserPrayerRequester,
-} from '../../lib/prayer-card-user-context';
+import { getPrayerCardUserEmail } from '../../lib/prayer-card-user-context';
 import { PrayerCardBadgeWire } from '../../lib/prayer-card-badge-wire';
 import {
   applyPrayerCardDeleteUiPatch,
@@ -70,7 +63,6 @@ import {
 } from '../../lib/prayer-card-delete-ui';
 import {
   buildPrayerCardAddUpdateEvent,
-  personalAnsweredStatusModalMode,
   prayerCardUpdateActionsMode,
   prayerUpdateFromRecord,
 } from '../../lib/prayer-card-mutations';
@@ -79,6 +71,32 @@ import {
   journalKindForCard,
   type PrayerJournalKind,
 } from '../../lib/prayer-journal-note';
+import {
+  confirmPersonalAnsweredPlan,
+  confirmPersonalUnansweredPlan,
+  nextPersonalAnsweredCategory,
+  personalAnsweredClickPlan,
+  personalAnsweredUpdateBlocked,
+  prayerCardActsAsPersonal,
+  prayerCardPrayForUsesPersonalRow,
+  prayerCardUpdateDeleteAction,
+} from '../../../lib/prayer-card-decisions';
+import {
+  canEditGroupPrayer,
+  canMarkGroupPrayerAnswered,
+  prayerCardPermissionContext,
+  prayerCardReminderEmail,
+  prayerCardViewStateInput,
+  showMarkAsAnsweredOnUpdate,
+  showPrayForOnCard,
+  showPrayedForBadgeOnCard,
+  showPrayingCountOnCard,
+} from '../../../lib/prayer-card-view';
+import {
+  prayerCardPrayedCountReplacement,
+  prayerCardToggleAnsweredEvent,
+  prayerWithPersonalCategoryResult,
+} from '../../../lib/prayer-card-writes';
 import { scheduleHomePrayerVirtualScrollRemeasure } from '../../lib/home-prayer-virtual-scroll';
 import type {
   PrayerCardAddUpdateEvent,
@@ -290,36 +308,34 @@ export class PrayerCardComponent
   }
 
   get canEditGroupPrayer(): boolean {
-    if (!this.groupName) {
-      return false;
-    }
-    return isCurrentUserPrayerRequester(this.sessionEmail, this.prayer?.email);
+    return canEditGroupPrayer(
+      this.groupName,
+      () => this.sessionEmail,
+      this.prayer?.email,
+    );
   }
 
   get canMarkGroupPrayerAnswered(): boolean {
-    if (!this.groupName) {
-      return false;
-    }
-    return showPrayerCardGroupMarkAnsweredButton(this.permissionContext());
+    return canMarkGroupPrayerAnswered(this.groupName, () => this.permissionContext());
   }
 
   get showMarkAsAnsweredOnUpdate(): boolean {
-    if (!this.groupName) {
-      return true;
-    }
-    return this.canMarkGroupPrayerAnswered;
+    return showMarkAsAnsweredOnUpdate(
+      this.groupName,
+      () => this.canMarkGroupPrayerAnswered,
+    );
   }
 
   get showPrayForOnCard(): boolean {
-    return (
-      this.viewState.showActionRow &&
-      this.showPrayForButton &&
-      !this.groupPrayForDisabled
+    return showPrayForOnCard(
+      this.viewState.showActionRow,
+      this.showPrayForButton,
+      this.groupPrayForDisabled,
     );
   }
 
   get showPrayingCountOnCard(): boolean {
-    return this.viewState.showActionRow && this.showPrayingCount;
+    return showPrayingCountOnCard(this.viewState.showActionRow, this.showPrayingCount);
   }
 
   get journalKind(): PrayerJournalKind {
@@ -337,43 +353,27 @@ export class PrayerCardComponent
   }
 
   get showPrayedForBadgeOnCard(): boolean {
-    return this.viewState.showPrayedForBadge && !this.groupPrayForDisabled;
+    return showPrayedForBadgeOnCard(
+      this.viewState.showPrayedForBadge,
+      this.groupPrayForDisabled,
+    );
   }
 
   private permissionContext(): PrayerCardPermissionContext {
-    return {
-      prayerId: this.prayer.id,
-      prayerEmail: this.prayer.email,
-      isAdmin: this.isAdmin,
-      isPersonal: this.isPersonal,
-      deletionsAllowed: this.deletionsAllowed,
-      updatesAllowed: this.updatesAllowed,
-      currentUserEmail: getPrayerCardUserEmail(this.userSessionService),
-      allowGroupOwnerDelete: this.allowGroupOwnerDelete,
-      isGroupPrayer: !!this.groupName,
-      groupUpdatesRequesterOnly: this.groupUpdatesRequesterOnly,
-      groupAnsweredRequesterOnly: this.groupAnsweredRequesterOnly,
-      groupPrayForDisabled: this.groupPrayForDisabled,
-    };
+    return prayerCardPermissionContext(
+      this,
+      getPrayerCardUserEmail(this.userSessionService),
+    );
   }
 
   get viewState() {
-    return computePrayerCardViewState({
-      variant: this.variant,
-      prayer: this.prayer,
-      isAdmin: this.isAdmin,
-      isPersonal: this.isPersonal,
-      activeFilter: this.activeFilter,
-      deletionsAllowed: this.deletionsAllowed,
-      updatesAllowed: this.updatesAllowed,
-      reminderSessionEmail: this.reminderSessionEmail(),
-      currentUserEmail: getPrayerCardUserEmail(this.userSessionService),
-      allowGroupOwnerDelete: this.allowGroupOwnerDelete,
-      isGroupPrayer: !!this.groupName,
-      groupUpdatesRequesterOnly: this.groupUpdatesRequesterOnly,
-      groupAnsweredRequesterOnly: this.groupAnsweredRequesterOnly,
-      groupPrayForDisabled: this.groupPrayForDisabled,
-    });
+    return computePrayerCardViewState(
+      prayerCardViewStateInput(
+        this,
+        this.reminderSessionEmail(),
+        getPrayerCardUserEmail(this.userSessionService),
+      ),
+    );
   }
 
   getBorderClass(): string {
@@ -389,7 +389,7 @@ export class PrayerCardComponent
   }
 
   reminderSessionEmail(): string {
-    return this.userSessionService.getCurrentSession()?.email?.trim() ?? '';
+    return prayerCardReminderEmail(this.userSessionService.getCurrentSession()?.email);
   }
 
   hasReminderForPrayer(): boolean {
@@ -412,7 +412,7 @@ export class PrayerCardComponent
       this.prayer?.id ?? '',
       this.isPersonal,
       false,
-      !!this.groupName
+      !!this.groupName,
     );
   }
 
@@ -515,7 +515,7 @@ export class PrayerCardComponent
       {
         prayerId,
         isMember,
-        isPersonal: this.isPersonal && !this.groupName,
+        isPersonal: prayerCardPrayForUsesPersonalRow(this.isPersonal, this.groupName),
         isGroupPrayer: !!this.groupName,
         usePersonalCooldown: usesPersonalCooldown,
       }
@@ -527,8 +527,9 @@ export class PrayerCardComponent
     }
 
     prayedForPrayer.prayed_for_count = newCount;
-    if (this.prayer?.id === prayerId) {
-      this.prayer = { ...this.prayer, prayed_for_count: newCount };
+    const replacement = prayerCardPrayedCountReplacement(this.prayer, prayerId, newCount);
+    if (replacement) {
+      this.prayer = replacement;
     }
     this.prayedForCountChange.emit({ prayerId, count: newCount });
     this.cdr.markForCheck();
@@ -539,7 +540,7 @@ export class PrayerCardComponent
       this,
       prayerCardPrayerDeleteClickPatch(
         this.isAdmin,
-        this.isPersonal || !!this.groupName,
+        prayerCardActsAsPersonal(this.isPersonal, this.groupName),
         this.showDeleteRequestForm
       )
     );
@@ -636,20 +637,15 @@ export class PrayerCardComponent
 
   handleDeleteUpdate(updateId: string): void {
     const update = this.prayerUpdateList.find((row) => row.id === updateId);
-    let action = prayerUpdateDeleteAction({
+    const action = prayerCardUpdateDeleteAction({
       isMember: this.viewState.isMember,
       isAdmin: this.isAdmin,
-      isPersonal: this.isPersonal || !!this.groupName,
+      isPersonal: this.isPersonal,
+      groupName: this.groupName,
+      allowGroupOwnerDelete: this.allowGroupOwnerDelete,
       currentUserEmail: this.sessionEmail,
       authorEmail: update?.author_email,
     });
-    if (
-      this.groupName &&
-      (this.isAdmin || this.allowGroupOwnerDelete) &&
-      action === 'request'
-    ) {
-      action = 'confirm';
-    }
     if (action === 'none') return;
     applyPrayerCardDeleteUiPatch(
       this,
@@ -719,14 +715,14 @@ export class PrayerCardComponent
 
   getUpdateActionsMode() {
     return prayerCardUpdateActionsMode(
-      this.isPersonal || !!this.groupName,
+      prayerCardActsAsPersonal(this.isPersonal, this.groupName),
       this.viewState.isMember
     );
   }
 
   onUpdateEdit(update: PrayerUpdateRecord): void {
     const payload = prayerUpdateFromRecord(update, this.prayer.id);
-    if (this.isPersonal || this.groupName) {
+    if (prayerCardActsAsPersonal(this.isPersonal, this.groupName)) {
       this.editPersonalUpdate.emit({
         update: payload,
         prayerId: this.prayer.id,
@@ -739,26 +735,21 @@ export class PrayerCardComponent
   }
 
   toggleMemberUpdateAnswered(update: PrayerUpdateRecord): void {
-    this.toggleUpdateAnswered.emit({
-      updateId: update.id,
-      prayerId: this.prayer.id,
-      isAnswered: !update.is_answered,
-    });
+    this.toggleUpdateAnswered.emit(
+      prayerCardToggleAnsweredEvent(update, this.prayer.id),
+    );
   }
 
   onPersonalAnsweredClick(): void {
-    if (this.groupName) {
-      this.personalAnsweredStatusModalMode =
-        this.prayer.status === 'answered' ? 'unmark' : 'mark';
-      this.cdr.markForCheck();
-      return;
-    }
-    if (!this.isPersonal || this.isTogglingPersonalAnswered) {
-      return;
-    }
-
-    this.personalAnsweredStatusModalMode =
-      personalAnsweredStatusModalMode(this.prayer.category);
+    const plan = personalAnsweredClickPlan({
+      groupName: this.groupName,
+      isPersonal: this.isPersonal,
+      isToggling: this.isTogglingPersonalAnswered,
+      readStatus: () => this.prayer.status,
+      readCategory: () => this.prayer.category,
+    });
+    if (plan.kind !== 'open') return;
+    this.personalAnsweredStatusModalMode = plan.mode;
     this.cdr.markForCheck();
   }
 
@@ -769,26 +760,28 @@ export class PrayerCardComponent
 
   onConfirmPersonalAnswered(): void {
     this.personalAnsweredStatusModalMode = null;
-    if (this.groupName) {
-      this.groupAnsweredChange.emit(true);
+    const plan = confirmPersonalAnsweredPlan(this.groupName);
+    if (plan.kind === 'group') {
+      this.groupAnsweredChange.emit(plan.answered);
       this.cdr.markForCheck();
       return;
     }
-    void this.applyPersonalAnsweredCategory('Answered');
+    void this.applyPersonalAnsweredCategory(plan.category);
   }
 
   onConfirmPersonalUnanswered(category: string | null): void {
     this.personalAnsweredStatusModalMode = null;
-    if (this.groupName) {
-      this.groupAnsweredChange.emit(false);
+    const plan = confirmPersonalUnansweredPlan(this.groupName, category);
+    if (plan.kind === 'group') {
+      this.groupAnsweredChange.emit(plan.answered);
       this.cdr.markForCheck();
       return;
     }
-    void this.applyPersonalAnsweredCategory(category);
+    void this.applyPersonalAnsweredCategory(plan.category);
   }
 
   async applyPersonalAnsweredCategory(category: string | null): Promise<void> {
-    if (!this.isPersonal || this.isTogglingPersonalAnswered) {
+    if (personalAnsweredUpdateBlocked(this.isPersonal, this.isTogglingPersonalAnswered)) {
       return;
     }
 
@@ -801,11 +794,7 @@ export class PrayerCardComponent
         category
       );
       if (result) {
-        this.prayer = {
-          ...this.prayer,
-          category: result.category ?? undefined,
-          status: result.status,
-        };
+        this.prayer = prayerWithPersonalCategoryResult(this.prayer, result);
         this.personalPrayerCategoryChange.emit({
           prayerId: this.prayer.id,
           category: result.category,
@@ -819,13 +808,12 @@ export class PrayerCardComponent
   }
 
   async togglePersonalAnswered(): Promise<void> {
-    if (!this.isPersonal || this.isTogglingPersonalAnswered) {
+    if (personalAnsweredUpdateBlocked(this.isPersonal, this.isTogglingPersonalAnswered)) {
       return;
     }
 
-    const markAnswered = this.prayer.category !== 'Answered';
     await this.applyPersonalAnsweredCategory(
-      markAnswered ? 'Answered' : null
+      nextPersonalAnsweredCategory(this.prayer.category),
     );
   }
 }
