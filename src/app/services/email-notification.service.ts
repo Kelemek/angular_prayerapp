@@ -1,25 +1,31 @@
 import { Injectable } from "@angular/core";
 import { environment } from "../../environments/environment";
+import { prepareManualBroadcastVariables } from "../../lib/email-notification-broadcast-body";
+import { manualBroadcastRecipientEmails } from "../../lib/email-notification-broadcast-recipients";
 import {
-  htmlToPlainText,
-  markdownToPlainText,
-  markdownToSafeHtml,
-  sanitizeEmailHtml } from "../../utils/markdown";
+  deniedPrayerFallbackMail,
+  deniedPrayerTemplateVariables,
+  deniedUpdateFallbackMail,
+  deniedUpdateTemplateVariables,
+  directRecipientList,
+  requesterApprovalFallbackMail,
+  requesterApprovalTemplateVariables,
+  updateAuthorApprovalFallbackMail,
+  updateAuthorApprovalTemplateVariables } from "../../lib/email-notification-direct-mail";
+import {
+  accountApprovalInvokeBody,
+  accountApprovalQueuedCount,
+  formatAccountApprovalRequestedDate,
+  notifyAdminsInvokeBody,
+  subscriberWelcomeInvokeBody } from "../../lib/email-notification-edge-payload";
+import {
+  approvedPrayerQueue,
+  approvedUpdateQueue,
+  verseMemorizationQueue } from "../../lib/email-notification-queue-payload";
 import { adminNotificationPushBody } from "../lib/email-notification-admin-push";
-import {
-  filterManualBroadcastRecipientEmails,
-  normalizeTestAccountEmail } from "../lib/email-notification-broadcast";
-import {
-  generateDeniedPrayerHTML,
-  generateDeniedUpdateHTML,
-  generateRequesterApprovalHTML,
-  generateUpdateAuthorApprovalHTML } from "../lib/email-notification-html";
+import { normalizeTestAccountEmail } from "../lib/email-notification-broadcast";
 import {
   buildAdminPortalLink,
-  buildAppHomeLink,
-  buildMemorizeVerseAppLink,
-  buildSubscriberAppLink,
-  buildViewPrayerAppLink,
   resolveEmailBaseUrl } from "../lib/email-notification-links";
 import {
   applyEmailTemplateVariables,
@@ -248,13 +254,7 @@ export class EmailNotificationService {
     if (error) {
       throw error;
     }
-    if (!rows?.length) {
-      return [];
-    }
-    return filterManualBroadcastRecipientEmails(
-      rows.map((r: { email: string }) => r.email),
-      excludeLower
-    );
+    return manualBroadcastRecipientEmails(rows, excludeLower);
   }
 
   /** Count of recipients that would receive `queueAdminManualBroadcastToSubscribers`. */
@@ -275,33 +275,7 @@ export class EmailNotificationService {
     /** Pasted HTML body (sanitized with the broadcast allowlist in sanitizeEmailHtml). Prefer for marketing emails with screenshots. */
     bodyHtml?: string;
   }): Promise<{ queued: number }> {
-    const broadcastSubject = options.subject.trim();
-    const bodyMarkdown = options.bodyMarkdown?.trim() ?? "";
-    const bodyHtmlRaw = options.bodyHtml?.trim() ?? "";
-    if (!broadcastSubject) {
-      throw new Error("Subject is required");
-    }
-    if (!bodyMarkdown && !bodyHtmlRaw) {
-      throw new Error("Message body is required");
-    }
-    if (bodyMarkdown && bodyHtmlRaw) {
-      throw new Error("Provide either Markdown or HTML body, not both");
-    }
-
-    const broadcastBodyHtml = bodyHtmlRaw
-      ? sanitizeEmailHtml(bodyHtmlRaw)
-      : markdownToSafeHtml(bodyMarkdown);
-    const broadcastBodyText = bodyHtmlRaw
-      ? htmlToPlainText(bodyHtmlRaw)
-      : markdownToPlainText(bodyMarkdown);
-    if (!broadcastBodyHtml.trim()) {
-      throw new Error("Message body is empty after sanitization");
-    }
-
-    const variables = {
-      broadcastSubject,
-      broadcastBodyHtml,
-      broadcastBodyText };
+    const variables = prepareManualBroadcastVariables(options);
 
     const recipientEmails = await this.getManualBroadcastRecipientEmails();
 
@@ -375,23 +349,10 @@ export class EmailNotificationService {
     payload: ApprovedPrayerPayload
   ): Promise<void> {
     try {
-      const isAnswered = payload.status === "answered";
-      const templateKey = isAnswered ? "prayer_answered" : "approved_prayer";
-      const appLink = buildSubscriberAppLink(
-        this.getEmailBaseUrl(),
-        payload.status
-      );
+      const queued = approvedPrayerQueue(payload, this.getEmailBaseUrl());
       await this.queueTemplateToActiveSubscribers(
-        templateKey,
-        {
-          prayerTitle: payload.title,
-          prayerFor: payload.prayerFor,
-          requesterName: payload.requester,
-          prayerDescription: payload.description,
-          prayerDescriptionText: markdownToPlainText(payload.description),
-          prayerDescriptionHtml: markdownToSafeHtml(payload.description),
-          status: payload.status,
-          appLink },
+        queued.templateKey,
+        queued.variables,
         "approved prayer notification"
       );
     } catch (error) {
@@ -408,25 +369,10 @@ export class EmailNotificationService {
     payload: ApprovedUpdatePayload
   ): Promise<void> {
     try {
-      const isAnswered = payload.markedAsAnswered || false;
-      const templateKey = isAnswered ? "prayer_answered" : "approved_update";
-      const appLink = buildSubscriberAppLink(
-        this.getEmailBaseUrl(),
-        payload.prayerStatus
-      );
+      const queued = approvedUpdateQueue(payload, this.getEmailBaseUrl());
       await this.queueTemplateToActiveSubscribers(
-        templateKey,
-        {
-          prayerTitle: payload.prayerTitle,
-          prayerDescription: payload.prayerDescription,
-          prayerDescriptionText: markdownToPlainText(payload.prayerDescription),
-          prayerDescriptionHtml: markdownToSafeHtml(payload.prayerDescription),
-          authorName: payload.author,
-          updateContent: payload.content,
-          updateContentText: markdownToPlainText(payload.content),
-          updateContentHtml: markdownToSafeHtml(payload.content),
-          prayerStatus: payload.prayerStatus ?? "current",
-          appLink },
+        queued.templateKey,
+        queued.variables,
         "approved update notification"
       );
     } catch (error) {
@@ -441,27 +387,10 @@ export class EmailNotificationService {
     payload: VerseMemorizationPrayerPayload
   ): Promise<void> {
     try {
-      const baseUrl = this.getEmailBaseUrl();
-      const memorizeAppLink = buildMemorizeVerseAppLink(
-        baseUrl,
-        payload.verseReference,
-        payload.verseTranslation
-      );
-      const viewPrayerAppLink = buildViewPrayerAppLink(baseUrl, payload.prayerId);
-      const adminMessageTrimmed = payload.adminMessage?.trim() ?? "";
-      const adminMessageBlock = adminMessageTrimmed
-        ? `<div style="background-color:#ffffff;padding:15px;border-radius:6px;border-left:4px solid #C9A961;margin-bottom:16px;">${markdownToSafeHtml(adminMessageTrimmed)}</div>`
-        : "";
-
+      const queued = verseMemorizationQueue(payload, this.getEmailBaseUrl());
       await this.queueTemplateToActiveSubscribers(
-        "verse_memorization_prayer",
-        {
-          verseReference: payload.verseReference,
-          verseTextHtml: markdownToSafeHtml(payload.verseText),
-          verseTextText: markdownToPlainText(payload.verseText),
-          adminMessageBlock,
-          memorizeAppLink,
-          viewPrayerAppLink },
+        queued.templateKey,
+        queued.variables,
         "verse memorization prayer notification"
       );
     } catch (error) {
@@ -488,14 +417,11 @@ export class EmailNotificationService {
       try {
         const template = await this.getTemplate("requester_approval");
         if (template) {
-          const textVariables = {
-            prayerTitle: payload.title,
-            prayerFor: payload.prayerFor,
-            prayerDescription: markdownToPlainText(payload.description),
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
-          const htmlVariables = {
-            ...textVariables,
-            prayerDescription: markdownToSafeHtml(payload.description) };
+          const { textVariables, htmlVariables } =
+            requesterApprovalTemplateVariables(
+              payload,
+              this.getEmailBaseUrl()
+            );
           console.log(
             "[EmailNotificationService.sendRequesterApprovalNotification] Template variables:",
             textVariables
@@ -522,9 +448,13 @@ export class EmailNotificationService {
           "Failed to load requester_approval template, using fallback:",
           error
         );
-        subject = `Your Prayer Request Has Been Approved: ${payload.title}`;
-        body = `Great news! Your prayer request has been approved and is now live on the prayer app.\n\nTitle: ${payload.title}\nFor: ${payload.prayerFor}\n\nYour prayer is now being lifted up by our community. You will receive updates via email when the prayer status changes or when updates are posted.`;
-        html = generateRequesterApprovalHTML(payload, this.getEmailBaseUrl());
+        const fallback = requesterApprovalFallbackMail(
+          payload,
+          this.getEmailBaseUrl()
+        );
+        subject = fallback.subject;
+        body = fallback.textBody;
+        html = fallback.htmlBody;
         console.log(
           "[EmailNotificationService.sendRequesterApprovalNotification] Using fallback HTML, html contains prayerFor:",
           html.includes(payload.prayerFor)
@@ -532,7 +462,7 @@ export class EmailNotificationService {
       }
 
       await this.sendEmail({
-        to: [payload.requesterEmail],
+        to: directRecipientList(payload.requesterEmail),
         subject,
         textBody: body,
         htmlBody: html });
@@ -553,21 +483,19 @@ export class EmailNotificationService {
         return;
       }
 
-      let subject = `Prayer Request Not Approved: ${payload.title}`;
-      let body = `Unfortunately, your prayer request could not be approved at this time.\n\nTitle: ${payload.title}\nRequested by: ${payload.requester}\n\nReason: ${payload.denialReason}\n\nIf you have questions, please contact the administrator.`;
-      let html = generateDeniedPrayerHTML(payload, this.getEmailBaseUrl());
+      const fallback = deniedPrayerFallbackMail(
+        payload,
+        this.getEmailBaseUrl()
+      );
+      let subject = fallback.subject;
+      let body = fallback.textBody;
+      let html = fallback.htmlBody;
 
       try {
         const template = await this.getTemplate("denied_prayer");
         if (template) {
-          const textVariables = {
-            prayerTitle: payload.title,
-            prayerDescription: markdownToPlainText(payload.description),
-            denialReason: payload.denialReason,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
-          const htmlVariables = {
-            ...textVariables,
-            prayerDescription: markdownToSafeHtml(payload.description) };
+          const { textVariables, htmlVariables } =
+            deniedPrayerTemplateVariables(payload, this.getEmailBaseUrl());
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -583,7 +511,7 @@ export class EmailNotificationService {
       }
 
       await this.sendEmail({
-        to: [payload.requesterEmail],
+        to: directRecipientList(payload.requesterEmail),
         subject,
         textBody: body,
         htmlBody: html });
@@ -604,21 +532,19 @@ export class EmailNotificationService {
         return;
       }
 
-      let subject = `Prayer Update Not Approved: ${payload.prayerTitle}`;
-      let body = `Unfortunately, your update for "${payload.prayerTitle}" could not be approved at this time.\n\nUpdate by: ${payload.author}\n\nReason: ${payload.denialReason}\n\nIf you have questions, please contact the administrator.`;
-      let html = generateDeniedUpdateHTML(payload, this.getEmailBaseUrl());
+      const fallback = deniedUpdateFallbackMail(
+        payload,
+        this.getEmailBaseUrl()
+      );
+      let subject = fallback.subject;
+      let body = fallback.textBody;
+      let html = fallback.htmlBody;
 
       try {
         const template = await this.getTemplate("denied_update");
         if (template) {
-          const textVariables = {
-            prayerTitle: payload.prayerTitle,
-            updateContent: markdownToPlainText(payload.content),
-            denialReason: payload.denialReason,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
-          const htmlVariables = {
-            ...textVariables,
-            updateContent: markdownToSafeHtml(payload.content) };
+          const { textVariables, htmlVariables } =
+            deniedUpdateTemplateVariables(payload, this.getEmailBaseUrl());
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -634,7 +560,7 @@ export class EmailNotificationService {
       }
 
       await this.sendEmail({
-        to: [payload.authorEmail],
+        to: directRecipientList(payload.authorEmail),
         subject,
         textBody: body,
         htmlBody: html });
@@ -662,14 +588,11 @@ export class EmailNotificationService {
       try {
         const template = await this.getTemplate("update_author_approval");
         if (template) {
-          const textVariables = {
-            prayerTitle: payload.prayerTitle,
-            updateContent: markdownToPlainText(payload.content),
-            author: payload.author,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
-          const htmlVariables = {
-            ...textVariables,
-            updateContent: markdownToSafeHtml(payload.content) };
+          const { textVariables, htmlVariables } =
+            updateAuthorApprovalTemplateVariables(
+              payload,
+              this.getEmailBaseUrl()
+            );
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -684,20 +607,17 @@ export class EmailNotificationService {
           "Failed to load update_author_approval template, using fallback:",
           error
         );
-        subject = `Your Update Has Been Approved: ${payload.prayerTitle}`;
-        body = `Great news! Your update for "${
-          payload.prayerTitle
-        }" has been approved and is now live on the prayer app.\n\nUpdate: ${markdownToPlainText(
-          payload.content
-        )}\n\nThank you for keeping our community updated!`;
-        html = generateUpdateAuthorApprovalHTML(
+        const fallback = updateAuthorApprovalFallbackMail(
           payload,
           this.getEmailBaseUrl()
         );
+        subject = fallback.subject;
+        body = fallback.textBody;
+        html = fallback.htmlBody;
       }
 
       await this.sendEmail({
-        to: [payload.authorEmail],
+        to: directRecipientList(payload.authorEmail),
         subject,
         textBody: body,
         htmlBody: html });
@@ -717,17 +637,10 @@ export class EmailNotificationService {
       const { error } = await this.supabase.client.functions.invoke(
         "send-email",
         {
-          body: {
-            action: "notify_admins",
-            notice: {
-              type: payload.type,
-              title: payload.title,
-              description: payload.description,
-              requester: payload.requester,
-              author: payload.author,
-              content: payload.content,
-              reason: payload.reason },
-            adminLink: buildAdminPortalLink(this.getEmailBaseUrl()) } }
+          body: notifyAdminsInvokeBody(
+            payload,
+            buildAdminPortalLink(this.getEmailBaseUrl())
+          ) }
       );
 
       if (error) {
@@ -761,21 +674,17 @@ export class EmailNotificationService {
     affiliationReason?: string
   ): Promise<void> {
     try {
-      const requestedDate = new Date().toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric" });
+      const requestedDate = formatAccountApprovalRequestedDate(new Date());
       const { data, error } = await this.supabase.client.functions.invoke(
         "notify-account-approval",
         {
-          body: {
+          body: accountApprovalInvokeBody({
             email,
             firstName,
             lastName,
-            affiliationReason: affiliationReason ?? "",
+            affiliationReason,
             adminLink: buildAdminPortalLink(this.getEmailBaseUrl()),
-            requestedDate } }
+            requestedDate }) }
       );
 
       if (error) {
@@ -783,10 +692,7 @@ export class EmailNotificationService {
         return;
       }
 
-      const queued =
-        data && typeof data === "object" && "queued" in data
-          ? Number((data as { queued?: unknown }).queued)
-          : 0;
+      const queued = accountApprovalQueuedCount(data);
       if (queued > 0) {
         await this.triggerEmailProcessor().catch((err) =>
           console.error("Failed to trigger email processor:", err)
@@ -812,10 +718,7 @@ export class EmailNotificationService {
       const { error } = await this.supabase.client.functions.invoke(
         "send-email",
         {
-          body: {
-            action: "subscriber_welcome",
-            to: email,
-            appUrl: this.getEmailBaseUrl() } }
+          body: subscriberWelcomeInvokeBody(email, this.getEmailBaseUrl()) }
       );
       if (error) {
         throw new Error(error.message || "Failed to send welcome email");
