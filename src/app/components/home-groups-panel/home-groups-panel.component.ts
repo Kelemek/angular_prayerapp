@@ -45,26 +45,18 @@ import { activeOwnerCount, lastOwnerCannotLeave } from '../../lib/prayer-group-o
 import { HomeGroupOwnerControlsComponent } from './home-group-owner-controls.component';
 import { groupPrayerUpdatesByPrayerId } from '../../lib/prayer-group-catalog-load';
 import type { PrayerRequest } from '../../lib/prayer-types';
-import { isGroupsWalkthroughGroup } from '../../lib/groups-walkthrough-cleanup';
 import {
   GROUPS_WALKTHROUGH_GROUP_NAME,
-  GROUPS_WALKTHROUGH_PRAYER_FOR,
   TOUR_FILTER_ADD_GROUP_ID,
   TOUR_FILTER_GROUPS_ANSWERED_ID,
   TOUR_FILTER_GROUPS_CURRENT_ID,
   TOUR_FILTER_GROUPS_TOTAL_ID,
-  TOUR_GROUP_CHIP_FIRST_ID,
-  TOUR_GROUPS_ADD_CHOICE_GROUP_ID,
-  TOUR_GROUPS_ADD_CHOICE_PRAYER_ID,
   TOUR_GROUPS_CREATE_MODAL_ID,
   TOUR_GROUPS_EMPTY_STATE_ID,
-  TOUR_GROUPS_FIRST_CARD_ID,
   TOUR_GROUPS_INVITE_ID,
   TOUR_GROUPS_MEMBERS_MODAL_ID,
   TOUR_GROUPS_SETTINGS_MODAL_ID,
   TOUR_GROUPS_STATUS_ROW_ID,
-  TOUR_GROUPS_WALKTHROUGH_CARD_ID,
-  TOUR_GROUPS_WALKTHROUGH_CHIP_ID,
 } from '../../lib/help-tour-ids';
 import {
   GroupPrayerRow,
@@ -75,13 +67,24 @@ import {
 } from '../../services/prayer-group.service';
 import { PersonalCategoryColorPickerComponent } from '../personal-category-color-picker/personal-category-color-picker.component';
 import {
-  PERSONAL_CATEGORY_COLOR_PRESETS,
-  normalizePersonalCategoryHexColor,
-} from '../../../utils/personalCategoryColor';
-import {
   DEFAULT_PRAYER_GROUP_COLOR,
   normalizePrayerGroupColor,
 } from '../../lib/prayer-group-color';
+import {
+  createdGroupPlaceholder,
+  defaultNewGroupColor,
+  fallbackViewerMember,
+  groupChipTourAnchor,
+  groupDeleteConfirmMessage,
+  groupDisplayName,
+  groupLeaveConfirmMessage,
+  groupOverflowActions,
+  groupPrayerCardTourAnchor,
+  groupSettingsSnapshot,
+  groupsAddChoices,
+  type GroupOverflowActionId,
+} from '../../../lib/home-groups-panel-view';
+import { planGroupRename } from '../../../lib/home-groups-panel-rename';
 import type {
   PrayerCardAddUpdateEvent,
   PrayerCardDeleteUpdateEvent,
@@ -260,13 +263,11 @@ export class HomeGroupsPanelComponent {
   }
 
   get deleteMessage(): string {
-    const name = this.pendingDelete?.name ?? 'this group';
-    return `Delete "${name}" and all of its prayers? This cannot be undone.`;
+    return groupDeleteConfirmMessage(this.pendingDelete?.name);
   }
 
   get leaveConfirmMessage(): string {
-    const name = this.pendingLeaveGroup?.name ?? 'this group';
-    return `Leave "${name}"? You will no longer see its prayers or receive group notifications.`;
+    return groupLeaveConfirmMessage(this.pendingLeaveGroup?.name);
   }
 
   get canSendInvites(): boolean {
@@ -339,26 +340,14 @@ export class HomeGroupsPanelComponent {
   }
 
   groupNameFor(groupId: string): string {
-    return this.groups.find((group) => group.id === groupId)?.name ?? 'Group';
+    return groupDisplayName(this.groups, groupId);
   }
 
   groupSettingsFor(groupId: string): Pick<
     PrayerGroupSummary,
     'updatesRequesterOnly' | 'answeredRequesterOnly' | 'prayForDisabled'
   > {
-    const group = this.groups.find((row) => row.id === groupId);
-    if (!group) {
-      return {
-        updatesRequesterOnly: false,
-        answeredRequesterOnly: false,
-        prayForDisabled: false,
-      };
-    }
-    return {
-      updatesRequesterOnly: group.updatesRequesterOnly,
-      answeredRequesterOnly: group.answeredRequesterOnly,
-      prayForDisabled: group.prayForDisabled,
-    };
+    return groupSettingsSnapshot(this.groups, groupId);
   }
 
   isGroupOwnerForPrayer(prayer: GroupPrayerRow): boolean {
@@ -366,58 +355,25 @@ export class HomeGroupsPanelComponent {
   }
 
   overflowItems(group: PrayerGroupSummary): CardActionsOverflowItem[] {
-    const items: CardActionsOverflowItem[] = [];
-    if (this.groups.length > 1) {
-      items.push({
-        id: 'reorder',
-        label: this.chipReorderHandlesVisible ? 'Done reordering' : 'Reorder',
-        icon: 'grip',
-        tone: 'blue',
-        ariaLabel: this.chipReorderHandlesVisible
-          ? 'Hide drag handles'
-          : 'Show drag handles to reorder',
-        onSelect: () => this.toggleChipReorderHandles(),
-      });
-    }
-    items.push({
-        id: 'members',
-        label: 'Manage members',
-        icon: 'users',
-        tone: 'blue',
-        ariaLabel: `Manage members of ${group.name}`,
-        onSelect: () => void this.openMembers(group),
-      });
-    if (group.role !== 'owner') return items;
-    return [
-      ...items,
-      {
-        id: 'settings',
-        label: 'Settings',
-        icon: 'settings',
-        tone: 'blue',
-        ariaLabel: `Settings for ${group.name}`,
-        onSelect: () => this.openSettings(group),
+    const select: Record<GroupOverflowActionId, () => void> = {
+      reorder: () => this.toggleChipReorderHandles(),
+      members: () => void this.openMembers(group),
+      settings: () => this.openSettings(group),
+      edit: () => this.openRename(group),
+      delete: () => {
+        this.pendingDelete = group;
+        this.cdr.markForCheck();
       },
-      {
-        id: 'edit',
-        label: 'Rename group',
-        icon: 'edit',
-        tone: 'blue',
-        ariaLabel: `Rename ${group.name}`,
-        onSelect: () => this.openRename(group),
-      },
-      {
-        id: 'delete',
-        label: 'Delete group',
-        icon: 'trash',
-        tone: 'red',
-        ariaLabel: `Delete ${group.name}`,
-        onSelect: () => {
-          this.pendingDelete = group;
-          this.cdr.markForCheck();
-        },
-      },
-    ];
+    };
+    return groupOverflowActions({
+      groupName: group.name,
+      groupCount: this.groups.length,
+      role: group.role,
+      reorderHandlesVisible: this.chipReorderHandlesVisible,
+    }).map((action) => ({
+      ...action,
+      onSelect: select[action.id],
+    }));
   }
 
   async onGroupDrop(event: CdkDragDrop<PrayerGroupSummary[]>): Promise<void> {
@@ -445,7 +401,7 @@ export class HomeGroupsPanelComponent {
     try {
       const id = await this.groupsApi.createGroup(name, savedColor);
       this.createName = '';
-      this.createColor = this.defaultGroupColor();
+      this.createColor = defaultNewGroupColor(this.groups.length);
       this.createOpen = false;
       this.submitting = false;
       this.selectedId = id;
@@ -455,16 +411,7 @@ export class HomeGroupsPanelComponent {
       this.cdr.markForCheck();
       const created =
         this.groups.find((group) => group.id === id) ??
-        ({
-          id,
-          name,
-          color: savedColor,
-          role: 'owner',
-          memberCount: 1,
-          updatesRequesterOnly: false,
-          answeredRequesterOnly: false,
-          prayForDisabled: false,
-        } satisfies PrayerGroupSummary);
+        createdGroupPlaceholder({ id, name, color: savedColor });
       this.openMembers(created, { postCreate: true });
       this.toast.success('Group created');
     } catch (err: unknown) {
@@ -476,17 +423,17 @@ export class HomeGroupsPanelComponent {
   }
 
   async saveRename(): Promise<void> {
-    const name = this.renameDraft.trim();
     const target = this.renameTarget;
-    if (!target || !name) return;
+    if (!target) return;
     const live = this.groups.find((group) => group.id === target.id) ?? target;
-    const modalColor =
-      normalizePersonalCategoryHexColor(this.renameColor) ??
-      DEFAULT_PRAYER_GROUP_COLOR;
-    const liveColor = normalizePrayerGroupColor(live.color);
-    const nameUnchanged = name === live.name;
-    const colorChangedInModal = modalColor !== liveColor;
-    if (nameUnchanged && !colorChangedInModal) {
+    const plan = planGroupRename({
+      draftName: this.renameDraft,
+      liveName: live.name,
+      modalColor: this.renameColor,
+      liveColor: live.color,
+    });
+    if (plan.kind === 'skip') return;
+    if (plan.kind === 'close') {
       this.renameTarget = null;
       this.cdr.markForCheck();
       return;
@@ -494,14 +441,17 @@ export class HomeGroupsPanelComponent {
     this.submitting = true;
     this.cdr.markForCheck();
     try {
-      if (nameUnchanged && colorChangedInModal) {
-        await this.groupsApi.updateGroupColor(target.id, modalColor);
-      } else {
-        await this.groupsApi.renameGroup(
-          target.id,
-          name,
-          colorChangedInModal ? modalColor : undefined,
-        );
+      switch (plan.kind) {
+        case 'color':
+          await this.groupsApi.updateGroupColor(target.id, plan.color);
+          break;
+        case 'rename':
+          await this.groupsApi.renameGroup(target.id, plan.name, plan.color);
+          break;
+        default: {
+          const _exhaustive: never = plan;
+          return _exhaustive;
+        }
       }
       this.renameTarget = null;
     } catch (err: unknown) {
@@ -709,45 +659,21 @@ export class HomeGroupsPanelComponent {
     this.membersModalPostCreate = options?.postCreate === true;
     this.emailsDraft = '';
     this.members =
-      this.groupsApi.membersForGroup(group.id) ?? this.fallbackMembersForViewer(group);
+      this.groupsApi.membersForGroup(group.id) ??
+      fallbackViewerMember({
+        viewerEmail: this.viewerEmail,
+        viewerName: this.viewerName,
+        role: group.role,
+      });
     this.cdr.markForCheck();
     void this.loadMembers(group.id);
   }
 
-  private fallbackMembersForViewer(group: PrayerGroupSummary): PrayerGroupMemberRow[] {
-    const email = this.viewerEmail.trim().toLowerCase();
-    if (!email) return [];
-    return [
-      {
-        user_email: email,
-        role: group.role,
-        name: this.viewerName.trim() || null,
-      },
-    ];
-  }
-
   get addChoices(): readonly HomeAddChoiceOption<GroupsAddChoice>[] {
-    const noGroups = this.groups.length === 0;
-    return [
-      {
-        id: 'prayer',
-        label: 'New prayer',
-        description: 'Share with a group',
-        tourId: TOUR_GROUPS_ADD_CHOICE_PRAYER_ID,
-        disabled: noGroups,
-        hint: noGroups
-          ? this.loading
-            ? 'Loading groups…'
-            : 'Create a group first'
-          : undefined,
-      },
-      {
-        id: 'group',
-        label: 'New group',
-        description: 'Invite people to pray together',
-        tourId: TOUR_GROUPS_ADD_CHOICE_GROUP_ID,
-      },
-    ];
+    return groupsAddChoices({
+      groupCount: this.groups.length,
+      loading: this.loading,
+    });
   }
 
   openAddChooser(): void {
@@ -773,28 +699,16 @@ export class HomeGroupsPanelComponent {
   }
 
   groupChipTourId(group: PrayerGroupSummary, isFirst: boolean): string | null {
-    if (isGroupsWalkthroughGroup(group)) {
-      return TOUR_GROUPS_WALKTHROUGH_CHIP_ID;
-    }
-    if (isFirst) {
-      return TOUR_GROUP_CHIP_FIRST_ID;
-    }
-    return null;
+    return groupChipTourAnchor(group, isFirst);
   }
 
   groupPrayerCardTourId(prayer: GroupPrayerRow, isFirst: boolean): string | null {
-    const group = this.groups.find((item) => item.id === prayer.group_id);
-    if (
-      prayer.prayer_for === GROUPS_WALKTHROUGH_PRAYER_FOR &&
-      group &&
-      isGroupsWalkthroughGroup(group)
-    ) {
-      return TOUR_GROUPS_WALKTHROUGH_CARD_ID;
-    }
-    if (isFirst) {
-      return TOUR_GROUPS_FIRST_CARD_ID;
-    }
-    return null;
+    return groupPrayerCardTourAnchor({
+      prayerFor: prayer.prayer_for,
+      groups: this.groups,
+      groupId: prayer.group_id,
+      isFirst,
+    });
   }
 
   closeAddChooser(): void {
@@ -822,27 +736,19 @@ export class HomeGroupsPanelComponent {
   }
 
   openCreateGroupModal(): void {
-    this.createColor = this.defaultGroupColor();
+    this.createColor = defaultNewGroupColor(this.groups.length);
     this.createOpen = true;
     this.cdr.markForCheck();
   }
 
   onCreateColorChange(color: string): void {
-    this.createColor =
-      normalizePersonalCategoryHexColor(color) ?? DEFAULT_PRAYER_GROUP_COLOR;
+    this.createColor = normalizePrayerGroupColor(color);
     this.cdr.markForCheck();
   }
 
   onRenameColorChange(color: string): void {
-    this.renameColor =
-      normalizePersonalCategoryHexColor(color) ?? DEFAULT_PRAYER_GROUP_COLOR;
+    this.renameColor = normalizePrayerGroupColor(color);
     this.cdr.markForCheck();
-  }
-
-  private defaultGroupColor(): string {
-    return PERSONAL_CATEGORY_COLOR_PRESETS[
-      this.groups.length % PERSONAL_CATEGORY_COLOR_PRESETS.length
-    ];
   }
 
   private openRename(group: PrayerGroupSummary): void {
