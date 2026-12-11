@@ -941,6 +941,7 @@ describe('AdminAuthService', () => {
     it('should throttle blocked status checks', async () => {
       // Clear any previous calls from initialization
       vi.clearAllMocks();
+      service.userSubject.next({ email: 'member@example.com' });
       const directQuerySpy = vi.spyOn(mockSupabaseService, 'directQuery');
 
       service.checkBlockedStatusInBackground();
@@ -953,6 +954,7 @@ describe('AdminAuthService', () => {
     });
 
     it('should handle blocked check error gracefully', async () => {
+      service.userSubject.next({ email: 'member@example.com' });
       mockSupabaseService.directQuery = vi.fn().mockResolvedValue({
         data: null,
         error: { message: 'Database error' }
@@ -966,6 +968,7 @@ describe('AdminAuthService', () => {
     });
 
     it('should handle blocked check exception gracefully', async () => {
+      service.userSubject.next({ email: 'member@example.com' });
       mockSupabaseService.directQuery = vi.fn().mockRejectedValue(new Error('Network error'));
 
       service.checkBlockedStatusInBackground();
@@ -1643,25 +1646,38 @@ describe('AdminAuthService', () => {
 
 
   describe('Additional Edge Cases', () => {
-    it('should not check blocked status if no user email', async () => {
-      mockSupabaseService.directQuery = vi.fn().mockResolvedValue({ 
-        data: null, 
-        error: null 
+    it('does not query email_subscribers until an email is known', async () => {
+      mockSupabaseService.directQuery = vi.fn().mockResolvedValue({
+        data: null,
+        error: null
       });
 
       const { AdminAuthService } = await import('./admin-auth.service');
       const newService = new AdminAuthService(mockSupabaseService, mockCacheService);
       await vi.advanceTimersByTimeAsync(100);
 
-      // Clear mocks to track calls
       vi.clearAllMocks();
 
-      // Check blocked status when no user is set
+      newService.checkBlockedStatusInBackground();
+      newService.userSubject.next({ email: '   ' });
       newService.checkBlockedStatusInBackground();
       await vi.advanceTimersByTimeAsync(100);
 
-      // Should call directQuery with empty email
-      expect(mockSupabaseService.directQuery).toHaveBeenCalled();
+      expect(mockSupabaseService.directQuery).not.toHaveBeenCalled();
+
+      newService.userSubject.next({ email: 'Member@Example.com' });
+      newService.checkBlockedStatusInBackground();
+      await vi.advanceTimersByTimeAsync(100);
+
+      expect(mockSupabaseService.directQuery).toHaveBeenCalledTimes(1);
+      expect(mockSupabaseService.directQuery).toHaveBeenCalledWith(
+        'email_subscribers',
+        expect.objectContaining({
+          select: 'is_blocked',
+          eq: { email: 'member@example.com' },
+          limit: 1,
+        })
+      );
     });
 
     it('should handle user without email on init', async () => {
