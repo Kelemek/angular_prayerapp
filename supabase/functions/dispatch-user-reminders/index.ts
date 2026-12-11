@@ -2,10 +2,12 @@
  * Single pg_cron entry every 15 minutes runs this function, which invokes reminder Edge Functions
  * sequentially so PostgREST is not stamped by three jobs at once.
  * Loads admin_settings template keys once (with retry) and passes them to prayer/memorization phases.
- * Each phase is a separate self-contained function (no shared Edge modules).
+ * PostgREST reads use shared/postgrest-retry.ts (5 attempts, 500ms base, no response-status copy).
+ * Phase invokes retry once after 3500ms on any error, then pause 2500ms between phases.
  * Deploy with: supabase functions deploy dispatch-user-reminders
  */
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import { DISPATCH_BOOTSTRAP_RETRY, sleep, withRetry } from '../shared/postgrest-retry.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -40,66 +42,6 @@ interface AdminReminderBootstrap {
   userHourlyMemorizationReminderTemplateKey: string | null;
 }
 
-type QueryResult<T> = {
-  data: T | null;
-  error: { message: string; code?: string; status?: number } | null;
-};
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-function isTransientPostgrestError(
-  err: { message?: string; code?: string; status?: number } | null
-): boolean {
-  if (!err) return false;
-  const msg = (err.message ?? '').toLowerCase();
-  const code = String(err.code ?? '');
-  const status = Number(err.status ?? 0);
-  return (
-    status === 500 ||
-    status === 502 ||
-    status === 503 ||
-    status === 504 ||
-    code === '500' ||
-    code === '502' ||
-    code === '503' ||
-    code === '504' ||
-    msg.includes('504') ||
-    msg.includes('502') ||
-    msg.includes('503') ||
-    msg.includes('500') ||
-    msg.includes('timeout') ||
-    msg.includes('timed out') ||
-    msg.includes('fetch failed') ||
-    msg.includes('network') ||
-    msg.includes('connection') ||
-    msg.includes('gateway') ||
-    msg.includes('failed to get project config') ||
-    msg.includes('internal server error')
-  );
-}
-
-async function withRetry<T>(
-  label: string,
-  fn: () => PromiseLike<QueryResult<T>>,
-  opts: { attempts?: number; baseDelayMs?: number } = {}
-): Promise<QueryResult<T>> {
-  const attempts = opts.attempts ?? 5;
-  const baseDelayMs = opts.baseDelayMs ?? 500;
-  let last: QueryResult<T> = { data: null, error: { message: 'no attempt' } };
-  for (let i = 0; i < attempts; i++) {
-    last = await fn();
-    if (!last.error) return last;
-    if (!isTransientPostgrestError(last.error) || i === attempts - 1) {
-      console.error(`${label} failed (attempt ${i + 1}/${attempts}):`, last.error);
-      return last;
-    }
-    const delay = baseDelayMs * Math.pow(2, i);
-    console.warn(`${label} transient error; retrying in ${delay}ms:`, last.error);
-    await sleep(delay);
-  }
-  return last;
-}
-
 async function loadAdminReminderBootstrap(
   supabase: SupabaseClient
 ): Promise<AdminReminderBootstrap | null> {
@@ -112,7 +54,8 @@ async function loadAdminReminderBootstrap(
           'user_hourly_prayer_reminder_template_key, user_hourly_memorization_reminder_template_key'
         )
         .eq('id', 1)
-        .maybeSingle()
+        .maybeSingle(),
+    DISPATCH_BOOTSTRAP_RETRY
   );
 
   if (error || !data) {

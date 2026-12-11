@@ -17,6 +17,7 @@
  * (keep both in sync).
  */
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import { REMINDER_QUERY_RETRY, withRetry } from '../shared/postgrest-retry.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -395,70 +396,6 @@ function applyTemplateVariables(content: string, variables: Record<string, strin
   return result;
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-type QueryResult<T> = {
-  data: T | null;
-  error: { message: string; code?: string; status?: number } | null;
-};
-
-function isTransientPostgrestError(
-  err: { message?: string; code?: string; status?: number } | null
-): boolean {
-  if (!err) return false;
-  const msg = (err.message ?? '').toLowerCase();
-  const code = String(err.code ?? '');
-  const status = Number(err.status ?? 0);
-  return (
-    status === 500 ||
-    status === 502 ||
-    status === 503 ||
-    status === 504 ||
-    code === '500' ||
-    code === '502' ||
-    code === '503' ||
-    code === '504' ||
-    msg.includes('504') ||
-    msg.includes('502') ||
-    msg.includes('503') ||
-    msg.includes('500') ||
-    msg.includes('timeout') ||
-    msg.includes('timed out') ||
-    msg.includes('fetch failed') ||
-    msg.includes('network') ||
-    msg.includes('connection') ||
-    msg.includes('gateway') ||
-    msg.includes('failed to get project config') ||
-    msg.includes('internal server error')
-  );
-}
-
-async function withRetry<T>(
-  label: string,
-  fn: () => PromiseLike<QueryResult<T>>,
-  opts: { attempts?: number; baseDelayMs?: number } = {}
-): Promise<QueryResult<T>> {
-  const attempts = opts.attempts ?? 4;
-  const baseDelayMs = opts.baseDelayMs ?? 400;
-  let last: QueryResult<T> = { data: null, error: { message: 'no attempt' } };
-  for (let i = 0; i < attempts; i++) {
-    last = await fn();
-    const responseStatus = Number((last as QueryResult<T> & { status?: number }).status ?? 0);
-    if (last.error && last.error.status == null && responseStatus) {
-      last = { data: last.data, error: { ...last.error, status: responseStatus } };
-    }
-    if (!last.error) return last;
-    if (!isTransientPostgrestError(last.error) || i === attempts - 1) {
-      console.error(`${label} failed (attempt ${i + 1}/${attempts}):`, last.error);
-      return last;
-    }
-    const delay = baseDelayMs * Math.pow(2, i);
-    console.warn(`${label} transient error; retrying in ${delay}ms:`, last.error);
-    await sleep(delay);
-  }
-  return last;
-}
-
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -503,7 +440,8 @@ Deno.serve(async (req: Request) => {
             .from('admin_settings')
             .select('user_hourly_memorization_reminder_template_key')
             .eq('id', 1)
-            .maybeSingle()
+            .maybeSingle(),
+        REMINDER_QUERY_RETRY
       );
 
       if (adminErr) {
@@ -532,7 +470,8 @@ Deno.serve(async (req: Request) => {
           .from('email_templates')
           .select('subject, text_body, html_body, template_key')
           .eq('template_key', requestedTemplateKey)
-          .maybeSingle()
+          .maybeSingle(),
+      REMINDER_QUERY_RETRY
     );
 
     if (primaryTplErr) {
@@ -556,7 +495,8 @@ Deno.serve(async (req: Request) => {
             .from('email_templates')
             .select('subject, text_body, html_body')
             .eq('template_key', DEFAULT_HOURLY_TEMPLATE_KEY)
-            .maybeSingle()
+            .maybeSingle(),
+        REMINDER_QUERY_RETRY
       );
       if (fallbackTplErr) {
         return new Response(
@@ -583,7 +523,8 @@ Deno.serve(async (req: Request) => {
 
     const { data: dueRows, error: rpcError } = await withRetry(
       'get_user_memorization_hour_reminders_due_now',
-      () => supabase.rpc('get_user_memorization_hour_reminders_due_now')
+      () => supabase.rpc('get_user_memorization_hour_reminders_due_now'),
+      REMINDER_QUERY_RETRY
     );
 
     if (rpcError) {
@@ -622,7 +563,8 @@ Deno.serve(async (req: Request) => {
           .select(
             'email, receive_push, is_active, is_blocked, hourly_memorization_reminder_last_spotlight_key'
           )
-          .in('email', uniqueEmails)
+          .in('email', uniqueEmails),
+      REMINDER_QUERY_RETRY
     );
 
     if (subErr) {
@@ -640,7 +582,8 @@ Deno.serve(async (req: Request) => {
     const { data: tokenRows, error: tokErr } = await withRetry(
       'device_tokens',
       () =>
-        supabase.from('device_tokens').select('user_email').in('user_email', uniqueEmails)
+        supabase.from('device_tokens').select('user_email').in('user_email', uniqueEmails),
+      REMINDER_QUERY_RETRY
     );
 
     if (tokErr) {
@@ -926,7 +869,8 @@ async function loadSpotlightForRecipient(
       supabase
         .from('memorized_items')
         .select('id, reference, text, translation, kind, last_practiced_at, practice_sessions')
-        .ilike('user_email', recipientEmail)
+        .ilike('user_email', recipientEmail),
+    REMINDER_QUERY_RETRY
   );
 
   if (error) {
