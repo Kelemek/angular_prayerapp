@@ -100,6 +100,7 @@ export class AdminAuthService {
   /** Latest admin eligibility check; stale in-flight results must not overwrite newer ones. */
   private adminEligibilityEpoch = 0;
   private static readonly ADMIN_CHECK_RETRY_MS = 1500;
+  private static readonly BLOCKED_CHECK_INTERVAL_MS = 60_000;
   private readonly subscriberAuthLinkByEmail = new Map<string, Promise<boolean>>();
   private readonly inFlightAdminEligibility = new Map<string, Promise<boolean>>();
   private restoreBudgetTimer: ReturnType<typeof setTimeout> | undefined;
@@ -780,8 +781,15 @@ export class AdminAuthService {
   }
 
   checkBlockedStatusInBackground(returnUrl?: string): void {
+    const email = this.userSubject.value?.email?.trim().toLowerCase() ?? '';
+    if (!email) {
+      return;
+    }
+
     const now = Date.now();
-    if (now - this.lastBlockedCheck < 60000) return; // throttle to avoid spamming
+    if (now - this.lastBlockedCheck < AdminAuthService.BLOCKED_CHECK_INTERVAL_MS) {
+      return;
+    }
     this.lastBlockedCheck = now;
 
     // Fire and forget – do not block UI rendering
@@ -789,7 +797,7 @@ export class AdminAuthService {
       'email_subscribers',
       {
         select: 'is_blocked',
-        eq: { email: this.userSubject.value?.email?.toLowerCase() || '' },
+        eq: { email },
         limit: 1,
         timeout: 5000
       }

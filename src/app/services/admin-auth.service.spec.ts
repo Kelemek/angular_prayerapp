@@ -939,7 +939,6 @@ describe('AdminAuthService', () => {
     });
 
     it('should throttle blocked status checks', async () => {
-      // Clear any previous calls from initialization
       vi.clearAllMocks();
       service.userSubject.next({ email: 'member@example.com' });
       const directQuerySpy = vi.spyOn(mockSupabaseService, 'directQuery');
@@ -949,7 +948,6 @@ describe('AdminAuthService', () => {
       service.checkBlockedStatusInBackground();
       await vi.advanceTimersByTimeAsync(100);
 
-      // Should only call once due to throttling (within 60 second window)
       expect(directQuerySpy).toHaveBeenCalledTimes(1);
     });
 
