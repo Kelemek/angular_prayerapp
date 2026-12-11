@@ -1,4 +1,6 @@
-// Local test helpers — logic duplicated in index.ts (Supabase bundles index.ts only).
+// Live verse-count path for scripture_cache rows. index.ts imports cacheVerseCount.
+// parseReference here matches index.ts parseReference (passage IDs stay in index.ts).
+// verseCountInEsvText is the same counter index.ts used to call verseCountInBracketedText.
 
 const SINGLE_CHAPTER_BOOK_VERSES = new Map<string, number>([
   ['obadiah', 21],
