@@ -5,6 +5,7 @@ import { EmailNotificationService } from './email-notification.service';
 import { BrandingService } from './branding.service';
 import { ToastService } from './toast.service';
 import type { BookletInsertPage } from '../types/booklet-insert-page';
+import type { PrayerTypeRecord } from '../types/prayer';
 import { buildBookletInsertPageHtml as renderBookletInsertPageHtml } from '../lib/print-booklet-chrome';
 import { buildSaddleStitchBookletHtml } from '../lib/print-booklet-html';
 import { splitBookletMarkdownIntoPanelParts } from '../lib/print-booklet-pack';
@@ -50,6 +51,18 @@ import { MemorizationService } from './memorization.service';
 import { ScriptureService } from './scripture.service';
 
 export type { BookletTimeRange, Prayer, TimeRange } from '../lib/print-types';
+
+type PrintableUpdateRow = NonNullable<Prayer['prayer_updates']>[number] & {
+  prayer_id: string;
+  approval_status?: string | null;
+};
+
+type PrintPromptRow = {
+  title: string;
+  type: string;
+};
+
+type PrintTypeOrderRow = Pick<PrayerTypeRecord, 'name' | 'display_order'>;
 
 @Injectable({
   providedIn: 'root',
@@ -142,8 +155,8 @@ export class PrintService {
       return null;
     }
 
-    const updatesByPrayerId = new Map<string, any[]>();
-    allUpdates?.forEach((update) => {
+    const updatesByPrayerId = new Map<string, NonNullable<Prayer['prayer_updates']>>();
+    (allUpdates as PrintableUpdateRow[] | null)?.forEach((update) => {
       if (update.approval_status === 'approved') {
         if (!updatesByPrayerId.has(update.prayer_id)) {
           updatesByPrayerId.set(update.prayer_id, []);
@@ -152,7 +165,7 @@ export class PrintService {
       }
     });
 
-    const prayersWithUpdates = (allPrayers || []).map((prayer) => ({
+    const prayersWithUpdates = ((allPrayers || []) as Prayer[]).map((prayer) => ({
       ...prayer,
       prayer_updates: updatesByPrayerId.get(prayer.id) || [],
     }));
@@ -163,7 +176,7 @@ export class PrintService {
         return true;
       }
       if (prayer.prayer_updates && Array.isArray(prayer.prayer_updates) && prayer.prayer_updates.length > 0) {
-        return prayer.prayer_updates.some((update: any) => {
+        return prayer.prayer_updates.some((update) => {
           const updateDate = new Date(update.created_at);
           return updateDate >= startDate && updateDate <= endDate;
         });
@@ -324,7 +337,9 @@ export class PrintService {
     }
   }
 
-  private async loadBookletPromptSectionsOrdered(): Promise<Array<{ typeName: string; prompts: any[] }>> {
+  private async loadBookletPromptSectionsOrdered(): Promise<
+    Array<{ typeName: string; prompts: PrintPromptRow[] }>
+  > {
     const { data: typesRows, error: typesErr } = await (await this.supabase.db())
       .from('prayer_types')
       .select('name, display_order')
@@ -355,16 +370,16 @@ export class PrintService {
       return [];
     }
 
-    const byType = new Map<string, any[]>();
-    for (const p of promptsData) {
-      const k = p.type as string;
+    const byType = new Map<string, PrintPromptRow[]>();
+    for (const p of promptsData as PrintPromptRow[]) {
+      const k = p.type;
       if (!byType.has(k)) {
         byType.set(k, []);
       }
       byType.get(k)!.push(p);
     }
 
-    const ordered: Array<{ typeName: string; prompts: any[] }> = [];
+    const ordered: Array<{ typeName: string; prompts: PrintPromptRow[] }> = [];
     for (const row of typesRows) {
       const list = byType.get(row.name);
       if (list?.length) {
@@ -400,12 +415,12 @@ export class PrintService {
   }
 
   /** @internal Used by unit tests — prefer `buildPrintPromptListDocumentHtml`. */
-  private generatePromptsPrintableHTML(prompts: any[]): string {
+  private generatePromptsPrintableHTML(prompts: PrintPromptRow[]): string {
     return buildPrintPromptListDocumentHtml(prompts, this.resolveInfoQrImageSrc());
   }
 
   /** @internal Used by unit tests — prefer `buildPrintPromptCardHtml`. */
-  private generatePromptHTML(prompt: any): string {
+  private generatePromptHTML(prompt: PrintPromptRow): string {
     return buildPrintPromptCardHtml(prompt);
   }
 
@@ -480,12 +495,14 @@ export class PrintService {
         console.error('Error fetching prayer types:', typesError);
       }
 
-      const typeOrderMap = new Map(typesData?.map((t: any) => [t.name, t.display_order]) || []);
+      const typeRows = (typesData ?? []) as PrintTypeOrderRow[];
+      const typeOrderMap = new Map(typeRows.map((t) => [t.name, t.display_order]));
 
+      const promptRows = promptsData as PrintPromptRow[];
       const filteredPrompts =
         selectedTypes.length > 0
-          ? promptsData.filter((p: any) => selectedTypes.includes(p.type))
-          : promptsData;
+          ? promptRows.filter((p) => selectedTypes.includes(p.type))
+          : promptRows;
 
       if (filteredPrompts.length === 0) {
         alert('No prayer prompts found for the selected types.');
@@ -493,10 +510,10 @@ export class PrintService {
         return;
       }
 
-      const sortedPrompts = filteredPrompts.sort((a: any, b: any) => {
+      const sortedPrompts = filteredPrompts.sort((a, b) => {
         const orderA = typeOrderMap.get(a.type) ?? 999;
         const orderB = typeOrderMap.get(b.type) ?? 999;
-        return (orderA as number) - (orderB as number);
+        return orderA - orderB;
       });
 
       const html = buildPrintPromptListDocumentHtml(sortedPrompts, this.resolveInfoQrImageSrc());
@@ -564,7 +581,7 @@ export class PrintService {
 
       let personalPrayers =
         categories && categories.length > 0
-          ? allPersonalPrayers.filter((prayer: any) => categories.includes(prayer.category || ''))
+          ? allPersonalPrayers.filter((prayer) => categories.includes(prayer.category || ''))
           : allPersonalPrayers;
 
       if (timeRange) {

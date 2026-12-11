@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { isCapacitorUnimplementedError } from '../../lib/capacitor-unimplemented';
-import { PushNotifications, PushNotificationSchema, ActionPerformed } from '@capacitor/push-notifications';
+import {
+  ActionPerformed,
+  PushNotifications,
+  type Channel,
+  type PushNotificationSchema,
+} from '@capacitor/push-notifications';
 import { ToastService } from './toast.service';
 import { BehaviorSubject, Subject } from 'rxjs';
 
@@ -13,7 +18,7 @@ export interface PushNotificationToken {
 export interface PushNotificationPayload {
   title: string;
   body: string;
-  data?: Record<string, any>;
+  data?: Record<string, string>;
 }
 
 export type PushNotificationEventType =
@@ -31,7 +36,7 @@ export type PushNotificationEventType =
 export interface PushNotificationEvent {
   type: PushNotificationEventType;
   source: 'received' | 'tap';
-  data?: Record<string, any>;
+  data?: Record<string, string>;
   raw: PushNotificationSchema | ActionPerformed['notification'];
 }
 
@@ -176,7 +181,7 @@ export class CapacitorService {
   private async createAndroidNotificationChannels(): Promise<void> {
     try {
       // Create channels by calling createChannel for each
-      const prayersChannel = {
+      const prayersChannel: Channel = {
         id: 'prayers',
         name: 'Prayer Updates',
         description: 'Notifications about prayer updates',
@@ -186,7 +191,7 @@ export class CapacitorService {
         lightColor: '#39704D'
       };
 
-      const remindersChannel = {
+      const remindersChannel: Channel = {
         id: 'reminders',
         name: 'Reminders',
         description: 'Prayer reminders and notifications',
@@ -196,8 +201,8 @@ export class CapacitorService {
         lightColor: '#39704D'
       };
 
-      await PushNotifications.createChannel(prayersChannel as any);
-      await PushNotifications.createChannel(remindersChannel as any);
+      await PushNotifications.createChannel(prayersChannel);
+      await PushNotifications.createChannel(remindersChannel);
       
       console.log('Android notification channels created');
     } catch (error) {

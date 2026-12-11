@@ -2,7 +2,20 @@
 import { getPrintCategoryColor } from './print-category-colors';
 import { buildPrintPersonalPrayerCardHtml } from './print-personal-prayer-card-html';
 
-export function buildPrintPersonalPrayerListDocumentHtml(prayers: any[], categories?: string[]): string {
+/** Personal prayer row for the printable list (category groups + card HTML). */
+type PrintPersonalListPrayer = {
+  status: string;
+  title: string;
+  created_at: string;
+  description?: string;
+  category?: string | null;
+  updates?: Array<{ created_at: string; content: string }>;
+};
+
+export function buildPrintPersonalPrayerListDocumentHtml(
+  prayers: PrintPersonalListPrayer[],
+  categories?: string[],
+): string {
 const now = new Date();
 const today = now.toLocaleDateString('en-US', { 
   year: 'numeric', 
@@ -23,8 +36,8 @@ const categoryLabel = categories && categories.length > 0
 const dateRange = `${categoryLabel} (as of ${today})`;
 
 // Group prayers by category
-const prayersByCategory: { [key: string]: any[] } = {};
-prayers.forEach((prayer: any) => {
+const prayersByCategory: { [key: string]: PrintPersonalListPrayer[] } = {};
+prayers.forEach((prayer) => {
   const category = prayer.category || 'Uncategorized';
   if (!prayersByCategory[category]) {
     prayersByCategory[category] = [];
@@ -33,12 +46,12 @@ prayers.forEach((prayer: any) => {
 });
 
 // Sort prayers within each category by most recent activity
-const sortByRecentActivity = (a: any, b: any) => {
+const sortByRecentActivity = (a: PrintPersonalListPrayer, b: PrintPersonalListPrayer) => {
   const aLatestUpdate = a.updates && a.updates.length > 0
-    ? Math.max(...a.updates.map((u: any) => new Date(u.created_at).getTime()))
+    ? Math.max(...a.updates.map((u) => new Date(u.created_at).getTime()))
     : 0;
   const bLatestUpdate = b.updates && b.updates.length > 0
-    ? Math.max(...b.updates.map((u: any) => new Date(u.created_at).getTime()))
+    ? Math.max(...b.updates.map((u) => new Date(u.created_at).getTime()))
     : 0;
 
   const aLatestActivity = Math.max(new Date(a.created_at).getTime(), aLatestUpdate);
@@ -61,7 +74,7 @@ let prayerSectionsHTML = '';
 sortedCategories.forEach(category => {
   const categoryPrayers = prayersByCategory[category];
   if (categoryPrayers.length > 0) {
-    const prayersHTML = categoryPrayers.map((prayer: any) => buildPrintPersonalPrayerCardHtml(prayer)).join('');
+    const prayersHTML = categoryPrayers.map((prayer) => buildPrintPersonalPrayerCardHtml(prayer)).join('');
     
     // Use a color scheme for categories (similar to status colors)
     const categoryColor = getPrintCategoryColor(category);

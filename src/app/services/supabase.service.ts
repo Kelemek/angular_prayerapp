@@ -219,8 +219,9 @@ export class SupabaseService {
   private getClientVersion(): string {
     try {
       // Check if running in Capacitor (native app)
-      if (typeof (window as any).Capacitor !== 'undefined') {
-        const platform = (window as any).Capacitor?.getPlatform?.() || 'native';
+      const capacitor = (window as { Capacitor?: { getPlatform?: () => string } }).Capacitor;
+      if (typeof capacitor !== 'undefined') {
+        const platform = capacitor.getPlatform?.() || 'native';
         return `capacitor-${platform}`;
       }
     } catch {
@@ -306,7 +307,7 @@ export class SupabaseService {
     });
   }
 
-  async directQuery<T = any>(
+  async directQuery<T = unknown>(
     table: string,
     options: {
       select?: string;
@@ -389,11 +390,11 @@ export class SupabaseService {
     }
   }
 
-  async directMutation<T = any>(
+  async directMutation<T = unknown>(
     table: string,
     options: {
       method: 'POST' | 'PATCH' | 'DELETE';
-      body?: any;
+      body?: unknown;
       eq?: Record<string, string | number | boolean>;
       returning?: boolean;
       timeout?: number;
