@@ -1,5 +1,5 @@
 // @ts-nocheck - Deno Edge Function
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
 import { verifyAuthResumeToken } from '../shared/auth-resume-token.ts';
 import { mintSubscriberMagicLinkToken } from '../shared/mint-subscriber-magic-link.ts';
 

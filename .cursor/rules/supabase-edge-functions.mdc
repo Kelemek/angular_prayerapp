@@ -9,9 +9,10 @@ alwaysApply: false
 ## Structure
 
 - Each function lives in `supabase/functions/<name>/index.ts`.
-- Use **Deno** runtime. Entry point: `serve(async (req) => { ... })` from `https://deno.land/std@0.168.0/http/server.ts`.
-- Create Supabase client with `createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)` from `https://esm.sh/@supabase/supabase-js@2`.
+- Use **Deno** runtime. Entry: **`Deno.serve(async (req) => { ... })`** (not deprecated `std` `serve`).
+- Pin **`@supabase/supabase-js@2.110.0`** on every import, e.g. `import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0'` (same version as [`supabase/functions/deno.json`](../../supabase/functions/deno.json) `imports.supabase`). Do not use floating `@2` on esm.sh — it breaks `--frozen` lock checks and Supabase bundling.
 - Read env at top level: `const SUPABASE_URL = Deno.env.get('SUPABASE_URL');` and `SUPABASE_SERVICE_ROLE_KEY`.
+- Shared code: `supabase/functions/shared/*.ts` (import with relative paths). Keep [`supabase/functions/deno.lock`](../../supabase/functions/deno.lock) in sync when dependencies change (`deno cache` / `deno test` with the functions `deno.json`).
 
 ## CORS
 
