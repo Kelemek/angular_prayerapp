@@ -15,9 +15,9 @@ rm -f src/app/lib/memorization/memorizationReciteAlignment.ts
 rm -f src/app/lib/memorization/memorizationReciteAlignment.spec.ts
 rm -f src/app/lib/memorization/isReciteRecordingSupported.ts
 rm -rf supabase/functions/transcribe-audio
+rm -f supabase/functions/shared/recite-stt-keyterms.ts
+rm -f supabase/functions/shared/recite-stt-keyterms_test.ts
 ```
-
-Optional: remove `src/app/lib/debug-session-log.ts` if it was only added for Recite debugging.
 
 ## 2. Revert migrations (production)
 
@@ -42,6 +42,9 @@ Or restore from backup if Recite never shipped.
 | `android/app/src/main/AndroidManifest.xml` | `RECORD_AUDIO` if not needed elsewhere |
 | `ios/App/App/Info.plist` | Microphone usage string if not needed elsewhere |
 | `scripts/deploy-functions.sh` | `transcribe-audio` entries |
+| `supabase/config.toml` | `[functions.transcribe-audio]` block |
+| `package.json` | `test:deno` entries for `transcribe-audio/*_test.ts` and `recite-stt-keyterms_test.ts` |
+| `supabase/functions/shared/reject-group-only-caller.ts` | remove `transcribe-audio` from the comment list if no other caller |
 
 ## 4. Docs and changelog
 

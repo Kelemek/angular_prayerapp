@@ -1,6 +1,6 @@
 # RLS Phase 2 — anon policy audit
 
-Phase 2 removes MFA/anon PostgREST access for signed-in flows. Clients must send a Supabase JWT ([`SupabaseDataAccessGateService`](src/app/services/supabase-data-access-gate.service.ts); `AdminAuthService.waitForDataAccessReady()` delegates to it).
+Phase 2 removes MFA/anon PostgREST access for signed-in flows. Clients must send a Supabase JWT ([`SupabaseDataAccessGateService`](../src/app/services/supabase-data-access-gate.service.ts); `AdminAuthService.waitForDataAccessReady()` delegates to it).
 
 ## Unchanged (service role or Edge)
 

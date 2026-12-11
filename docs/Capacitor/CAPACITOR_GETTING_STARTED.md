@@ -21,7 +21,7 @@ Your Angular Prayer App is now ready to run on iOS and Android as native apps.
 
 ### Backend Infrastructure
 - `supabase/functions/send-push-notification/` - Edge function for sending push notifications
-- `docs/migrations/device_tokens_schema.sql` - Database schema for storing device tokens
+- [`supabase/migrations/20260218_capacitor_device_tokens_and_push_log.sql`](../../supabase/migrations/20260218_capacitor_device_tokens_and_push_log.sql) — creates `device_tokens` and `push_notification_log` (grants, RLS)
 
 ### Configuration
 - `capacitor.config.ts` - Capacitor configuration pointing to your built Angular app
@@ -130,13 +130,9 @@ angular_prayerapp/
 │   └── push-notification.service.ts # Backend integration
 ├── supabase/functions/
 │   └── send-push-notification/   # Edge function for sending
-├── docs/
-│   ├── Capacitor/
-│   │   ├── CAPACITOR_SETUP.md            # Full guide
-│   │   ├── CAPACITOR_QUICKSTART.md       # Quick reference
-│   │   └── CAPACITOR_BACKEND_SETUP.md    # Checklist
-│   └── migrations/
-│       └── device_tokens_schema.sql  # Database schema
+├── docs/Capacitor/               # Setup guides (this folder)
+├── supabase/migrations/
+│   └── 20260218_capacitor_device_tokens_and_push_log.sql  # device_tokens + push log
 ```
 
 ## Testing Checklist
