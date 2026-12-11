@@ -1,6 +1,6 @@
 import type { PrayerUpdateRecord } from './prayer-update-header';
 
-export function sortPrayerUpdatesByCreatedAt(
+function sortPrayerUpdatesByCreatedAt(
   updates: PrayerUpdateRecord[]
 ): PrayerUpdateRecord[] {
   return [...updates].sort(

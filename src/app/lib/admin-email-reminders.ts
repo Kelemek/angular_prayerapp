@@ -5,8 +5,8 @@ export interface EmailPrayerReminderSettings {
   daysBeforeArchive: number;
 }
 
-export const EMAIL_REMINDER_DAYS_MIN = 1;
-export const EMAIL_REMINDER_DAYS_MAX = 90;
+const EMAIL_REMINDER_DAYS_MIN = 1;
+const EMAIL_REMINDER_DAYS_MAX = 90;
 
 export const DEFAULT_EMAIL_PRAYER_REMINDER_SETTINGS: EmailPrayerReminderSettings = {
   enableReminders: false,

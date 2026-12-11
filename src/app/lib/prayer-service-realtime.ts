@@ -1,7 +1,7 @@
 import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import { isPersonalPrayerDisplayOrderOnlyChange } from './prayer-personal-display';
 
-export const PRAYER_REALTIME_CHANNEL_NAME = 'prayers-channel';
+const PRAYER_REALTIME_CHANNEL_NAME = 'prayers-channel';
 
 export type PostgresChangePayload = {
   eventType: string;
@@ -11,7 +11,7 @@ export type PostgresChangePayload = {
 
 export type PrayerRealtimeReminderKind = 'community' | 'personal';
 
-export function rowFromRealtimePayload(
+function rowFromRealtimePayload(
   payload: PostgresChangePayload
 ): Record<string, unknown> | undefined {
   return payload.eventType === 'DELETE' ? payload.old : payload.new;

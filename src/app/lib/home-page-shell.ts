@@ -44,7 +44,7 @@ export interface HomePageShellHandlers {
   prayerContent: HomePrayerContentHandlers;
 }
 
-export interface HomePersonalCategoryFilterActions {
+interface HomePersonalCategoryFilterActions {
   selectFilterMode(mode: Exclude<PersonalCategoryFilterMode, "named">): void;
   toggleCategory(category: string): void;
   onCategoryDrop(event: CdkDragDrop<string[]>): void;

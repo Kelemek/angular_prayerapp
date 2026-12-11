@@ -12,7 +12,7 @@ export interface HourlyPrayerSpotlightCandidate {
   kindLabel: string;
 }
 
-export function communityRequesterForSpotlight(
+function communityRequesterForSpotlight(
   isAnonymous: boolean | null | undefined,
   requester: string | null | undefined,
 ): string {

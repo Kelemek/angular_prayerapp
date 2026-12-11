@@ -82,7 +82,7 @@ export async function fetchPersonalCategoryPrayerCountForUser(
   );
 }
 
-export async function applyPersonalPrayerDisplayOrderBatch(
+async function applyPersonalPrayerDisplayOrderBatch(
   deps: PersonalCategoryQueryWireDeps,
   updates: PersonalPrayerDisplayOrderUpdate[],
   options?: { matchUserEmail?: boolean }

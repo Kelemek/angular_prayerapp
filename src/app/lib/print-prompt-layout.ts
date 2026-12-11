@@ -1,7 +1,7 @@
 import { PRINT_BOOKLET_PROMPT_SECTION_HEADING_WEIGHT } from './print-booklet-constants';
 
 /** Default accent colors for prayer prompt categories (matches standalone Prayer Prompts print). */
-export function getPrintPromptTypeColors(): Record<string, string> {
+function getPrintPromptTypeColors(): Record<string, string> {
   return {
     Praise: '#39704D',
     Confession: '#C9A961',
@@ -118,7 +118,7 @@ export function splitPromptsIntoTwoColumnsRowMajor<T>(prompts: T[]): { col1: T[]
 }
 
 /** Heuristic height budget for one prompt title card in the booklet (matches packing splits). */
-export function estimateBookletPromptTitleWeight(title: string): number {
+function estimateBookletPromptTitleWeight(title: string): number {
   const t = typeof title === 'string' ? title : '';
   return Math.ceil(t.length * 1.15) + 130;
 }

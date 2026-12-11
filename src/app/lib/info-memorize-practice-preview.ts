@@ -1,4 +1,4 @@
-export type InfoMemorizePracticeSlideId =
+type InfoMemorizePracticeSlideId =
   | "type"
   | "initials"
   | "word"

@@ -61,13 +61,13 @@ export const CHURCH_INDEXED_DB_NAMES = CHURCH_CACHE_SERVICE_KEYS.map(
 );
 
 /** Prefixes removed from localStorage and Preferences. */
-export const CHURCH_DROP_PREFIXES = [
+const CHURCH_DROP_PREFIXES = [
   'prayerapp_planning_center_list_',
   'prayed_for_',
 ] as const;
 
 /** Kept even when a drop prefix would match. */
-export const CHURCH_KEEP_PREFIXES = [
+const CHURCH_KEEP_PREFIXES = [
   'prayed_for_personal_',
   'prayer_app_memorize_',
 ] as const;

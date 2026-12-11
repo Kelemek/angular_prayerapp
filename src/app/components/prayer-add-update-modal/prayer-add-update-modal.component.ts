@@ -12,12 +12,9 @@ import { FormsModule } from "@angular/forms";
 import { RichTextEditorComponent } from "../rich-text-editor/rich-text-editor.component";
 import { ModalShellComponent } from "../modal-shell/modal-shell.component";
 import { ToastService } from "../../services/toast.service";
-import {
-  MARK_AS_ANSWERED_DEFAULT_UPDATE_CONTENT,
-  resolvePrayerUpdateContent,
-} from "../../lib/prayer-update-content";
+import { resolvePrayerUpdateContent } from "../../lib/prayer-update-content";
 
-export { MARK_AS_ANSWERED_DEFAULT_UPDATE_CONTENT };
+;
 
 export interface PrayerAddUpdatePayload {
   content: string;

@@ -26,7 +26,7 @@ export async function collectPersonalPrayerOrderFallbackUpdates(
   return updates;
 }
 
-export function personalPrayersInCategory(
+function personalPrayersInCategory(
   prayers: PrayerRequest[],
   category: string
 ): PrayerRequest[] {

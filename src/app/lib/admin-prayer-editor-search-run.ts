@@ -1,7 +1,7 @@
 import { fetchPrayerEditorPrayers } from './admin-prayer-editor-search';
 import type { PrayerEditorPrayer } from './admin-prayer-editor-types';
 
-export const PRAYER_EDITOR_SEARCH_TIMEOUT_MS = 15000;
+const PRAYER_EDITOR_SEARCH_TIMEOUT_MS = 15000;
 
 export async function runPrayerEditorSearch(params: {
   supabaseUrl: string;

@@ -44,7 +44,7 @@ export function filterPersonalPrayersByStatus(
   });
 }
 
-export function sortPrayersByLatestActivity(
+function sortPrayersByLatestActivity(
   prayers: PrayerRequest[]
 ): PrayerRequest[] {
   return [...prayers]

@@ -14,7 +14,7 @@ export const ROUTED_PAGE_SELECTOR = [
   'app-presentation',
 ].join(', ');
 
-export const ROUTER_OUTLET_SELECTOR = 'router-outlet';
+const ROUTER_OUTLET_SELECTOR = 'router-outlet';
 
 export function isAppShellAttached(root: ParentNode = document): boolean {
   return root.querySelector(ROUTER_OUTLET_SELECTOR) != null;

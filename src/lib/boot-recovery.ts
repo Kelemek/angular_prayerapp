@@ -1,6 +1,6 @@
 import { STALE_CHUNK_RELOAD_GUARD_KEY } from './stale-chunk-recovery';
 
-export { STALE_CHUNK_RELOAD_GUARD_KEY };
+;
 
 /** Inline boot splash in `index.html`; still counts as empty until Angular mounts. */
 export const BOOT_SPLASH_ELEMENT_ID = 'cp-boot-splash';
@@ -56,15 +56,6 @@ export function isAppRootEmpty(root: HTMLElement | null): boolean {
     return true;
   }
   return false;
-}
-
-export function isStaleChunkReloadGuardSet(
-  store: Pick<Storage, 'getItem'> | null | undefined
-): boolean {
-  if (!store) {
-    return false;
-  }
-  return store.getItem(STALE_CHUNK_RELOAD_GUARD_KEY) === '1';
 }
 
 /** Returns false when storage is unavailable so callers can avoid reload loops. */
@@ -132,7 +123,7 @@ export function bootstrapFailureRecoveryAction(guardSet: boolean): BootRecoveryA
   return 'reload-once';
 }
 
-export function bootRecoveryPanelBackground(isDark: boolean): string {
+function bootRecoveryPanelBackground(isDark: boolean): string {
   return isDark ? '#2B2B2B' : '#E8E5E1';
 }
 

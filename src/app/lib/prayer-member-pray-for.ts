@@ -15,7 +15,7 @@ export function memberPrayedForCountsFromRows(
   return countsMap;
 }
 
-export function mergeMemberPrayedForCountIntoMap(
+function mergeMemberPrayedForCountIntoMap(
   map: Record<string, number>,
   personId: string,
   count: number

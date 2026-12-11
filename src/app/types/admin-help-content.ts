@@ -1,6 +1,6 @@
 import type { HelpContent } from './help-content';
 
-export type AdminHelpSectionKind = 'tour' | 'article';
+type AdminHelpSectionKind = 'tour' | 'article';
 
 /** Admin portal help section (static catalog + optional one embed per article). */
 export interface AdminHelpSection {

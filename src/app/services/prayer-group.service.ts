@@ -14,14 +14,11 @@ import {
   isPrayerGroupsFeatureEnabled,
   prayerGroupCatalogSessionGateKey,
 } from '../lib/prayer-groups-feature';
-import {
-  DEFAULT_PRAYER_GROUP_COLOR,
-  normalizePrayerGroupColor,
-} from '../lib/prayer-group-color';
+import { normalizePrayerGroupColor } from '../lib/prayer-group-color';
 import { type PrayerGroupRole } from '../lib/prayer-group-owners';
 import type { GroupFilterMode } from '../lib/home-group-catalog';
 
-export { DEFAULT_PRAYER_GROUP_COLOR, normalizePrayerGroupColor };
+;
 
 export interface PrayerGroupSummary {
   id: string;
@@ -45,7 +42,7 @@ type PrayerGroupRowSettings = {
   pray_for_disabled?: boolean | null;
 };
 
-export function prayerGroupSettingsFromRow(
+function prayerGroupSettingsFromRow(
   row: PrayerGroupRowSettings | null | undefined,
 ): PrayerGroupSettingsPatch {
   return {
@@ -55,7 +52,7 @@ export function prayerGroupSettingsFromRow(
   };
 }
 
-export function normalizePrayerGroupSummary(
+function normalizePrayerGroupSummary(
   group: PrayerGroupSummary,
 ): PrayerGroupSummary {
   return {

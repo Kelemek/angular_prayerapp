@@ -65,7 +65,7 @@ export function isPersonalPrayerDisplayOrderOnlyChange(
   return true;
 }
 
-export function sortPersonalPrayersByDisplayOrder(prayers: PrayerRequest[]): PrayerRequest[] {
+function sortPersonalPrayersByDisplayOrder(prayers: PrayerRequest[]): PrayerRequest[] {
   return [...prayers].sort((a, b) => {
     const oa = a.display_order ?? 0;
     const ob = b.display_order ?? 0;

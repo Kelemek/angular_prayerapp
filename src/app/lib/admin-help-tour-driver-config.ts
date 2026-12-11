@@ -1,7 +1,7 @@
 
 import type { Config, DriveStep } from 'driver.js';
 
-export const ADMIN_HELP_DRIVER_POPOVER_CLASS = 'help-driver-popover';
+const ADMIN_HELP_DRIVER_POPOVER_CLASS = 'help-driver-popover';
 
 export function buildAdminHelpDriverConfig(
   steps: DriveStep[],

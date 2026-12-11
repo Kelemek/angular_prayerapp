@@ -8,7 +8,7 @@ import type {
 } from './admin-prayer-editor-types';
 
 export const PRAYER_EDITOR_REQUIRED_FIELDS_ERROR = 'All fields are required';
-export const PRAYER_EDITOR_EDIT_REQUIRED_ERROR =
+const PRAYER_EDITOR_EDIT_REQUIRED_ERROR =
   'Title, description, and requester are required';
 
 export function prayerEditorBulkStatusLabel(status: string): string {

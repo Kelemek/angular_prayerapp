@@ -1,7 +1,7 @@
 import type { BibleTranslation } from '../../types/memorization';
 import { ESV_COPYRIGHT_NOTICE, ESV_ORG_URL } from './esv-copyright';
 
-export interface ScriptureAttributionLink {
+interface ScriptureAttributionLink {
   label: string;
   href: string;
 }
@@ -60,7 +60,7 @@ export const SCRIPTURE_ATTRIBUTION_NOTICES: Record<BibleTranslation, ScriptureAt
   };
 
 /** Full ESV notice for the privacy / copyright page (includes 500-verse limitation). */
-export { ESV_COPYRIGHT_NOTICE, ESV_ORG_URL };
+export {  ESV_ORG_URL };
 
 /** API.Bible-sourced translations for the privacy page copyright section. */
 export const API_BIBLE_ATTRIBUTION_TRANSLATIONS = [

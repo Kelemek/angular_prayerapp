@@ -11,11 +11,6 @@ export function formatTime12(hour: number, minute = 0): string {
   });
 }
 
-/** @deprecated Prefer formatTime12(hour, 0) — kept for callers that only have an hour. */
-export function formatHour12(h: number): string {
-  return formatTime12(h, 0);
-}
-
 export interface ReminderTimeOption {
   hour: number;
   minute: number;
@@ -76,14 +71,6 @@ export function nextReminderQuarterSlot(
     minute,
     value: reminderTimeOptionValue(hour, minute),
   };
-}
-
-/** @deprecated Prefer buildReminderTimeOptions for 15-minute slots. */
-export function buildReminderHourOptions(): { value: number; label: string }[] {
-  return Array.from({ length: 24 }, (_, h) => ({
-    value: h,
-    label: formatTime12(h, 0),
-  }));
 }
 
 /** IANA zone from the device (used when saving new reminder hours). */

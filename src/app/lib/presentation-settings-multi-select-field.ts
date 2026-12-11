@@ -54,7 +54,7 @@ export function applyPresentationMultiSelectFilter<T extends string>(params: {
   params.setOpen(false);
 }
 
-export function initPresentationMultiSelectPending<T extends string>(
+function initPresentationMultiSelectPending<T extends string>(
   applied: readonly T[],
   available: readonly T[]
 ): T[] {
@@ -88,7 +88,7 @@ export function isPresentationMultiSelectPendingSelected<T extends string>(
   return pending.includes(value);
 }
 
-export function getPresentationMultiSelectDisplay<T extends string>(
+function getPresentationMultiSelectDisplay<T extends string>(
   applied: readonly T[],
   allLabel: string,
   formatItem?: (value: T) => string

@@ -1,8 +1,6 @@
 
 import type { PrayerRequest, PrayerStatus } from './prayer-types';
 
-export const PERSONAL_ANSWERED_CATEGORY = 'Answered';
-
 export type CommunityPrayerSubmitInput = Pick<
   PrayerRequest,
   'title' | 'description' | 'status' | 'requester' | 'prayer_for' | 'email' | 'is_anonymous'
@@ -26,7 +24,7 @@ export function normalizeSubscriberEmail(email: string): string {
   return email.toLowerCase().trim();
 }
 
-export function buildEmailSubscriberInsertRow(
+function buildEmailSubscriberInsertRow(
   name: string,
   email: string
 ): Record<string, unknown> {
@@ -100,7 +98,7 @@ export function buildCommunityUpdateAdminNotificationPayload(
     requestId };
 }
 
-export function communityPendingUpdateAdminNotification(
+function communityPendingUpdateAdminNotification(
   prayerTitle: string | undefined,
   author: string,
   content: string,

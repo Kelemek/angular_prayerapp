@@ -5,7 +5,7 @@ export function parsePrayedForRpcCount(newCount: unknown): number | null {
   return count;
 }
 
-export function updatePrayerRequestPrayedForCount(
+function updatePrayerRequestPrayedForCount(
   prayers: PrayerRequest[],
   prayerId: string,
   count: number

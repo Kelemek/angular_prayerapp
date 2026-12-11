@@ -3,12 +3,12 @@ import type { PrayerTypeRecord } from '../types/prayer';
 import { fetchPrayerTypesList } from './admin-prayer-types-fetch';
 import { adminErrorMessage } from './admin-error-message';
 
-export interface PrayerTypesFetchRunSuccess {
+interface PrayerTypesFetchRunSuccess {
   ok: true;
   types: PrayerTypeRecord[];
 }
 
-export interface PrayerTypesFetchRunFailure {
+interface PrayerTypesFetchRunFailure {
   ok: false;
   error: string;
 }

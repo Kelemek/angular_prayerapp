@@ -493,7 +493,7 @@ export function buildMemorizationChoiceLabels(
 export const MEMORIZATION_WORD_CHOICE_ROW_COUNT_COMPACT = 3;
 
 /** Word-choice footer rows on `sm` and wider viewports. */
-export const MEMORIZATION_WORD_CHOICE_ROW_COUNT_COMFORTABLE = 2;
+const MEMORIZATION_WORD_CHOICE_ROW_COUNT_COMFORTABLE = 2;
 
 /** Tailwind `sm` — word-choice footer switches to fewer rows at this width and above. */
 export const MEMORIZATION_WORD_CHOICE_SM_MIN_WIDTH_PX = 640;

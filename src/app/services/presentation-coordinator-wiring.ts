@@ -12,7 +12,7 @@ import type { PresentationControlsInputPageState } from "./presentation-controls
 import type { PresentationHelpTourPageState } from "./presentation-help-tour-host.adapter";
 import type { PresentationPrayerTimerPageState } from "./presentation-prayer-timer-host.adapter";
 
-export interface PresentationCoordinatorWiringPage
+interface PresentationCoordinatorWiringPage
   extends PresentationPlaybackPageState,
     PresentationPrayerTimerPageState,
     PresentationControlsInputPageState,

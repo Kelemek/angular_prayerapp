@@ -6,7 +6,7 @@ export interface EmailSubscriberConfirmationDialogState {
   isDangerous: boolean;
 }
 
-export type EmailSubscriberConfirmationKind =
+type EmailSubscriberConfirmationKind =
   | 'toggleActive'
   | 'toggleReceivePush'
   | 'toggleBlocked'

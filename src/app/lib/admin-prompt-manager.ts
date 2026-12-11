@@ -6,10 +6,6 @@ export interface PromptCsvRow {
   error?: string;
 }
 
-export type PromptManagerRowAction =
-  | { type: 'edit' }
-  | { type: 'delete' };
-
 export const PROMPT_SEARCH_MIN_CHARS = 2;
 export const PROMPT_SEARCH_DEBOUNCE_MS = 350;
 

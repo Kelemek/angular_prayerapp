@@ -14,14 +14,14 @@ const RESTORE_KNOWN_ORDER = [
   'admin_settings',
 ];
 
-export type RestoreBackupSuccess = {
+type RestoreBackupSuccess = {
   ok: true;
   totalRestored: number;
   errors: string[];
   skippedTables: string[];
 };
 
-export type RestoreBackupFailure = {
+type RestoreBackupFailure = {
   ok: false;
   errorMessage: string;
 };

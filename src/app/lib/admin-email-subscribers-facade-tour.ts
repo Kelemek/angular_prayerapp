@@ -4,7 +4,7 @@ import {
   emailSubscribersTourInitialUi,
 } from './admin-email-subscribers-tour-actions';
 
-export interface EmailSubscribersTourSectionGateHost {
+interface EmailSubscribersTourSectionGateHost {
   sectionExpanded: boolean;
   sectionInitialLoadDone: boolean;
 }

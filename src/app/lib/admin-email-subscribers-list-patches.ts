@@ -45,14 +45,6 @@ export function removeEmailSubscriberFromList(
   return rows.filter((row) => row.id !== id);
 }
 
-export function patchEmailSubscriberName(
-  rows: EmailSubscriberRow[],
-  id: string,
-  name: string,
-): EmailSubscriberRow[] {
-  return rows.map((row) => (row.id === id ? { ...row, name } : row));
-}
-
 export function patchEmailSubscriberEdit(
   rows: EmailSubscriberRow[],
   id: string,

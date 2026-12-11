@@ -13,7 +13,7 @@ function planningCenterAuthHeaders(
   return supabaseRestJsonHeaders(supabaseAnonKey, bearer);
 }
 
-export interface PlanningCenterAttributes {
+interface PlanningCenterAttributes {
   first_name: string;
   last_name: string;
   name: string;

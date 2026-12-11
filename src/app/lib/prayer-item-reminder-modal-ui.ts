@@ -16,14 +16,14 @@ export const PRAYER_ITEM_REMINDER_WEEKDAYS: { value: number; label: string }[] =
 
 export const PRAYER_ITEM_REMINDER_DATE_OPTIONS_DAYS = 90;
 
-export function formatPrayerItemReminderLocalDate(d: Date): string {
+function formatPrayerItemReminderLocalDate(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
 
-export function todayPrayerItemReminderLocalDateString(): string {
+function todayPrayerItemReminderLocalDateString(): string {
   return formatPrayerItemReminderLocalDate(new Date());
 }
 

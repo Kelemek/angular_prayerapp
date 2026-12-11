@@ -11,7 +11,7 @@ export type SelectablePresentationContentType = Exclude<
   'all'
 >;
 
-export const SELECTABLE_CONTENT_TYPES: readonly SelectablePresentationContentType[] =
+const SELECTABLE_CONTENT_TYPES: readonly SelectablePresentationContentType[] =
   ['prayers', 'prompts', 'personal', 'groups', 'members'];
 
 export function isSelectablePresentationContentType(
@@ -28,12 +28,6 @@ export function includesPresentationContentType(
   type: SelectablePresentationContentType
 ): boolean {
   return types.length === 0 || types.includes(type);
-}
-
-export function isPrayersOnlyContentTypes(
-  types: SelectablePresentationContentType[]
-): boolean {
-  return types.length === 1 && types[0] === 'prayers';
 }
 
 export function showsPrayerTimeStatusFilters(
@@ -86,7 +80,7 @@ export const PRESENTATION_STATUS_FILTERS_DEFAULT: PresentationStatusFilters = {
   archived: false,
 };
 
-export const PRESENTATION_STATUS_FILTERS_ALL: PresentationStatusFilters = {
+const PRESENTATION_STATUS_FILTERS_ALL: PresentationStatusFilters = {
   current: false,
   answered: false,
   archived: false,
@@ -192,9 +186,9 @@ export const PRESENTATION_HOME_PROMPT_CATS_QUERY_PARAM_KEY = 'homePromptCats';
 
 export const PRESENTATION_HOME_PERSONAL_CATS_QUERY_PARAM_KEY = 'homePersonalCats';
 
-export const PRESENTATION_HOME_GROUP_IDS_QUERY_PARAM_KEY = 'homeGroupIds';
+const PRESENTATION_HOME_GROUP_IDS_QUERY_PARAM_KEY = 'homeGroupIds';
 
-export const HOME_RETURN_FILTER_QUERY_PARAM_KEY = 'homeReturnFilter';
+const HOME_RETURN_FILTER_QUERY_PARAM_KEY = 'homeReturnFilter';
 
 export function mapHomeTabToPresentationStatusFilters(
   filter: 'current' | 'answered' | 'archived' | 'total'
@@ -206,7 +200,7 @@ export function mapHomeTabToPresentationStatusFilters(
   };
 }
 
-export function mapPersonalCategoryFilterModeToPresentationStatusFilters(
+function mapPersonalCategoryFilterModeToPresentationStatusFilters(
   mode: PersonalCategoryFilterMode
 ): PresentationStatusFilters {
   switch (mode) {
@@ -278,7 +272,7 @@ export function buildPresentationHomeHandoff(input: {
   return handoff;
 }
 
-export function buildHomeReturnContext(input: {
+function buildHomeReturnContext(input: {
   activeFilter: HomePresentationFilter;
   selectedPromptTypes?: string[];
   selectedPersonalCategories?: string[];
@@ -538,7 +532,7 @@ export function serializePresentationStatusQueryParam(
   return null;
 }
 
-export function parsePresentationStatusQueryParam(
+function parsePresentationStatusQueryParam(
   status: string | null | undefined
 ): PresentationStatusFilters | undefined {
   switch (status) {
@@ -717,7 +711,7 @@ export const PRESENTATION_HOME_HANDOFF_QUERY_PARAM_KEYS = [
   HOME_RETURN_FILTER_QUERY_PARAM_KEY,
 ] as const;
 
-export function serializePresentationHandoffQueryParam(
+function serializePresentationHandoffQueryParam(
   contentTypes: SelectablePresentationContentType[]
 ): string | null {
   if (contentTypes.length === 0) {
@@ -726,7 +720,7 @@ export function serializePresentationHandoffQueryParam(
   return contentTypes.join(',');
 }
 
-export function parsePresentationHandoffQueryParam(
+function parsePresentationHandoffQueryParam(
   value: string | null | undefined
 ): SelectablePresentationContentType[] | null {
   if (!value) {
@@ -739,7 +733,7 @@ export function parsePresentationHandoffQueryParam(
   return types.length > 0 ? types : null;
 }
 
-export function parsePresentationHandoffContentTypes(
+function parsePresentationHandoffContentTypes(
   value: unknown
 ): SelectablePresentationContentType[] | null {
   if (Array.isArray(value)) {

@@ -40,7 +40,7 @@ export async function runPrayerTypeDeleteMutation(
   }
 }
 
-export async function runPrayerTypeBookletToggleMutation(
+async function runPrayerTypeBookletToggleMutation(
   supabase: SupabaseService,
   type: PrayerTypeRecord,
   callbacks: PrayerTypeMutationCallbacks,
@@ -63,7 +63,7 @@ export async function runPrayerTypeBookletToggleMutation(
   }
 }
 
-export async function runPrayerTypeActiveToggleMutation(
+async function runPrayerTypeActiveToggleMutation(
   supabase: SupabaseService,
   type: PrayerTypeRecord,
   callbacks: PrayerTypeMutationCallbacks,

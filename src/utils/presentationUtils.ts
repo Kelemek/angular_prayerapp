@@ -7,10 +7,7 @@ import {
   THEME_STORAGE_FAMILY_KEY,
   THEME_STORAGE_MODE_KEY,
   applyResolvedThemeToDocument,
-  isLegacyStoredTheme,
-  migrateLegacyTheme,
   resolveThemeFromSelection,
-  type LegacyStoredTheme,
   type ThemeFamily,
   type ThemeMode,
 } from '../app/services/theme.service';
@@ -192,13 +189,3 @@ export const handleThemeChange = (
   applyTheme(newTheme);
 };
 
-/** For tests that still set `localStorage.theme` directly. */
-export function legacyLocalStorageToResolved(
-  stored: LegacyStoredTheme | string | null
-) {
-  if (!stored || !isLegacyStoredTheme(stored)) {
-    return resolveThemeFromSelection('default', 'system', prefersDarkScheme());
-  }
-  const sel = migrateLegacyTheme(stored);
-  return resolveThemeFromSelection(sel.family, sel.mode, prefersDarkScheme());
-}

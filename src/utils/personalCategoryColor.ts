@@ -87,7 +87,7 @@ export const getPersonalCategoryColor = (
 const DARK_PILL_SURFACE = '#1f2937';
 
 /** CSS variables for `.personal-category-pill` (see styles.css). */
-export const personalCategoryPillCssVariables = (
+const personalCategoryPillCssVariables = (
   color: string
 ): Record<string, string> => {
   const base = normalizePersonalCategoryHexColor(color) ?? color;

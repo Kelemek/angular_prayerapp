@@ -608,34 +608,6 @@ describe('PendingDeletionCardComponent', () => {
       });
     });
 
-    it.skip('should disable confirm button while denying in progress (skipped - change detection issue)', async () => {
-      const user = userEvent.setup();
-
-      const { fixture } = await render(PendingDeletionCardComponent, {
-        componentProperties: {
-          deletionRequest: mockDeletionRequest
-        },
-        providers: [
-          { provide: PlanningCenterRestService, useValue: mockPlanningCenterRest }
-        ]
-      });
-
-      const denyButton = screen.getByText('Deny');
-      await user.click(denyButton);
-
-      const textarea = screen.getByPlaceholderText(/Explain why this deletion request is being denied/);
-      await user.type(textarea, 'Not appropriate');
-
-      fixture.componentInstance.isDenyingInProgress = true;
-      fixture.componentRef.changeDetectorRef.detectChanges();
-      await fixture.whenStable();
-
-      await waitFor(() => {
-        const confirmButton = screen.getByText(/Denying.../).closest('button');
-        expect(confirmButton?.hasAttribute('disabled')).toBe(true);
-      });
-    });
-
     it('should emit deny event with reason when confirmed', async () => {
       const user = userEvent.setup();
       const denySpy = vi.fn();

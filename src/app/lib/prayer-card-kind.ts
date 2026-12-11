@@ -34,7 +34,7 @@ export function isCommunityPrayerCard(
 
 export type PrayerCardMutationKind = 'member' | 'group' | 'personal' | 'community';
 
-export function isGroupPrayerCard(
+function isGroupPrayerCard(
   prayer: PrayerCardIdentity | null | undefined
 ): boolean {
   return !!prayer?.group_name?.trim();

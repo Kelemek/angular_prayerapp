@@ -1,4 +1,4 @@
-export type CardActionsOverflowActionId =
+type CardActionsOverflowActionId =
   | 'reminder'
   | 'answered'
   | 'edit'

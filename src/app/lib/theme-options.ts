@@ -2,8 +2,6 @@ import {
   type ResolvedTheme,
   type ThemeFamily,
   type ThemeMode,
-  type ThemeSelection,
-  resolveThemeFromSelection,
 } from '../services/theme.service';
 
 export type ThemeFamilySelectOption = {
@@ -78,16 +76,4 @@ export function closedFamilyTriggerLabel(
   }
   const opt = THEME_FAMILY_OPTIONS.find((o) => o.value === family);
   return opt?.label ?? family;
-}
-
-export function themeSelectionTriggerSummary(selection: ThemeSelection, prefersDark: boolean): string {
-  const resolved = resolveThemeFromSelection(selection.family, selection.mode, prefersDark);
-  const family = closedFamilyTriggerLabel(selection.family, resolved);
-  const mode =
-    selection.mode === 'system'
-      ? 'System'
-      : selection.mode === 'light'
-        ? 'Light'
-        : 'Dark';
-  return `${family} · ${mode}`;
 }

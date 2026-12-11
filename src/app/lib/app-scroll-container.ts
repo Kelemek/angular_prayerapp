@@ -1,5 +1,5 @@
 /** Primary in-app scroll container on the home page; absent on routes that use document scroll. */
-export const APP_SCROLL_CONTAINER_SELECTOR = ".safe-area-viewport";
+const APP_SCROLL_CONTAINER_SELECTOR = ".safe-area-viewport";
 
 const DEEP_LINK_SCROLL_QUERY_KEYS = [
   "prayerId",

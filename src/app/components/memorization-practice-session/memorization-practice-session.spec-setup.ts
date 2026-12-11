@@ -246,7 +246,7 @@ export {
   mockScriptureService,
   mockReciteService,
   mockReciteSettingsService,
-  createMockUserSessionService,
+  
   makeKeyEvent,
   makePointerEvent,
   renderSession,
