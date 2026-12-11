@@ -67,14 +67,6 @@ export type HomeFilterTabAccent =
   | "members"
   | "groups";
 
-type HomeTabCssAccent =
-  | "public"
-  | "groups"
-  | "members"
-  | "personal"
-  | "memorize"
-  | "prompts";
-
 /** CSS variable names for tab/panel accents (see `--home-tab-*` in styles.css). */
 export const HOME_TAB_CSS_VAR = {
   public: {

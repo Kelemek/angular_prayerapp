@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, firstValueFrom } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
 import { SupabaseService } from './supabase.service';
 

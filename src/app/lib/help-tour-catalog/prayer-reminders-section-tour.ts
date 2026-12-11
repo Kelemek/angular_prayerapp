@@ -1,12 +1,11 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
+
 import {
   getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+  openCardActionsOverflowMenu } from '../help-card-actions-menu-tour';
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import { TOUR_SETTINGS_PRAYER_REMINDERS_ID, TOUR_SETTINGS_PRAYER_REMINDER_CONTROLS_ID } from '../help-tour-ids';
 import type { PrayerRemindersHelpTourOptions, PrayerRemindersHelpTourHooks } from '../help-tour-hooks';
@@ -59,9 +58,7 @@ if (typeof document === 'undefined') {
         onNextClick: host.advanceAfterOrKill(() => {
           hooks.switchToCurrent();
           openCardActionsOverflowMenu(getCardActionsOverflowTriggerEl(document));
-        }),
-      },
-    },
+        }) } },
   ];
 
   if (options.hasReminderCardMenuTarget && getCardActionsOverflowTriggerEl(document)) {
@@ -72,9 +69,7 @@ if (typeof document === 'undefined') {
         description:
           'Open the <strong>card menu</strong> (hamburger), then tap <strong>Add prayer reminder</strong> (or <strong>Manage prayer reminders</strong> if one is already set) to schedule a <strong>one-time</strong>, <strong>daily</strong>, or <strong>weekly</strong> reminder for that specific prayer. Times use 15-minute steps in your device time zone. A filled bell in the menu means you already have a reminder scheduled.',
         side: 'left',
-        align: 'start',
-      },
-    });
+        align: 'start' } });
   }
 
   steps.push(
@@ -86,9 +81,7 @@ if (typeof document === 'undefined') {
           '<strong>Settings → Prayer reminders</strong> adds optional nudges at times you choose—not tied to one card. Tap <strong>Next</strong> to open Settings.',
         side: 'bottom',
         align: 'center',
-        onNextClick: advance(() => hooks.openSettings(), 420),
-      },
-    },
+        onNextClick: advance(() => hooks.openSettings(), 420) } },
     {
       element: () => remindersCard(),
       popover: {
@@ -96,9 +89,7 @@ if (typeof document === 'undefined') {
         description:
           'Optional nudges at clock times you choose in <strong>15-minute</strong> steps (:00, :15, :30, :45)—just for you, separate from community prayer emails. If <strong>email subscription</strong> is on, you can get a reminder email; if <strong>push</strong> is on and this device is registered, you can get a push too. Times use your <strong>device time zone</strong>.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => controls(),
       popover: {
@@ -106,31 +97,25 @@ if (typeof document === 'undefined') {
         description:
           'Pick a <strong>time</strong> from the dropdown, then tap <strong>Add reminder</strong>. You can add several slots. Each saved time appears in the list above with <strong>Remove</strong> to delete it.',
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'Tips',
         description:
           'Per-prayer reminders clear automatically when a prayer is deleted, archived, or answered. Push delivery needs the <strong>installed native app</strong> on your phone (setting a reminder on the web is fine). General and per-prayer reminders don’t replace community update emails—they’re a personal rhythm to pause and pray.',
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       popover: {
         title: 'Done',
         description: 'Tap <strong>Next</strong> to close Settings.',
         side: 'bottom',
         align: 'center',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.closeSettings();
           hooks.markForCheck();
           host.killActiveDriver();
-        },
-      },
-    }
+        } } }
   );
 
   const d = host.startTourDriver({
@@ -139,8 +124,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { combineLatest, Subject, takeUntil } from "rxjs";
-import type { LoginPhase } from "../lib/login-phase";
+
 import { AdminAuthService } from "./admin-auth.service";
 import { BrandingService } from "./branding.service";
 import { LoginAuthCoordinator } from "./login-auth.coordinator";
@@ -94,8 +94,7 @@ export class LoginLifecycleCoordinator {
 
         try {
           const {
-            data: { session },
-          } = await this.supabaseService.client.auth.getSession();
+            data: { session } } = await this.supabaseService.client.auth.getSession();
           const email = session?.user?.email;
           if (email) {
             await this.userSessionService.loadUserSession(email);

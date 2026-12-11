@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import type { PrayerEncouragementTourOptions, PrayerEncouragementTourHooks } from '../help-tour-hooks';
@@ -37,9 +33,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Show current &rarr;',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent) } },
   ];
 
   if (options.hasCommunityPrayer) {
@@ -50,9 +44,7 @@ if (typeof document === 'undefined') {
         description:
           'Tap <strong>Pray For</strong> to record that you prayed; the requester only sees a total count, not who tapped. If you already prayed recently, you may see <strong>Prayed For</strong> until the cooldown ends. The next step summarizes settings and privacy.',
         side: 'top',
-        align: 'start',
-      },
-    });
+        align: 'start' } });
   }
 
   steps.push({
@@ -62,9 +54,7 @@ if (typeof document === 'undefined') {
         'When Prayer Encouragement is enabled, <strong>Pray For</strong> lets you record that you prayed for a community, personal, Planning Center member, or prayer prompt (and on presentation slides). On community and member cards viewers only see a <strong>total count</strong>—your tap is anonymous. On personal and prompt cards you track your own <strong>{n} Prayers</strong> count. Members still appear only if you have a Planning Center list applied.<br><br>You can turn the button or the praying count off for yourself in <strong>Settings</strong> under prayer encouragement on cards. After you tap Pray For, a <strong>cooldown</strong> applies before you can tap again for the same request (personal / member / prompt cooldown in Settings; community uses the church-wide setting).',
       side: 'bottom',
       align: 'center',
-      onNextClick: host.popoverNextKillsTour(),
-    },
-  });
+      onNextClick: host.popoverNextKillsTour() } });
 
   const d = host.startTourDriver({
     showProgress: true,
@@ -72,8 +62,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

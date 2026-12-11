@@ -123,6 +123,7 @@ const META_HEADER_BAND_LAYOUT: MetaHeaderBandLayoutClasses = {
 export function getMetaHeaderBandLayoutClasses(
   _size: MetaHeaderBandSize = 'sm'
 ): MetaHeaderBandLayoutClasses {
+  void _size;
   return META_HEADER_BAND_LAYOUT;
 }
 

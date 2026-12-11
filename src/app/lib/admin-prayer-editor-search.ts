@@ -96,7 +96,11 @@ export function sortPrayersByLatestActivity(
       };
     })
     .sort((a, b) => b.latestActivity - a.latestActivity)
-    .map(({ latestActivity, ...prayer }) => prayer);
+    .map((prayer) => {
+      const { latestActivity, ...withoutSortKey } = prayer;
+      void latestActivity;
+      return withoutSortKey;
+    });
 }
 
 export function slicePrayerEditorPage(
@@ -119,7 +123,7 @@ export function prayerEditorPaginationRange(
   maxPages = 5,
 ): number[] {
   let startPage = Math.max(1, currentPage - Math.floor(maxPages / 2));
-  let endPage = Math.min(totalPages, startPage + maxPages - 1);
+  const endPage = Math.min(totalPages, startPage + maxPages - 1);
 
   if (endPage - startPage + 1 < maxPages) {
     startPage = Math.max(1, endPage - maxPages + 1);

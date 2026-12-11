@@ -1,10 +1,6 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import type { PresentationModePrayButtonPreludeHooks } from '../help-tour-hooks';
@@ -45,28 +41,24 @@ if (typeof document === 'undefined') {
           description: `${desc0 ? `${desc0}<br><br>` : ''}Tap the <strong>Pray</strong> button in the header (highlighted) anytime to open <strong>presentation mode</strong> for a group or shared screen. Tap <strong>Next</strong> and we’ll open it for you to continue the guided tour.`,
           side: 'bottom',
           align: 'center',
-          onNextClick: (_e, _s) => {
+          onNextClick: () => {
             hooks.continueToPresentation();
             hooks.markForCheck();
             host.killActiveDriver();
           },
-          ...(preludeCloseClick ? { onCloseClick: preludeCloseClick } : {}),
-        },
-      }
+          ...(preludeCloseClick ? { onCloseClick: preludeCloseClick } : {}) } }
     : {
         popover: {
           title: title0,
           description: `${desc0 ? `${desc0}<br><br>` : ''}Use the <strong>Pray</strong> button in the header to open <strong>presentation mode</strong>. Tap <strong>Next</strong> to open it now and continue the tour.`,
           side: 'bottom',
           align: 'center',
-          onNextClick: (_e, _s) => {
+          onNextClick: () => {
             hooks.continueToPresentation();
             hooks.markForCheck();
             host.killActiveDriver();
           },
-          ...(preludeCloseClick ? { onCloseClick: preludeCloseClick } : {}),
-        },
-      };
+          ...(preludeCloseClick ? { onCloseClick: preludeCloseClick } : {}) } };
 
   const d = host.startTourDriver({
     showProgress: true,
@@ -80,10 +72,8 @@ if (typeof document === 'undefined') {
           onDestroyStarted: (_element, _step, opts2) => {
             abortFullTourPrelude();
             opts2.driver.destroy();
-          },
-        }
-      : {}),
-  });
+          } }
+      : {}) });
 
   d.drive(0);
 }

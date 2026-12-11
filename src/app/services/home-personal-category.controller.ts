@@ -116,7 +116,8 @@ export class HomePersonalCategoryController {
     return mergedNamedPersonalCategoryNames(prayers, colorKeys);
   }
 
-  async syncCategoriesFromPrayers(_prayers?: PrayerRequest[]): Promise<void> {
+  async syncCategoriesFromPrayers(prayers?: PrayerRequest[]): Promise<void> {
+    void prayers;
     this.pendingCategoryOrder = null;
     this.requireHost().markForCheck();
   }

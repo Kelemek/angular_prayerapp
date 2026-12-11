@@ -8,11 +8,9 @@ import {
   PresentationSettings,
   PresentationTimeFilter,
   SelectablePresentationContentType,
-  isSelectablePresentationContentType,
+  
   normalizeContentTypes,
-  normalizePresentationStatusFilters,
-  PRESENTATION_STATUS_FILTERS_DEFAULT,
-} from '../types/presentation';
+  normalizePresentationStatusFilters } from '../types/presentation';
 
 export const PRESENTATION_SETTINGS_STORAGE_KEY = 'prayer_app_presentation_settings';
 
@@ -164,13 +162,11 @@ export function parsePresentationSettingsJson(
       typeof settings.loop === 'boolean' ? settings.loop : defaults.loop,
     timeFilter: settings.timeFilter,
     statusFilters,
-    prayerTimerMinutes: settings.prayerTimerMinutes,
-  };
+    prayerTimerMinutes: settings.prayerTimerMinutes };
 }
 
 @Injectable({
-  providedIn: 'root',
-})
+  providedIn: 'root' })
 export class PresentationSettingsService {
   private readonly savedSubject = new Subject<void>();
 

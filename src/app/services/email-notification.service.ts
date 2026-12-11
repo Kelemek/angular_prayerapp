@@ -4,32 +4,26 @@ import {
   htmlToPlainText,
   markdownToPlainText,
   markdownToSafeHtml,
-  sanitizeEmailHtml,
-} from "../../utils/markdown";
+  sanitizeEmailHtml } from "../../utils/markdown";
 import { adminNotificationPushBody } from "../lib/email-notification-admin-push";
 import {
   filterManualBroadcastRecipientEmails,
-  normalizeTestAccountEmail,
-} from "../lib/email-notification-broadcast";
+  normalizeTestAccountEmail } from "../lib/email-notification-broadcast";
 import {
   generateDeniedPrayerHTML,
   generateDeniedUpdateHTML,
   generateRequesterApprovalHTML,
-  generateUpdateAuthorApprovalHTML,
-  generateVerseMemorizationPrayerHTML,
-} from "../lib/email-notification-html";
+  generateUpdateAuthorApprovalHTML } from "../lib/email-notification-html";
 import {
   buildAdminPortalLink,
   buildAppHomeLink,
   buildMemorizeVerseAppLink,
   buildSubscriberAppLink,
   buildViewPrayerAppLink,
-  resolveEmailBaseUrl,
-} from "../lib/email-notification-links";
+  resolveEmailBaseUrl } from "../lib/email-notification-links";
 import {
   applyEmailTemplateVariables,
-  stringifyEmailTemplateVariables,
-} from "../lib/email-notification-template";
+  stringifyEmailTemplateVariables } from "../lib/email-notification-template";
 import {
   ADMIN_SUBSCRIBER_MANUAL_BROADCAST_TEMPLATE_KEY,
   type AdminNotificationPayload,
@@ -41,8 +35,7 @@ import {
   type RequesterApprovalPayload,
   type SendEmailOptions,
   type UpdateAuthorApprovalPayload,
-  type VerseMemorizationPrayerPayload,
-} from "../lib/email-notification-types";
+  type VerseMemorizationPrayerPayload } from "../lib/email-notification-types";
 import { PushNotificationService } from "./push-notification.service";
 import { SupabaseService } from "./supabase.service";
 
@@ -56,12 +49,10 @@ export {
   type EmailTemplate,
   type RequesterApprovalPayload,
   type SendEmailOptions,
-  type UpdateAuthorApprovalPayload,
-} from "../lib/email-notification-types";
+  type UpdateAuthorApprovalPayload } from "../lib/email-notification-types";
 
 @Injectable({
-  providedIn: "root",
-})
+  providedIn: "root" })
 export class EmailNotificationService {
   constructor(
     private supabase: SupabaseService,
@@ -78,8 +69,7 @@ export class EmailNotificationService {
     return resolveEmailBaseUrl({
       origin,
       appUrl:
-        typeof environment !== "undefined" ? environment.appUrl : undefined,
-    });
+        typeof environment !== "undefined" ? environment.appUrl : undefined });
   }
 
   /**
@@ -95,9 +85,7 @@ export class EmailNotificationService {
           htmlBody: options.htmlBody,
           textBody: options.textBody,
           replyTo: options.replyTo,
-          fromName: options.fromName,
-        },
-      }
+          fromName: options.fromName } }
     );
 
     if (error) {
@@ -154,8 +142,7 @@ export class EmailNotificationService {
       template_key: templateKey,
       template_variables: stringifiedVariables,
       status: "pending",
-      attempts: 0,
-    });
+      attempts: 0 });
 
     if (error) {
       console.error("Failed to enqueue email:", error);
@@ -177,8 +164,7 @@ export class EmailNotificationService {
       const response = await this.supabase.client.functions.invoke(
         "trigger-email-processor",
         {
-          method: "POST",
-        }
+          method: "POST" }
       );
 
       if (response.error) {
@@ -215,9 +201,7 @@ export class EmailNotificationService {
           htmlBody: options.htmlBody,
           textBody: options.textBody,
           replyTo: options.replyTo,
-          fromName: options.fromName,
-        },
-      }
+          fromName: options.fromName } }
     );
 
     if (error) {
@@ -317,8 +301,7 @@ export class EmailNotificationService {
     const variables = {
       broadcastSubject,
       broadcastBodyHtml,
-      broadcastBodyText,
-    };
+      broadcastBodyText };
 
     const recipientEmails = await this.getManualBroadcastRecipientEmails();
 
@@ -408,8 +391,7 @@ export class EmailNotificationService {
           prayerDescriptionText: markdownToPlainText(payload.description),
           prayerDescriptionHtml: markdownToSafeHtml(payload.description),
           status: payload.status,
-          appLink,
-        },
+          appLink },
         "approved prayer notification"
       );
     } catch (error) {
@@ -444,8 +426,7 @@ export class EmailNotificationService {
           updateContentText: markdownToPlainText(payload.content),
           updateContentHtml: markdownToSafeHtml(payload.content),
           prayerStatus: payload.prayerStatus ?? "current",
-          appLink,
-        },
+          appLink },
         "approved update notification"
       );
     } catch (error) {
@@ -480,8 +461,7 @@ export class EmailNotificationService {
           verseTextText: markdownToPlainText(payload.verseText),
           adminMessageBlock,
           memorizeAppLink,
-          viewPrayerAppLink,
-        },
+          viewPrayerAppLink },
         "verse memorization prayer notification"
       );
     } catch (error) {
@@ -512,12 +492,10 @@ export class EmailNotificationService {
             prayerTitle: payload.title,
             prayerFor: payload.prayerFor,
             prayerDescription: markdownToPlainText(payload.description),
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()),
-          };
+            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
           const htmlVariables = {
             ...textVariables,
-            prayerDescription: markdownToSafeHtml(payload.description),
-          };
+            prayerDescription: markdownToSafeHtml(payload.description) };
           console.log(
             "[EmailNotificationService.sendRequesterApprovalNotification] Template variables:",
             textVariables
@@ -557,8 +535,7 @@ export class EmailNotificationService {
         to: [payload.requesterEmail],
         subject,
         textBody: body,
-        htmlBody: html,
-      });
+        htmlBody: html });
     } catch (error) {
       console.error("Error in sendRequesterApprovalNotification:", error);
     }
@@ -587,12 +564,10 @@ export class EmailNotificationService {
             prayerTitle: payload.title,
             prayerDescription: markdownToPlainText(payload.description),
             denialReason: payload.denialReason,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()),
-          };
+            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
           const htmlVariables = {
             ...textVariables,
-            prayerDescription: markdownToSafeHtml(payload.description),
-          };
+            prayerDescription: markdownToSafeHtml(payload.description) };
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -611,8 +586,7 @@ export class EmailNotificationService {
         to: [payload.requesterEmail],
         subject,
         textBody: body,
-        htmlBody: html,
-      });
+        htmlBody: html });
     } catch (error) {
       console.error("Error in sendDeniedPrayerNotification:", error);
     }
@@ -641,12 +615,10 @@ export class EmailNotificationService {
             prayerTitle: payload.prayerTitle,
             updateContent: markdownToPlainText(payload.content),
             denialReason: payload.denialReason,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()),
-          };
+            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
           const htmlVariables = {
             ...textVariables,
-            updateContent: markdownToSafeHtml(payload.content),
-          };
+            updateContent: markdownToSafeHtml(payload.content) };
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -665,8 +637,7 @@ export class EmailNotificationService {
         to: [payload.authorEmail],
         subject,
         textBody: body,
-        htmlBody: html,
-      });
+        htmlBody: html });
     } catch (error) {
       console.error("Error in sendDeniedUpdateNotification:", error);
     }
@@ -695,12 +666,10 @@ export class EmailNotificationService {
             prayerTitle: payload.prayerTitle,
             updateContent: markdownToPlainText(payload.content),
             author: payload.author,
-            appLink: buildAppHomeLink(this.getEmailBaseUrl()),
-          };
+            appLink: buildAppHomeLink(this.getEmailBaseUrl()) };
           const htmlVariables = {
             ...textVariables,
-            updateContent: markdownToSafeHtml(payload.content),
-          };
+            updateContent: markdownToSafeHtml(payload.content) };
           subject = this.applyTemplateVariables(
             template.subject,
             textVariables
@@ -731,8 +700,7 @@ export class EmailNotificationService {
         to: [payload.authorEmail],
         subject,
         textBody: body,
-        htmlBody: html,
-      });
+        htmlBody: html });
     } catch (error) {
       console.error("Error in sendUpdateAuthorApprovalNotification:", error);
     }
@@ -758,11 +726,8 @@ export class EmailNotificationService {
               requester: payload.requester,
               author: payload.author,
               content: payload.content,
-              reason: payload.reason,
-            },
-            adminLink: buildAdminPortalLink(this.getEmailBaseUrl()),
-          },
-        }
+              reason: payload.reason },
+            adminLink: buildAdminPortalLink(this.getEmailBaseUrl()) } }
       );
 
       if (error) {
@@ -776,9 +741,7 @@ export class EmailNotificationService {
           body,
           data: {
             type: payload.type,
-            ...(payload.requestId && { requestId: payload.requestId }),
-          },
-        });
+            ...(payload.requestId && { requestId: payload.requestId }) } });
       } catch (pushErr) {
         console.error("Error sending admin push notification:", pushErr);
       }
@@ -802,8 +765,7 @@ export class EmailNotificationService {
         weekday: "long",
         year: "numeric",
         month: "long",
-        day: "numeric",
-      });
+        day: "numeric" });
       const { data, error } = await this.supabase.client.functions.invoke(
         "notify-account-approval",
         {
@@ -813,9 +775,7 @@ export class EmailNotificationService {
             lastName,
             affiliationReason: affiliationReason ?? "",
             adminLink: buildAdminPortalLink(this.getEmailBaseUrl()),
-            requestedDate,
-          },
-        }
+            requestedDate } }
       );
 
       if (error) {
@@ -855,9 +815,7 @@ export class EmailNotificationService {
           body: {
             action: "subscriber_welcome",
             to: email,
-            appUrl: this.getEmailBaseUrl(),
-          },
-        }
+            appUrl: this.getEmailBaseUrl() } }
       );
       if (error) {
         throw new Error(error.message || "Failed to send welcome email");

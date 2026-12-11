@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { SupabaseService } from './supabase.service';
 import { AdminAuthService } from './admin-auth.service';
 import { SupabaseDataAccessGateService } from './supabase-data-access-gate.service';
-import { distinctUntilChanged, first, map } from 'rxjs/operators';
+import { distinctUntilChanged,  map } from 'rxjs/operators';
 import type { UserHourReminderSlot } from '../types/user-hour-reminder';
 import type { PrayerItemReminder } from '../types/prayer-item-reminder';
 import type { ClientPreferences } from '../types/client-preferences';
@@ -206,8 +206,7 @@ export class UserSessionService {
         ...(clientPreferences !== undefined ? { clientPreferences } : {}),
         ...(clientPreferencesNeedsDbSeed !== undefined
           ? { clientPreferencesNeedsDbSeed }
-          : {}),
-      };
+          : {}) };
     };
 
     try {
@@ -256,10 +255,8 @@ export class UserSessionService {
             );
             return {
               clientPreferences: resolved.preferences,
-              clientPreferencesNeedsDbSeed: resolved.seedToDatabase != null,
-            };
-          })(),
-        };
+              clientPreferencesNeedsDbSeed: resolved.seedToDatabase != null };
+          })() };
         this.userSessionSubject.next(sessionData);
         this.saveToCache(sessionData);
         this.maybeClearChurchContent(sessionData);
@@ -298,8 +295,7 @@ export class UserSessionService {
         personalPrayerCooldownHours: preservedPersonalCooldownHours(),
         defaultPrayerView: 'current',
         memorizationStrictMode: false,
-        ...preservedClientPreferencesOnFallback(),
-      };
+        ...preservedClientPreferencesOnFallback() };
       this.userSessionSubject.next(sessionData);
       this.saveToCache(sessionData);
     } finally {
@@ -337,8 +333,7 @@ export class UserSessionService {
 
     try {
       const {
-        data: { session },
-      } = await this.supabase.client.auth.getSession();
+        data: { session } } = await this.supabase.client.auth.getSession();
       if (session?.user?.email) {
         return session.user.email;
       }

@@ -1,12 +1,8 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import { TOUR_SETTINGS_EMAIL_SUBSCRIPTION_ID } from '../help-tour-ids';
 import type { EmailSubscriptionHelpTourHooks } from '../help-tour-hooks';
@@ -52,9 +48,7 @@ if (typeof document === 'undefined') {
         description: `${desc0}<br><br>Use the <strong>Settings</strong> gear in the header to manage email notifications. Tap <strong>Next</strong> to open Settings.`,
         side: 'bottom',
         align: 'center',
-        onNextClick: advance(() => hooks.openSettings(), 420),
-      },
-    },
+        onNextClick: advance(() => hooks.openSettings(), 420) } },
     {
       element: () => emailBlock(),
       popover: {
@@ -62,31 +56,25 @@ if (typeof document === 'undefined') {
         description:
           'Choose <strong>Enabled</strong> or <strong>Disabled</strong> for <strong>mass email</strong> about new prayers and updates from your community. Turn it <strong>off</strong> to stop those blasts while still using the app. Changes save automatically.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'What stays separate',
         description:
           '<strong>Push notifications</strong> are a separate <strong>Enabled</strong> / <strong>Disabled</strong> control below (when available). Some <strong>direct</strong> emails—such as when a prayer you submitted is approved or needs attention—may still be sent when the app must reach you about your own content.',
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       popover: {
         title: 'Done',
         description: 'Tap <strong>Next</strong> to close Settings.',
         side: 'bottom',
         align: 'center',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.closeSettings();
           hooks.markForCheck();
           host.killActiveDriver();
-        },
-      },
-    },
+        } } },
   ];
 
   const d = host.startTourDriver({
@@ -95,8 +83,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

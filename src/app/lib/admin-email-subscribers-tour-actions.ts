@@ -22,8 +22,9 @@ export interface EmailSubscribersOverviewTourPrep {
 }
 
 export function emailSubscribersOverviewTourListPrep(
-  gate: AdminSectionLazyGate,
+  _gate: AdminSectionLazyGate,
 ): EmailSubscribersOverviewTourPrep {
+  void _gate;
   return {
     gate: {
       sectionExpanded: true,

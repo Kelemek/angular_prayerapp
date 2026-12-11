@@ -9,7 +9,7 @@ import { PrayerService } from './prayer.service';
 import { PushNotificationService } from './push-notification.service';
 import { ScriptureService } from './scripture.service';
 import { SupabaseService } from './supabase.service';
-import { ToastService } from './toast.service';
+
 import { UserSessionService } from './user-session.service';
 
 export type SendVerseMemorizationPrayerOutcome =
@@ -82,8 +82,7 @@ export class VerseMemorizationPrayerService {
         content_kind: 'verse_memorization',
         verse_reference: reference,
         verse_translation: translation,
-        admin_message: adminMessage || null,
-      })
+        admin_message: adminMessage || null })
       .select('id')
       .single();
 
@@ -114,8 +113,7 @@ export class VerseMemorizationPrayerService {
       verseReference: reference,
       verseTranslation: translation,
       verseText,
-      adminMessage: adminMessage || null,
-    });
+      adminMessage: adminMessage || null });
 
     const pushBody =
       adminMessage.length > 0
@@ -133,9 +131,7 @@ export class VerseMemorizationPrayerService {
           prayerId: payload.prayerId,
           verseRef: reference,
           verseTranslation: translation,
-          url: memorizeAppLink,
-        },
-      })
+          url: memorizeAppLink } })
       .catch(() => undefined);
   }
 }

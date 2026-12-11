@@ -1,10 +1,7 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
 import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpSection } from '../../types/help-content';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
@@ -40,9 +37,7 @@ if (typeof document === 'undefined') {
         title: dom.escapeHtml(section.title),
         description: formatHelpContentHtml(section.description),
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       element: () => dom.getPublicFilterEl()!,
       popover: {
@@ -52,9 +47,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent) } },
     {
       element: () => dom.getCurrentFilterEl()!,
       popover: {
@@ -63,9 +56,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent) } },
   ];
 
   const answeredPhrase = excerptForNamedFilter(overview, 'Answered');
@@ -80,9 +71,7 @@ if (typeof document === 'undefined') {
       side: 'bottom',
       align: 'start',
       nextBtnText: 'Next',
-      onNextClick: host.advanceAfterOrKill(hooks.switchToAnswered),
-    },
-  });
+      onNextClick: host.advanceAfterOrKill(hooks.switchToAnswered) } });
 
   const totalPhrase = excerptForNamedFilter(overview, 'Total');
   const totalDescription = isDescriptiveFilterTourExcerpt(totalPhrase)
@@ -96,9 +85,7 @@ if (typeof document === 'undefined') {
       side: 'bottom',
       align: 'start',
       nextBtnText: 'Next',
-      onNextClick: host.advanceAfterOrKill(hooks.switchToTotal),
-    },
-  });
+      onNextClick: host.advanceAfterOrKill(hooks.switchToTotal) } });
 
   if (c2) {
     const archivedDescription = `${dom.escapeHtml(c2.subtitle)}<br><br>${formatHelpContentHtml(c2.text)}`;
@@ -110,9 +97,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToArchived),
-      },
-    });
+        onNextClick: host.advanceAfterOrKill(hooks.switchToArchived) } });
   }
 
   const promptsPhrase = excerptForNamedFilter(overview, 'Prompts');
@@ -127,9 +112,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToPrompts),
-      },
-    });
+        onNextClick: host.advanceAfterOrKill(hooks.switchToPrompts) } });
   }
 
   const membersPhrase = excerptForNamedFilter(overview, 'Members');
@@ -146,9 +129,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToMembers),
-      },
-    });
+        onNextClick: host.advanceAfterOrKill(hooks.switchToMembers) } });
   }
 
   if (c1 && dom.getPersonalFilterEl()) {
@@ -167,9 +148,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Next',
-        onNextClick: host.advanceAfterOrKill(advancePersonal),
-      },
-    });
+        onNextClick: host.advanceAfterOrKill(advancePersonal) } });
   }
 
   if (c3 && dom.getPrayerSearchInputEl()) {
@@ -180,9 +159,7 @@ if (typeof document === 'undefined') {
         description: `${dom.escapeHtml(c3.subtitle)}<br><br>${formatHelpContentHtml(c3.text)}`,
         side: 'bottom',
         align: 'start',
-        onNextClick: host.popoverNextKillsTour(),
-      },
-    });
+        onNextClick: host.popoverNextKillsTour() } });
   }
 
   const d = host.startTourDriver({
@@ -191,8 +168,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

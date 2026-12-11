@@ -4,7 +4,6 @@ import {
   Inject,
   Input,
   OnChanges,
-  SimpleChanges,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { markdownToSafeHtml } from '../../../utils/markdown';
@@ -122,7 +121,7 @@ export class RichTextViewComponent implements OnChanges {
 
   constructor(@Inject(DomSanitizer) private sanitizer: DomSanitizer) {}
 
-  ngOnChanges(_changes: SimpleChanges): void {
+  ngOnChanges(): void {
     const extra = (this.extraClass || '').trim();
     this.viewWrapperClass = extra ? `app-rich-text-view ${extra}` : 'app-rich-text-view';
     const html = markdownToSafeHtml(this.text ?? '');

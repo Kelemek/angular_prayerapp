@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, catchError, of } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { BehaviorSubject, Observable } from 'rxjs';
+
 import { SupabaseService } from './supabase.service';
 import { HelpSection, HelpSectionInput } from '../types/help-content';
 import { getDefaultHelpSections } from '../lib/help-content-catalog';
 
 @Injectable({
-  providedIn: 'root',
-})
+  providedIn: 'root' })
 export class HelpContentService {
   private sectionsSubject = new BehaviorSubject<HelpSection[]>(this.getDefaultSections());
   private isLoadingSubject = new BehaviorSubject<boolean>(false);
@@ -49,8 +48,7 @@ export class HelpContentService {
       isActive: true,
       createdAt: new Date(),
       updatedAt: new Date(),
-      createdBy: 'admin',
-    };
+      createdBy: 'admin' };
 
     try {
       const { error } = await (await this.supabaseService.from('help_sections')).insert([newSection]);
@@ -84,8 +82,7 @@ export class HelpContentService {
     const updatedSection: HelpSection = {
       ...currentSections[sectionIndex],
       ...updates,
-      updatedAt: new Date(),
-    };
+      updatedAt: new Date() };
 
     try {
       const { error } = await (await this.supabaseService.from('help_sections'))
@@ -118,8 +115,7 @@ export class HelpContentService {
     const updatedSection: HelpSection = {
       ...section,
       isActive: false,
-      updatedAt: new Date(),
-    };
+      updatedAt: new Date() };
 
     try {
       const { error } = await (await this.supabaseService.from('help_sections'))
@@ -177,8 +173,7 @@ export class HelpContentService {
       const updates = sections.map((section, index) => ({
         ...section,
         order: index + 1,
-        updatedAt: new Date(),
-      }));
+        updatedAt: new Date() }));
 
       for (const section of updates) {
         const { error } = await (await this.supabaseService.from('help_sections'))

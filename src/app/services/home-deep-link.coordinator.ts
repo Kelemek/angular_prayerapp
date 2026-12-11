@@ -391,7 +391,8 @@ export class HomeDeepLinkCoordinator {
     return this.host.shouldGiveUpCommunityPersonalPrayerDeepLink(prayerId);
   }
 
-  private ensureFreshCatalogForPromptDeepLink(_promptId: string): void {
+  private ensureFreshCatalogForPromptDeepLink(promptId: string): void {
+    void promptId;
     if (!this.host || this.promptDeepLinkFreshCatalogRequested) {
       return;
     }

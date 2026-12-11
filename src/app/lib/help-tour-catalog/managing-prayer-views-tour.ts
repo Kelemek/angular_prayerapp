@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpContent } from '../../types/help-content';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
@@ -36,9 +32,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Show Church &rarr;',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToCurrent) } },
     {
       element: () => dom.getCurrentFilterEl()!,
       popover: {
@@ -48,9 +42,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Show Answered &rarr;',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToAnswered),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToAnswered) } },
     {
       element: () => dom.getAnsweredFilterEl()!,
       popover: {
@@ -60,9 +52,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Show Archived &rarr;',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToArchived),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToArchived) } },
     {
       element: () => dom.getArchivedFilterEl()!,
       popover: {
@@ -72,9 +62,7 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Show Total &rarr;',
-        onNextClick: host.advanceAfterOrKill(hooks.switchToTotal),
-      },
-    },
+        onNextClick: host.advanceAfterOrKill(hooks.switchToTotal) } },
     {
       element: () => dom.getTotalFilterEl()!,
       popover: {
@@ -83,9 +71,7 @@ if (typeof document === 'undefined') {
           '<strong>Total</strong> includes all community prayers—current, answered, and archived. Tap <strong>Personal</strong> anytime to return to your private list.',
         side: 'bottom',
         align: 'start',
-        onNextClick: host.popoverNextKillsTour(),
-      },
-    },
+        onNextClick: host.popoverNextKillsTour() } },
   ];
 
   const d = host.startTourDriver({
@@ -94,8 +80,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

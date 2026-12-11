@@ -3,44 +3,38 @@ import {
   Injectable,
   OnChanges,
   OnDestroy,
-  SimpleChanges,
-} from '@angular/core';
+  SimpleChanges } from '@angular/core';
 // @removal-recite
 import {
-  MEMORIZATION_RECITE_PRACTICE_MODE,
+  
   RECITE_VERSE_LIMIT_MESSAGE,
-  isRecitePracticeMode,
-} from '../memorization-recite/integration';
+  isRecitePracticeMode } from '../memorization-recite/integration';
 import { type ReciteAttemptMetrics } from '../memorization-recite/memorization-recite-practice.component';
 import type { PracticeSessionResult } from '../services/memorization.service';
 import {
-  type MemorizationInProgressSavePayload,
+  
   type MemorizationPracticeMode,
-  type MemorizedItem,
-} from '../types/memorization';
+  type MemorizedItem } from '../types/memorization';
 import { pickRandomAllDoneMessage } from './memorization/memorizationEncouragementMessages';
 import {
   trackMemorizationPracticeCompleted,
-  trackMemorizationPracticeSessionStart,
-} from './memorization/memorizationPracticeAnalytics';
+  trackMemorizationPracticeSessionStart } from './memorization/memorizationPracticeAnalytics';
 import {
-  MemorizeListenSpeed,
-} from './memorization/memorizeListenSpeedStorage';
+  MemorizeListenSpeed } from './memorization/memorizeListenSpeedStorage';
 import {
   MEMORIZATION_FULL_HIDE_ROUND,
   generateMemorizationSessionSeed,
   memorizationIsCurrentBlank,
   memorizationIsTokenHidden,
   memorizationIsTokenRevealed,
-  memorizationShowViaHint,
-} from './memorization/memorizationPracticeUtils';
+  memorizationShowViaHint } from './memorization/memorizationPracticeUtils';
 import {
-  runPracticeSessionBumpListenUi,
+  
   runPracticeSessionStopPassageAudio,
-  runPracticeSessionClearListenRepeatGapTimer,
-  runPracticeSessionPlayStreamingAudio,
-  runPracticeSessionHandleTtsListenClick,
-  runPracticeSessionBeginTtsUtterance,
+  
+  
+  
+  
   runPracticeSessionPassageAudioPlay,
   runPracticeSessionPassageAudioPause,
   runPracticeSessionPassageAudioEnded,
@@ -49,71 +43,67 @@ import {
   runPracticeSessionCloseListenPanel,
   runPracticeSessionSelectListenSpeed,
   runPracticeSessionHandleListenPassageClick,
-  runPracticeSessionHandleRepeatListenToggle,
-} from './memorization-practice-session-listen-run';
+  runPracticeSessionHandleRepeatListenToggle } from './memorization-practice-session-listen-run';
 import {
-  runPracticeSessionResolvePracticeInputEl,
+  
   runPracticeSessionFocusPracticeInput,
   runPracticeSessionScheduleKeyboardPracticeFocus,
   runPracticeSessionRestorePracticeInputFocusAfterHint,
   runPracticeSessionStartHintInterval,
   runPracticeSessionSchedulePracticeEffects,
-  runPracticeSessionScheduleScrollToBlank,
-  runPracticeSessionScrollCurrentBlankIntoView,
-  runPracticeSessionScrollActiveFirstLetterCueIntoView,
-  runPracticeSessionAttachViewportListeners,
+  
+  
+  
+  
   runPracticeSessionAttachPracticeListeners,
-  runPracticeSessionAttachAndroidScrollClamp,
-  runPracticeSessionAttachTypeModeCapture,
-  runPracticeSessionEnsureTypeModeCaptureAttached,
-  runPracticeSessionAttachHintCapture,
-  runPracticeSessionEnsureHintCaptureAttached,
-  runPracticeSessionKeepPracticeInputOnPointerCapture,
-  runPracticeSessionAttachFirstLetterResizeObserver,
+  
+  
+  
+  
+  
+  
+  
   runPracticeSessionDetachAllListeners,
-  runPracticeSessionClearHintInterval,
-} from './memorization-practice-session-scroll-run';
+  runPracticeSessionClearHintInterval } from './memorization-practice-session-scroll-run';
 import {
   runPracticeSessionOnOpen,
-  runPracticeSessionPrimeKeyboardFocusForResume,
+  
   runPracticeSessionOnCloseCleanup,
   runPracticeSessionRecomputeDerivedFromItem,
   runPracticeSessionLoadPassageText,
-  runPracticeSessionLoadAudioUrl,
+  
   runPracticeSessionHandleItemIdChange,
   runPracticeSessionResetToIntro,
-  runPracticeSessionHydrateInProgressOnce,
+  
   runPracticeSessionBeginRecitePractice,
-  runPracticeSessionFetchReciteSettings,
-} from './memorization-practice-session-passage-run';
+  runPracticeSessionFetchReciteSettings } from './memorization-practice-session-passage-run';
 import {
   runPracticeSessionStartRound,
-  runPracticeSessionRevealFirstLetterCueForToken,
-  runPracticeSessionProcessKeystroke,
-  runPracticeSessionHandleWrongKeystroke,
+  
+  
+  
   runPracticeSessionRecordWrongAttempt,
   runPracticeSessionSyncStrictModeFromSession,
-  runPracticeSessionRefreshStrictModeFromSession,
-  runPracticeSessionAttachStrictModeSessionSubscription,
-  runPracticeSessionDetachStrictModeSessionSubscription,
-  runPracticeSessionApplyStrictModeFromSession,
-  runPracticeSessionIsAutoRevealBlocked,
-  runPracticeSessionResolveHydratedWrongAttemptsInRound,
-  runPracticeSessionMustRepeatDueToErrors,
-  runPracticeSessionMustRepeatFinalRound,
-  runPracticeSessionReconcileFinalRoundAfterSessionLoad,
-  runPracticeSessionTryAutoRevealAfterWrong,
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   runPracticeSessionCheckRoundCompletion,
   runPracticeSessionOnRoundComplete,
   runPracticeSessionPersistPracticeSnapshot,
   runPracticeSessionSyncMetricRefs,
   runPracticeSessionFlashErrorBriefly,
-  runPracticeSessionClearFlashError,
-  runPracticeSessionSyncFlashErrorView,
+  
+  
   runPracticeSessionProcessWordGuess,
   runPracticeSessionOnPracticeInputKeyDown,
-  runPracticeSessionOnPracticeInput,
-} from './memorization-practice-session-round-run';
+  runPracticeSessionOnPracticeInput } from './memorization-practice-session-round-run';
 import { MemorizationPracticeSessionFacadeBase } from './memorization-practice-session-facade-base';
 
 export type { PracticeSessionResult };
@@ -268,8 +258,7 @@ export class MemorizationPracticeSessionFacade
       wrongAttempts: this.wrongAttemptsRef,
       correctKeystrokes: this.correctKeystrokesRef,
       phase: { kind: 'inRound', roundIndex: r },
-      practiceMode: mode,
-    });
+      practiceMode: mode });
     this.cdr.markForCheck();
   }
 
@@ -540,14 +529,12 @@ export class MemorizationPracticeSessionFacade
     trackMemorizationPracticeCompleted(this.item, mode, {
       wrongAttempts: this.wrongAttemptsRef,
       correctKeystrokes: this.correctKeystrokesRef,
-      completed: true,
-    });
+      completed: true });
     this.practiceCompleted = true;
     this.completed.emit({
       wrongAttempts: this.wrongAttemptsRef,
       correctKeystrokes: this.correctKeystrokesRef,
-      completed: true,
-    });
+      completed: true });
     this.completionMessage = pickRandomAllDoneMessage();
     this.phase = 'done';
     this.cdr.markForCheck();

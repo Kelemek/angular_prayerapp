@@ -42,7 +42,9 @@ export class RichTextEditorsSettingsService {
     this.loadPromise = null;
     try {
       localStorage.removeItem(FLAG_CACHE_KEY);
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
     this.ensureLoaded();
   }
 
@@ -56,7 +58,9 @@ export class RichTextEditorsSettingsService {
           this.enabledSubject.next(parsed.value);
         }
       }
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
   }
 
   private ensureLoaded(): void {
@@ -87,7 +91,9 @@ export class RichTextEditorsSettingsService {
           FLAG_CACHE_KEY,
           JSON.stringify({ value, timestamp: Date.now() } satisfies CachedFlag)
         );
-      } catch {}
+      } catch {
+      /* localStorage unavailable */
+    }
     } catch (e) {
       console.warn('[RichTextEditorsSettings] Error loading flag', e);
     } finally {

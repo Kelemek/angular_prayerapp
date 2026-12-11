@@ -1,12 +1,8 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import { PERSONAL_PRAYER_WALKTHROUGH_PRAYER_FOR, PERSONAL_PRAYER_WALKTHROUGH_CATEGORY, TOUR_PERSONAL_CATEGORY_FILTERS_ID, TOUR_WALKTHROUGH_PERSONAL_DRAG_HANDLE_ID, TOUR_WALKTHROUGH_PERSONAL_CARD_ID, TOUR_PRAYER_CHOOSE_PERSONAL_ID, TOUR_PRAYER_SUBMIT_REQUEST_ID, TOUR_PRAYER_DESCRIPTION_FIELD_ID, TOUR_WALKTHROUGH_PERSONAL_ANSWERED_ID, TOUR_WALKTHROUGH_PERSONAL_EDIT_ID, TOUR_PERSONAL_EDIT_MODAL_ROOT_ID, TOUR_WALKTHROUGH_ADD_UPDATE_ID, TOUR_WALKTHROUGH_UPDATE_CONTENT_ID, TOUR_WALKTHROUGH_PERSONAL_DELETE_ID } from '../help-tour-ids';
 import type { PersonalPrayersHelpSectionTourHooks } from '../help-tour-hooks';
@@ -63,9 +59,7 @@ if (typeof document === 'undefined') {
         title: title0,
         description: `${desc0}<br><br>We’ll walk through creating a <strong>sample personal prayer</strong> (filled in for you), then remove it at the end.`,
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       element: () => dom.getNewPrayerRequestButtonEl()!,
       popover: {
@@ -78,9 +72,7 @@ if (typeof document === 'undefined') {
         onNextClick: advance(() => {
           hooks.switchToPersonalFilter();
           hooks.openPrayerForm();
-        }, 350),
-      },
-    },
+        }, 350) } },
     {
       element: '#prayer_for',
       popover: {
@@ -88,9 +80,7 @@ if (typeof document === 'undefined') {
         description: `Tap <strong>Next</strong> to enter <strong>${pf}</strong> (you can change it later in this tour).`,
         side: 'bottom',
         align: 'start',
-        onNextClick: advance(() => hooks.fillWalkthroughPrayerFor(), 80),
-      },
-    },
+        onNextClick: advance(() => hooks.fillWalkthroughPrayerFor(), 80) } },
     {
       element: `#${TOUR_PRAYER_DESCRIPTION_FIELD_ID}`,
       popover: {
@@ -98,9 +88,7 @@ if (typeof document === 'undefined') {
         description: 'Next adds a short sample description for this practice prayer.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => hooks.fillWalkthroughDescription(), 80),
-      },
-    },
+        onNextClick: advance(() => hooks.fillWalkthroughDescription(), 80) } },
     {
       element: `#${TOUR_PRAYER_CHOOSE_PERSONAL_ID}`,
       popover: {
@@ -109,9 +97,7 @@ if (typeof document === 'undefined') {
           'Choose <strong>Personal Prayer</strong> so this stays private—no admin approval. Tap <strong>Next</strong> to select it.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => hooks.ensureWalkthroughPersonalSelected(), 120),
-      },
-    },
+        onNextClick: advance(() => hooks.ensureWalkthroughPersonalSelected(), 120) } },
     {
       element: '#category',
       popover: {
@@ -119,9 +105,7 @@ if (typeof document === 'undefined') {
         description: `Optional but useful: next fills <strong>${cat}</strong> so you can try category filters and ordering later.`,
         side: 'bottom',
         align: 'start',
-        onNextClick: advance(() => hooks.fillWalkthroughCategory(), 80),
-      },
-    },
+        onNextClick: advance(() => hooks.fillWalkthroughCategory(), 80) } },
     {
       element: `#${TOUR_PRAYER_SUBMIT_REQUEST_ID}`,
       popover: {
@@ -129,9 +113,7 @@ if (typeof document === 'undefined') {
         description: 'Tap <strong>Next</strong> to save this personal prayer.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => hooks.submitWalkthroughPrayerForm(), 950),
-      },
-    },
+        onNextClick: advance(() => hooks.submitWalkthroughPrayerForm(), 950) } },
     {
       element: () => dom.getPersonalFilterEl()!,
       popover: {
@@ -139,9 +121,7 @@ if (typeof document === 'undefined') {
         description:
           'You’re on the <strong>Personal</strong> tab. <strong>Current</strong>, <strong>Answered</strong>, and <strong>Total</strong> chips sit in the row below the main tabs; your sample prayer should appear in the list underneath.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_WALKTHROUGH_PERSONAL_CARD_ID) ?? dom.getPersonalFilterEl()!,
       popover: {
@@ -149,9 +129,7 @@ if (typeof document === 'undefined') {
         description: 'This card is the prayer we just created. Next we’ll open the <strong>card menu</strong> and highlight <strong>Mark as answered</strong>.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => dom.openWalkthroughPersonalCardActionsMenu(), 80),
-      },
-    },
+        onNextClick: advance(() => dom.openWalkthroughPersonalCardActionsMenu(), 80) } },
     {
       element: () =>
         document.getElementById(TOUR_WALKTHROUGH_PERSONAL_ANSWERED_ID) ??
@@ -161,9 +139,7 @@ if (typeof document === 'undefined') {
         description:
           'Open the <strong>card menu</strong>, then tap <strong>Mark as answered</strong> to move this prayer to the <strong>Answered</strong> chip (tap again to clear). Same outcome as the checkbox when editing or adding an update.',
         side: 'left',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_WALKTHROUGH_PERSONAL_EDIT_ID) ?? dom.getPersonalFilterEl()!,
       popover: {
@@ -171,9 +147,7 @@ if (typeof document === 'undefined') {
         description: 'Open the <strong>card menu</strong>, then tap <strong>Edit prayer</strong> to change the subject, details, or category any time.',
         side: 'left',
         align: 'start',
-        onNextClick: advance(() => hooks.openWalkthroughPersonalEdit(), 320),
-      },
-    },
+        onNextClick: advance(() => hooks.openWalkthroughPersonalEdit(), 320) } },
     {
       element: () =>
         document.getElementById(TOUR_PERSONAL_EDIT_MODAL_ROOT_ID) ?? dom.getPersonalFilterEl()!,
@@ -182,9 +156,7 @@ if (typeof document === 'undefined') {
         description: 'Same fields as when you created the prayer. Close when you’re ready to continue.',
         side: 'bottom',
         align: 'center',
-        onNextClick: advance(() => hooks.closeWalkthroughPersonalEdit(), 220),
-      },
-    },
+        onNextClick: advance(() => hooks.closeWalkthroughPersonalEdit(), 220) } },
     {
       element: () => document.getElementById(TOUR_WALKTHROUGH_ADD_UPDATE_ID) ?? dom.getPersonalFilterEl()!,
       popover: {
@@ -192,9 +164,7 @@ if (typeof document === 'undefined') {
         description: 'Track progress or answers with prayer updates on your personal cards.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => hooks.clickWalkthroughAddUpdate(), 220),
-      },
-    },
+        onNextClick: advance(() => hooks.clickWalkthroughAddUpdate(), 220) } },
     {
       element: () => document.getElementById(TOUR_WALKTHROUGH_UPDATE_CONTENT_ID) ?? dom.getPersonalFilterEl()!,
       popover: {
@@ -203,9 +173,7 @@ if (typeof document === 'undefined') {
           'You can type an update here and submit it on the card (optional for this tour). Next closes this panel.',
         side: 'top',
         align: 'start',
-        onNextClick: advance(() => hooks.clickWalkthroughAddUpdate(), 180),
-      },
-    },
+        onNextClick: advance(() => hooks.clickWalkthroughAddUpdate(), 180) } },
     {
       element: () => categoryOrFilterEl(),
       popover: {
@@ -214,9 +182,7 @@ if (typeof document === 'undefined') {
           'When you have categories, chips appear in the row below the main tabs—<strong>Current</strong>, <strong>Answered</strong>, <strong>Total</strong>, then your named categories (they share each row when they fit and wrap when needed, like prompt type chips). Drag the <strong>six-dot handle</strong> on a chip to <strong>reorder categories</strong>. Tap <strong>Next</strong> to filter to your sample category so card reordering unlocks.',
         side: 'bottom',
         align: 'start',
-        onNextClick: advance(() => hooks.narrowToWalkthroughCategoryFilter(), 280),
-      },
-    },
+        onNextClick: advance(() => hooks.narrowToWalkthroughCategoryFilter(), 280) } },
     {
       element: () => dragOrCardEl(),
       popover: {
@@ -225,9 +191,7 @@ if (typeof document === 'undefined') {
           'With <strong>one category</strong> selected, drag the <strong>date and time</strong> at the top of the card to reorder prayers. Your order is saved automatically. Tap <strong>Next</strong> to open the card menu for delete.',
         side: 'right',
         align: 'start',
-        onNextClick: advance(() => dom.openWalkthroughPersonalCardActionsMenu(), 80),
-      },
-    },
+        onNextClick: advance(() => dom.openWalkthroughPersonalCardActionsMenu(), 80) } },
     {
       element: () => document.getElementById(TOUR_WALKTHROUGH_PERSONAL_DELETE_ID) ?? dom.getPersonalFilterEl()!,
       popover: {
@@ -236,13 +200,11 @@ if (typeof document === 'undefined') {
           'Open the <strong>card menu</strong>, then tap <strong>Next</strong> to remove the <strong>sample prayer</strong> we created (this tour’s test data only).',
         side: 'left',
         align: 'start',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.deleteWalkthroughTestPrayer();
           hooks.markForCheck();
           host.killActiveDriver();
-        },
-      },
-    },
+        } } },
   ];
 
   const d = host.startTourDriver({
@@ -251,8 +213,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

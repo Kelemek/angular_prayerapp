@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 
@@ -32,9 +28,7 @@ if (typeof document === 'undefined') {
         title: title0,
         description: `${desc0}<br><br>The list below filters as you type, matching <strong>titles and descriptions</strong>. Try words like <strong>healing</strong> or <strong>job</strong> as in the help examples.`,
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'Search tips',
@@ -42,9 +36,7 @@ if (typeof document === 'undefined') {
           'Shorter, broader words usually return more results; narrower terms focus the list. When you have text in the field, use <strong>Clear Search</strong> to reset. Exact phrases may work with quotes depending on how your church data is stored.',
         side: 'bottom',
         align: 'center',
-        onNextClick: host.popoverNextKillsTour(),
-      },
-    },
+        onNextClick: host.popoverNextKillsTour() } },
   ];
 
   const d = host.startTourDriver({
@@ -53,8 +45,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

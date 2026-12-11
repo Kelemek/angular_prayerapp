@@ -1,5 +1,5 @@
 import { Injectable, Optional } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { SupabaseService } from './supabase.service';
 import { ToastService } from './toast.service';
@@ -167,8 +167,7 @@ export class PromptService {
             type: p.type,
             description: p.description,
             created_at: p.created_at,
-            updated_at: p.updated_at,
-          }));
+            updated_at: p.updated_at }));
 
         if (generation !== this.catalogLoadGeneration) {
           return;
@@ -223,8 +222,7 @@ export class PromptService {
     this.promptsSubject.next(
       base.map((p) => ({
         ...p,
-        prayed_for_count: prevById.get(p.id) ?? 0,
-      }))
+        prayed_for_count: prevById.get(p.id) ?? 0 }))
     );
   }
 
@@ -257,8 +255,7 @@ export class PromptService {
 
     return prompts.map((p) => ({
       ...p,
-      prayed_for_count: countsMap[p.id] ?? 0,
-    }));
+      prayed_for_count: countsMap[p.id] ?? 0 }));
   }
 
   /**
@@ -283,8 +280,7 @@ export class PromptService {
         'get_prompt_prayed_for_counts',
         {
           p_prompt_ids: promptIds,
-          p_user_email: email,
-        }
+          p_user_email: email }
       ));
 
       if (error) throw error;
@@ -343,8 +339,7 @@ export class PromptService {
         'increment_prompt_prayed_for_count',
         {
           p_prompt_id: promptId,
-          p_user_email: userEmail,
-        }
+          p_user_email: userEmail }
       ));
 
       if (error) throw error;

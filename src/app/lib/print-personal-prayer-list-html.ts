@@ -1,4 +1,4 @@
-import { escapeHtmlForPrint } from './print-html';
+
 import { getPrintCategoryColor } from './print-category-colors';
 import { buildPrintPersonalPrayerCardHtml } from './print-personal-prayer-card-html';
 
