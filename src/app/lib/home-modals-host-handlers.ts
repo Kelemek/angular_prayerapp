@@ -3,9 +3,7 @@ import type { HelpSection } from "../types/help-content";
 import type {
   BibleTranslation,
   MemorizationInProgressSavePayload,
-  MemorizationRecommendation,
-  MemorizedItem,
-} from "../types/memorization";
+  MemorizationRecommendation } from "../types/memorization";
 
 export interface HomeModalsHostHandlers {
   onPrayerFormClose(): void;

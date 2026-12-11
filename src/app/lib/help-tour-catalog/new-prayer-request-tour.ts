@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpContent } from '../../types/help-content';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
@@ -48,9 +44,7 @@ if (typeof document === 'undefined') {
               drv.refresh();
               drv.moveNext();
             }, 200);
-          },
-        },
-      },
+          } } },
       {
         element: '#prayer_for',
         popover: {
@@ -58,18 +52,14 @@ if (typeof document === 'undefined') {
           description:
             'Enter <strong>who or what</strong> this prayer is for—the same field described in Help.',
           side: 'bottom',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: `#${TOUR_PRAYER_DESCRIPTION_FIELD_ID}`,
         popover: {
           title: 'Prayer request details',
           description: 'Add the details so your community can pray meaningfully.',
           side: 'top',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: '#tour-prayer-visibility',
         popover: {
@@ -77,9 +67,7 @@ if (typeof document === 'undefined') {
           description:
             '<strong>Church Prayer</strong> is reviewed by an admin before it appears for everyone. <strong>Personal Prayer</strong> stays private to you.',
           side: 'top',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: '#tour-prayer-anonymous',
         popover: {
@@ -87,9 +75,7 @@ if (typeof document === 'undefined') {
           description:
             'For church prayers, you can check <strong>Make this prayer anonymous</strong> so your name is not shown.',
           side: 'top',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: () => dom.getPrayerSubmitRequestEl()!,
         popover: {
@@ -98,11 +84,8 @@ if (typeof document === 'undefined') {
             'When you’re ready, tap <strong>Submit Prayer Request</strong>. <strong>Church</strong> prayers are <strong>reviewed by an admin</strong> before they appear for everyone; you may get an email when yours is approved or needs attention. <strong>Personal</strong> prayers stay private and skip that review.',
           side: 'top',
           align: 'start',
-          onNextClick: host.popoverNextKillsTour(),
-        },
-      },
-    ],
-  });
+          onNextClick: host.popoverNextKillsTour() } },
+    ] });
 
   d.drive(0);
 }

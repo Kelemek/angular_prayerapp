@@ -274,13 +274,13 @@ export class ThemeService {
     this.selection$ = this.selectionSubject.asObservable();
     this.theme$ = this.selection$;
 
-    this.applyResolved(this.getResolvedTheme(), this.shouldPersistOnInit(initial));
+    this.applyResolved(this.getResolvedTheme(), this.shouldPersistOnInit());
 
     this.listenToSystemThemeChanges();
     this.listenToVisibilityChanges();
   }
 
-  private shouldPersistOnInit(initial: ThemeSelection): boolean {
+  private shouldPersistOnInit(): boolean {
     try {
       if (localStorage.getItem(THEME_STORAGE_FAMILY_KEY) && localStorage.getItem(THEME_STORAGE_MODE_KEY)) {
         return true;

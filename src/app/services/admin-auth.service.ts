@@ -1,6 +1,6 @@
 import { Injectable, inject, Injector, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject, Observable, Subscription, interval } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { hasSupabaseJwtSession } from '../../lib/supabase-jwt-readiness';
 import { SupabaseService } from './supabase.service';
 import { SupabaseDataAccessGateService } from './supabase-data-access-gate.service';
@@ -12,8 +12,7 @@ import { PrayerGroupService } from './prayer-group.service';
 import { BadgeReadStateService } from './badge-read-state.service';
 import {
   BADGE_READ_PRAYERS_DATA_KEY,
-  BADGE_READ_PROMPTS_DATA_KEY,
-} from '../lib/badge-cache';
+  BADGE_READ_PROMPTS_DATA_KEY } from '../lib/badge-cache';
 import { clearUserScopedLocalStorageOnLogout } from '../lib/user-local-storage-logout';
 import { resetAppearanceForLoggedOutView } from '../lib/logged-out-appearance';
 import type { Session, User } from '@supabase/supabase-js';
@@ -21,26 +20,22 @@ import { completeMfaVerifySupabaseLink } from '../../lib/admin-auth-mfa-verify';
 import { relinkMfaAfterSupabaseSessionCleared } from '../../lib/admin-auth-on-auth-state-change';
 import {
   finishSubscriberLinkRestore as finishSubscriberLinkRestoreFlow,
-  runDedupedSubscriberAuthLinkOnLoad,
-} from '../../lib/admin-auth-subscriber-restore';
+  runDedupedSubscriberAuthLinkOnLoad } from '../../lib/admin-auth-subscriber-restore';
 import {
   VERIFY_CODE_LINK_AUTH_SESSION,
-  MFA_AUTH_RESUME_TOKEN_STORAGE_KEY,
-  persistAuthResumeTokenFromVerifyResponse,
-} from '../../lib/auth-session-link';
+  
+  persistAuthResumeTokenFromVerifyResponse } from '../../lib/auth-session-link';
 import {
   ADMIN_SESSION_START_STORAGE_KEY,
   LOGIN_PATH,
   MFA_AUTHENTICATED_EMAIL_STORAGE_KEY,
   MFA_LOGIN_CODE_ID_KEY,
   MFA_LOGIN_CODE_USER_EMAIL_KEY,
-  clearPendingLoginMfaSession,
-  openLoginPageNow,
-} from '../../lib/auth-storage-keys';
+  
+  openLoginPageNow } from '../../lib/auth-storage-keys';
 import {
   buildMfaMockUser,
-  completeRestoredAuthSession as completeRestoredAuthSessionFlow,
-} from '../../lib/admin-auth-session-restore';
+  completeRestoredAuthSession as completeRestoredAuthSessionFlow } from '../../lib/admin-auth-session-restore';
 import { safeInternalReturnUrl } from '../../lib/safe-internal-return-url';
 import {
   clearMfaAuthLocalStorage,
@@ -51,8 +46,7 @@ import {
   mfaEmailConflictsWithSession,
   persistNativeAuthBridgeFromLocalStorage,
   readLocalAuthSessionAt,
-  revokeLocalAuthBridge,
-} from '../../lib/native-auth-storage-bridge';
+  revokeLocalAuthBridge } from '../../lib/native-auth-storage-bridge';
 
 /** getSession on the iOS WebView can hang; the site guard will not render until loading$ is false. */
 const AUTH_INIT_STEP_MS = 1500;
@@ -348,8 +342,7 @@ export class AdminAuthService {
       } catch (error) {
         console.warn('[AdminAuth] refreshSession failed:', error);
         refreshError = {
-          message: error instanceof Error ? error.message : 'refreshSession failed',
-        };
+          message: error instanceof Error ? error.message : 'refreshSession failed' };
       }
       if (refreshError) {
         console.debug(
@@ -467,8 +460,7 @@ export class AdminAuthService {
             refreshDataAccessReady: () => this.refreshDataAccessReady(),
             hasSupabaseJwt: () => hasSupabaseJwtSession(this.supabase.client),
             isUserAuthenticated: () => this.isAuthenticatedSubject.value,
-            logout: () => this.logout(),
-          });
+            logout: () => this.logout() });
           return;
         }
 
@@ -594,8 +586,7 @@ export class AdminAuthService {
       persistSessionStart: (timestamp) => {
         this.sessionStart = timestamp;
         this.persistSessionStart(timestamp);
-      },
-    });
+      } });
   }
 
   /**
@@ -626,8 +617,7 @@ export class AdminAuthService {
         },
         logout: () => this.logout(),
         completeRestoredAuthSession: (user) =>
-          this.completeRestoredAuthSession(user),
-      }
+          this.completeRestoredAuthSession(user) }
     );
   }
 
@@ -967,8 +957,7 @@ export class AdminAuthService {
         body: {
           codeId,
           code,
-          [VERIFY_CODE_LINK_AUTH_SESSION]: true,
-        }
+          [VERIFY_CODE_LINK_AUTH_SESSION]: true }
       });
 
       if (error) {
@@ -1046,8 +1035,6 @@ export class AdminAuthService {
       };
     }
   }
-
-
 
   /**
    * Logout current user.
@@ -1276,9 +1263,7 @@ export class AdminAuthService {
           method: 'POST',
           headers: {
             apikey: this.supabase.getSupabaseKey(),
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }),
+            Authorization: `Bearer ${accessToken}` } }),
         'logout token'
       );
     } catch (error) {

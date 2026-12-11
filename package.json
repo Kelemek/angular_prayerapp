@@ -18,7 +18,7 @@
     "check:deno-edge-lock": "node scripts/check-deno-edge-lock.mjs",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --run --coverage && node scripts/coverage-report.js",
-    "lint": "eslint --quiet \"src/app/**/*.ts\" \"src/lib/**/*.ts\"",
+    "lint": "eslint --quiet \"src/**/*.ts\" --ignore-pattern \"**/*.spec.ts\"",
     "typecheck": "ng build --configuration development",
     "verify": "npm run typecheck && npm test -- --run",
     "pre-handoff": "node scripts/pre-handoff.js",

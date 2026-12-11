@@ -178,6 +178,7 @@ export class AdminDataService {
   }
 
   async denyAccountRequest(id: string, reason: string): Promise<void> {
+    void reason;
     const request = await this.command.denyAccountRequest(id);
     this.notify.refreshAdminIconBadges();
     await this.notify.notifyAccountDenied(request);

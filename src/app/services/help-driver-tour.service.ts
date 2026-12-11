@@ -5,13 +5,10 @@ import type { HelpContent, HelpSection } from '../types/help-content';
 import type { HelpTourDriverHost } from '../lib/help-tour-driver-host';
 import {
   FULL_GUIDED_TOUR_QUEUE_KEY,
-  FULL_GUIDED_TOUR_CLOSING_SENTINEL,
+  
   PRESENTATION_HELP_TOUR_SESSION_KEY,
-  parseFullGuidedTourQueue,
-  type FullGuidedTourProgress,
-  type ParsedFullGuidedTourQueue,
-  type PresentationHelpTourSessionPayload,
-} from '../lib/help-tour-ids';
+  
+  type FullGuidedTourProgress } from '../lib/help-tour-ids';
 import type {
   AppSettingsHelpTourHooks,
   CreatingPrayersHelpSectionTourHooks,
@@ -35,8 +32,7 @@ import type {
   PresentationModePrayButtonPreludeHooks,
   PresentationModeTourHooks,
   PrintingHelpTourHooks,
-  UpdatingPrayerTourOptions,
-} from '../lib/help-tour-hooks';
+  UpdatingPrayerTourOptions } from '../lib/help-tour-hooks';
 import {
   runAppSettingsHelpSectionTour,
   runCreatingPrayersHelpSectionTour,
@@ -56,8 +52,7 @@ import {
   runPresentationModeTour,
   runPrintingHelpSectionTour,
   runSearchPrayersTour,
-  runUpdatingPrayerTour,
-} from '../lib/help-tour-catalog';
+  runUpdatingPrayerTour } from '../lib/help-tour-catalog';
 
 export {
   parseFullGuidedTourQueue,
@@ -66,14 +61,12 @@ export {
   PRESENTATION_HELP_TOUR_SESSION_KEY,
   type FullGuidedTourProgress,
   type ParsedFullGuidedTourQueue,
-  type PresentationHelpTourSessionPayload,
-} from '../lib/help-tour-ids';
+  type PresentationHelpTourSessionPayload } from '../lib/help-tour-ids';
 export * from '../lib/help-tour-ids';
 export type * from '../lib/help-tour-hooks';
 
 @Injectable({
-  providedIn: 'root',
-})
+  providedIn: 'root' })
 export class HelpDriverTourService {
   private activeDriver: Driver | null = null;
   /** Fired once when the active driver is destroyed (finished, closed, or `destroy()`). */
@@ -97,8 +90,7 @@ export class HelpDriverTourService {
       startTourDriver: (config) => this.startTourDriver(config),
       clearFullGuidedTourNavigationState: () => this.clearFullGuidedTourNavigationState(),
       clearFullGuidedTourProgress: () => this.clearFullGuidedTourProgress(),
-      getLastDriverDestroyWasProgrammatic: () => this.lastDriverDestroyWasProgrammatic,
-    };
+      getLastDriverDestroyWasProgrammatic: () => this.lastDriverDestroyWasProgrammatic };
   }
 
   setFullGuidedTourProgress(current: number, total: number): void {
@@ -253,8 +245,7 @@ export class HelpDriverTourService {
             }
           }, 0);
         }
-      },
-    });
+      } });
     this.activeDriver = d;
     return d;
   }
@@ -311,11 +302,8 @@ export class HelpDriverTourService {
             onCloseClick: (_element, _step, opts) => {
               dismissWelcome();
               opts.driver.destroy();
-            },
-          },
-        },
-      ],
-    });
+            } } },
+      ] });
     d.drive(0);
   }
 
@@ -348,11 +336,8 @@ export class HelpDriverTourService {
               'Remember: each topic in <strong>Help &amp; Guidance</strong> has its own <strong>Start guided tour</strong> if you ever want to revisit just that part of the app.<br><br>' +
               '<strong>Thank you and God bless.</strong>',
             side: 'bottom',
-            align: 'center',
-          },
-        },
-      ],
-    });
+            align: 'center' } },
+      ] });
     d.drive(0);
   }
 

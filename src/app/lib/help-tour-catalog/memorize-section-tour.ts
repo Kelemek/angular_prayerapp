@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import type { MemorizeHelpSectionTourOptions, MemorizeHelpSectionTourHooks } from '../help-tour-hooks';
@@ -36,9 +32,7 @@ if (typeof document === 'undefined') {
       side: 'bottom',
       align: 'start',
       nextBtnText: 'Show Memorize &rarr;',
-      onNextClick: host.advanceAfterOrKill(hooks.switchToMemorize),
-    },
-  };
+      onNextClick: host.advanceAfterOrKill(hooks.switchToMemorize) } };
 
   const steps: DriveStep[] = [
     step0,
@@ -49,9 +43,7 @@ if (typeof document === 'undefined') {
         description:
           'Use <strong>Add Verses</strong> to pick a Bible reference, or <strong>Bible Books</strong> to memorize the names of the books of the Bible in order. Your list is private to your account.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => dom.getMemorizeRecommendedEl()!,
       popover: {
@@ -59,9 +51,7 @@ if (typeof document === 'undefined') {
         description:
           'Tap <strong>Recommended</strong> for curated passages grouped by topic. Expand a category, then tap a verse to add it. Verses already on your list show <strong>Already added</strong>.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
   ];
 
   if (options.hasMemorizedItems) {
@@ -80,9 +70,7 @@ if (typeof document === 'undefined') {
         align: 'start',
         onPopoverRender: (popover) => {
           dom.applyMemorizePassageListPopover(popover);
-        },
-      },
-    });
+        } } });
   } else {
     steps.push({
       element: () => dom.getMemorizeEmptyStateEl()!,
@@ -91,9 +79,7 @@ if (typeof document === 'undefined') {
         description:
           'When you add a verse, Bible books list, or Recommended passage, it appears here. Use the buttons above to get started.',
         side: 'top',
-        align: 'start',
-      },
-    });
+        align: 'start' } });
   }
 
   steps.push({
@@ -103,9 +89,7 @@ if (typeof document === 'undefined') {
         'Each session offers modes such as <strong>Type</strong>, <strong>Word</strong>, <strong>Reorder</strong>, and <strong>First letters</strong>. When your church enables it, <strong>Recite mode (beta)</strong> records your voice and shows word-by-word accuracy. You can also <strong>Listen</strong> to ESV audio while you practice. In <strong>Settings → Memorization practice</strong>, choose <strong>Standard</strong> (auto-reveal after three wrong attempts) or <strong>Strict</strong> (no auto-reveal; finish each round with zero errors before <strong>Next round</strong>). Progress saves automatically.',
       side: 'bottom',
       align: 'center',
-      onNextClick: host.popoverNextKillsTour(),
-    },
-  });
+      onNextClick: host.popoverNextKillsTour() } });
 
   const d = host.startTourDriver({
     showProgress: true,
@@ -113,8 +97,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

@@ -102,7 +102,7 @@ export function runPrintingHelpSectionTour(
         description: 'Tap <strong>Next</strong> to close Settings.',
         side: 'bottom',
         align: 'center',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.closeSettings();
           hooks.markForCheck();
           host.killActiveDriver();

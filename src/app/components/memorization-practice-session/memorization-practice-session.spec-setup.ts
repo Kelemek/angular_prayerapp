@@ -1,24 +1,20 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { render, screen } from '@testing-library/angular';
+import {    vi, beforeEach, afterEach, beforeAll } from 'vitest';
+import { render } from '@testing-library/angular';
 import { BehaviorSubject } from 'rxjs';
-import { ElementRef, SimpleChange, ɵresolveComponentResources as resolveComponentResources } from '@angular/core';
+import {   ɵresolveComponentResources as resolveComponentResources } from '@angular/core';
 import { MemorizationPracticeSessionComponent } from './memorization-practice-session.component';
-import { MemorizationPracticeSessionHeaderComponent } from './memorization-practice-session-header.component';
+
 import { ScriptureService } from '../../services/scripture.service';
 import { UserSessionService } from '../../services/user-session.service';
 import { MemorizationReciteService } from '../../services/memorization-recite.service';
 import { MemorizationReciteSettingsService } from '../../services/memorization-recite-settings.service';
 import type { MemorizedItem } from '../../types/memorization';
-import { MEMORIZATION_FULL_HIDE_ROUND } from '../../lib/memorization/memorizationPracticeUtils';
-import { MEMORIZE_LISTEN_REPEAT_GAP_MS } from '../../lib/memorization/memorizeListenSpeedStorage';
-import * as scrollRun from '../../lib/memorization-practice-session-scroll-run';
 
 vi.mock('../../lib/memorization/isReciteRecordingSupported', () => ({
-  isReciteRecordingSupported: vi.fn(() => true),
-}));
+  isReciteRecordingSupported: vi.fn(() => true) }));
 
 const trackMemorizationPracticeSessionStartMock = vi.fn();
 const trackMemorizationPracticeCompletedMock = vi.fn();
@@ -27,8 +23,7 @@ vi.mock('../../lib/memorization/memorizationPracticeAnalytics', () => ({
   trackMemorizationPracticeSessionStart: (...args: unknown[]) =>
     trackMemorizationPracticeSessionStartMock(...args),
   trackMemorizationPracticeCompleted: (...args: unknown[]) =>
-    trackMemorizationPracticeCompletedMock(...args),
-}));
+    trackMemorizationPracticeCompletedMock(...args) }));
 
 const verseItem: MemorizedItem = {
   id: 'v1',
@@ -37,36 +32,29 @@ const verseItem: MemorizedItem = {
   translation: 'esv',
   dateAdded: Date.now(),
   lastPracticedAt: null,
-  practiceSessions: [],
-};
+  practiceSessions: [] };
 
 const mockScriptureService = {
   getPassage: vi.fn().mockResolvedValue({
     reference: 'John 3:16',
     text: 'For God so loved the world',
-    translation: 'esv',
-  }),
+    translation: 'esv' }),
   getAudioUrl: vi.fn().mockResolvedValue({
     audioUrl: 'https://audio.test/x.mp3',
-    useSpeechSynthesis: false,
-  }),
-};
+    useSpeechSynthesis: false }) };
 
 const mockReciteService = {
   startRecording: vi.fn().mockResolvedValue(undefined),
   stopRecordingCapture: vi.fn().mockResolvedValue({
     blob: new Blob(['audio'], { type: 'audio/webm' }),
-    audioSeconds: 2,
-  }),
+    audioSeconds: 2 }),
   transcribeCapturedRecording: vi.fn().mockResolvedValue('For God so loved the world'),
   stopAndTranscribe: vi.fn().mockResolvedValue('For God so loved the world'),
-  cancelRecording: vi.fn().mockResolvedValue(undefined),
-};
+  cancelRecording: vi.fn().mockResolvedValue(undefined) };
 
 const mockReciteSettingsService = {
   getSettings: vi.fn().mockResolvedValue({ enabled: false }),
-  getSettingsFromServer: vi.fn().mockResolvedValue({ enabled: false }),
-};
+  getSettingsFromServer: vi.fn().mockResolvedValue({ enabled: false }) };
 
 function createMockUserSessionService(
   memorizationStrictMode = false,
@@ -75,8 +63,7 @@ function createMockUserSessionService(
   const session = {
     email: 'test@example.com',
     fullName: 'Test User',
-    memorizationStrictMode,
-  };
+    memorizationStrictMode };
   const deferSessionLoad = options.deferSessionLoad ?? false;
   const subject = new BehaviorSubject(deferSessionLoad ? null : session);
   const initializedSubject = new BehaviorSubject(!deferSessionLoad);
@@ -92,8 +79,7 @@ function createMockUserSessionService(
     finishSessionLoad(strict: boolean = memorizationStrictMode): void {
       subject.next({ ...session, memorizationStrictMode: strict });
       initializedSubject.next(true);
-    },
-  };
+    } };
 }
 
 function makeKeyEvent(key: string, overrides: Partial<KeyboardEvent> = {}): KeyboardEvent {
@@ -103,8 +89,7 @@ function makeKeyEvent(key: string, overrides: Partial<KeyboardEvent> = {}): Keyb
     metaKey: false,
     altKey: false,
     preventDefault: vi.fn(),
-    ...overrides,
-  } as unknown as KeyboardEvent;
+    ...overrides } as unknown as KeyboardEvent;
 }
 
 function makePointerEvent(
@@ -119,8 +104,7 @@ function makePointerEvent(
     pointerId: 1,
     buttons: type === 'leave' ? 0 : 1,
     preventDefault: vi.fn(),
-    currentTarget: el,
-  } as unknown as PointerEvent;
+    currentTarget: el } as unknown as PointerEvent;
 }
 
 async function renderSession(
@@ -139,8 +123,7 @@ async function renderSession(
   const clearInProgress = vi.fn();
   const strictMode = options.memorizationStrictMode ?? false;
   const sessionService = createMockUserSessionService(strictMode, {
-    deferSessionLoad: options.deferSessionLoad,
-  });
+    deferSessionLoad: options.deferSessionLoad });
 
   const reciteSettings = { enabled: options.reciteEnabled ?? false };
   mockReciteSettingsService.getSettings.mockResolvedValue(reciteSettings);
@@ -152,18 +135,15 @@ async function renderSession(
   const result = await render(MemorizationPracticeSessionComponent, {
     componentInputs: {
       item: options.item ?? verseItem,
-      isOpen: options.isOpen ?? true,
-    },
+      isOpen: options.isOpen ?? true },
     providers: [
       { provide: ScriptureService, useValue: mockScriptureService },
       {
         provide: UserSessionService,
-        useValue: sessionService,
-      },
+        useValue: sessionService },
       { provide: MemorizationReciteService, useValue: mockReciteService },
       { provide: MemorizationReciteSettingsService, useValue: mockReciteSettingsService },
-    ],
-  });
+    ] });
 
   const { fixture } = result;
   const component = fixture.componentInstance;
@@ -218,12 +198,10 @@ export function registerPracticeSessionSpecHooks(): void {
     mockScriptureService.getPassage.mockResolvedValue({
       reference: 'John 3:16',
       text: 'For God so loved the world',
-      translation: 'esv',
-    });
+      translation: 'esv' });
     mockScriptureService.getAudioUrl.mockResolvedValue({
       audioUrl: 'https://audio.test/x.mp3',
-      useSpeechSynthesis: false,
-    });
+      useSpeechSynthesis: false });
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
 
@@ -251,9 +229,7 @@ export function registerPracticeSessionSpecHooks(): void {
         cancel: vi.fn(),
         pause: vi.fn(),
         resume: vi.fn(),
-        speak: vi.fn(),
-      },
-    });
+        speak: vi.fn() } });
   });
 
   afterEach(() => {
@@ -262,7 +238,6 @@ export function registerPracticeSessionSpecHooks(): void {
     vi.restoreAllMocks();
   });
 }
-
 
 export {
   trackMemorizationPracticeSessionStartMock,
@@ -278,5 +253,4 @@ export {
   revealAllHiddenViaTyping,
   correctReorderOrder,
   readComponentResource,
-  componentDir,
-};
+  componentDir };

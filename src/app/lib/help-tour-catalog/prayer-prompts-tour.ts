@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+import type { DriveStep } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import type { PrayerPromptsTourOptions, PrayerPromptsTourHooks } from '../help-tour-hooks';
@@ -36,9 +32,7 @@ if (typeof document === 'undefined') {
       side: 'bottom',
       align: 'start',
       nextBtnText: 'Show prompts &rarr;',
-      onNextClick: host.advanceAfterOrKill(hooks.switchToPrompts),
-    },
-  };
+      onNextClick: host.advanceAfterOrKill(hooks.switchToPrompts) } };
 
   const steps: DriveStep[] = [step0];
 
@@ -53,9 +47,7 @@ if (typeof document === 'undefined') {
           side: 'bottom',
           align: 'start',
           nextBtnText: 'Next &rarr;',
-          onNextClick: host.advanceAfterOrKill(hooks.clearPromptTypes),
-        },
-      },
+          onNextClick: host.advanceAfterOrKill(hooks.clearPromptTypes) } },
       {
         element: () => dom.getSamplePromptCardEl()!,
         popover: {
@@ -63,9 +55,7 @@ if (typeof document === 'undefined') {
           description:
             'Each card is a suggestion you can pray through. Unread prompts may show a badge you can clear.',
           side: 'top',
-          align: 'start',
-        },
-      }
+          align: 'start' } }
     );
   } else {
     steps.push({
@@ -75,9 +65,7 @@ if (typeof document === 'undefined') {
         description:
           'When your church adds prayer prompts, they will appear here. You can still use <strong>Pray</strong> mode and print prompts from <strong>Settings</strong> when they are available.',
         side: 'top',
-        align: 'start',
-      },
-    });
+        align: 'start' } });
   }
 
   steps.push({
@@ -88,9 +76,7 @@ if (typeof document === 'undefined') {
         'Tap <strong>Pray</strong> for a focused presentation-style view of prompts. To print prompts, open <strong>Settings</strong> and use <strong>Print Prompts</strong>.',
       side: 'bottom',
       align: 'end',
-      onNextClick: host.popoverNextKillsTour(),
-    },
-  });
+      onNextClick: host.popoverNextKillsTour() } });
 
   const d = host.startTourDriver({
     showProgress: true,
@@ -98,8 +84,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

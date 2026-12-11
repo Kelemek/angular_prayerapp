@@ -3,9 +3,8 @@ import { Router } from "@angular/router";
 import {
   MFA_LOGIN_CODE_EMAIL_KEY,
   MFA_LOGIN_CODE_SENT_KEY,
-  clearPendingLoginMfaSession,
-} from "../../lib/auth-storage-keys";
-import type { LoginPhase } from "../lib/login-phase";
+  clearPendingLoginMfaSession } from "../../lib/auth-storage-keys";
+
 import { navigateLoginDestination } from "../lib/login-internal-navigation";
 import { AdminAuthService } from "./admin-auth.service";
 import { LoginAuthCoordinator } from "./login-auth.coordinator";
@@ -211,8 +210,7 @@ export class LoginMfaCoordinator {
       case "show_registration":
         host.phase = {
           kind: "registration",
-          requiresApproval: result.requiresApproval,
-        };
+          requiresApproval: result.requiresApproval };
         host.loading = false;
         host.markForCheck();
         return;

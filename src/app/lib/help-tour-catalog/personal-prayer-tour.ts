@@ -1,10 +1,6 @@
-import type { DriveStep, DriverHook } from 'driver.js';
+
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
 import type { HelpContent } from '../../types/help-content';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
@@ -49,9 +45,7 @@ if (typeof document === 'undefined') {
               drv.refresh();
               drv.moveNext();
             }, 200);
-          },
-        },
-      },
+          } } },
       {
         element: () => dom.getNewPrayerRequestButtonEl()!,
         popover: {
@@ -67,27 +61,21 @@ if (typeof document === 'undefined') {
               drv.refresh();
               drv.moveNext();
             }, 220);
-          },
-        },
-      },
+          } } },
       {
         element: '#prayer_for',
         popover: {
           title: 'Prayer for',
           description: 'Who or what this personal prayer is for.',
           side: 'bottom',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: `#${TOUR_PRAYER_DESCRIPTION_FIELD_ID}`,
         popover: {
           title: 'Details',
           description: 'Add the details for your private request.',
           side: 'top',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: '#tour-prayer-visibility',
         popover: {
@@ -95,9 +83,7 @@ if (typeof document === 'undefined') {
           description:
             '<strong>Personal Prayer</strong> should stay selected for a private request. <strong>Church</strong> would send the request for admin review—switch only if you meant a church-wide prayer.',
           side: 'top',
-          align: 'start',
-        },
-      },
+          align: 'start' } },
       {
         element: '#category',
         popover: {
@@ -106,11 +92,8 @@ if (typeof document === 'undefined') {
             'Optionally tag this prayer (e.g. Health, Family). You can skip this or add a new category name.',
           side: 'top',
           align: 'start',
-          onNextClick: host.popoverNextKillsTour(),
-        },
-      },
-    ],
-  });
+          onNextClick: host.popoverNextKillsTour() } },
+    ] });
 
   d.drive(0);
 }

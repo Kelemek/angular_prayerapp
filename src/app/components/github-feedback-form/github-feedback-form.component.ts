@@ -2,14 +2,13 @@ import {
   Component,
   OnDestroy,
   ChangeDetectorRef,
-  ChangeDetectionStrategy,
-} from "@angular/core";
+  ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule, NgClass } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { GitHubFeedbackService } from "../../services/github-feedback.service";
 import { UserSessionService } from "../../services/user-session.service";
 import { getFeedbackPageUrl } from "../../lib/feedback-page-url";
-import { Subject, takeUntil } from "rxjs";
+import { Subject } from "rxjs";
 
 type FeedbackType = "suggestion" | "feature" | "bug";
 
@@ -244,8 +243,7 @@ type FeedbackType = "suggestion" | "feature" | "bug";
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
-  styles: [],
-})
+  styles: [] })
 export class GitHubFeedbackFormComponent implements OnDestroy {
   readonly feedbackTypeOptions: ReadonlyArray<{
     value: FeedbackType;
@@ -287,8 +285,7 @@ export class GitHubFeedbackFormComponent implements OnDestroy {
       "border-blue-500 bg-blue-200 dark:bg-blue-900/20 hover:border-blue-500 hover:bg-blue-200 dark:hover:bg-blue-900/30":
         selected,
       "border-church-surface-inactive-border dark:border-gray-700 bg-church-surface-inactive dark:bg-gray-800 hover:border-blue-300 dark:hover:border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20":
-        !selected,
-    };
+        !selected };
   }
 
   feedbackTypeOptionId(type: FeedbackType): string {
@@ -359,8 +356,7 @@ export class GitHubFeedbackFormComponent implements OnDestroy {
         type: this.feedbackType,
         userEmail: userSession.email,
         userName: userSession.fullName,
-        pageUrl,
-      });
+        pageUrl });
 
       if (result.success) {
         this.successMessage = "Thank you! Your feedback has been submitted.";

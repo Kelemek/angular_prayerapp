@@ -18,7 +18,7 @@ try {
 afterEach(() => {
   try {
     TestBed.resetTestingModule();
-  } catch (e) {
+  } catch {
     // Ignore reset errors
   }
 });

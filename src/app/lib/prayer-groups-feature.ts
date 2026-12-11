@@ -24,8 +24,9 @@ export function prayerGroupCatalogSessionGateKey(
 
 export function sanitizeHomeAreaFilter(
   filter: HomeActiveFilter,
-  session: PrayerGroupsFeatureSession,
+  _session: PrayerGroupsFeatureSession,
 ): HomeActiveFilter {
+  void _session;
   return filter;
 }
 

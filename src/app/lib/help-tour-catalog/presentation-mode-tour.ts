@@ -1,12 +1,8 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import {
   TOUR_PRESENTATION_SETTINGS_MODAL_ID,
@@ -24,8 +20,7 @@ import {
   TOUR_PRESENTATION_SETTING_TIME_FILTER_ID,
   TOUR_PRESENTATION_SETTING_STATUS_ID,
   TOUR_PRESENTATION_SETTING_TIMER_ID,
-  TOUR_PRESENTATION_EXIT_ID,
-} from '../help-tour-ids';
+  TOUR_PRESENTATION_EXIT_ID } from '../help-tour-ids';
 import type { PresentationModeTourHooks } from '../help-tour-hooks';
 
 export function runPresentationModeTour(
@@ -76,18 +71,14 @@ if (typeof document === 'undefined') {
         description:
           `${desc0 ? `${desc0}<br><br>` : ''}You’re in <strong>presentation mode</strong>. The toolbar is fixed at the bottom (on desktop, move the pointer to the lower edge to show it, or <strong>double-tap</strong> on touch). Left: navigation and play. Right: <strong>Settings</strong> and <strong>Exit</strong>. This tour walks each control and the settings panel.`,
         side: 'top',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_PREV_ID) ?? bar(),
       popover: {
         title: 'Previous',
         description: 'Go to the previous prayer, prompt, or slide. Same as swiping <strong>right</strong> on touch or the <strong>←</strong> arrow key.',
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_PLAY_ID) ?? bar(),
       popover: {
@@ -95,27 +86,21 @@ if (typeof document === 'undefined') {
         description:
           'Starts automatic advance. While playing, a <strong>countdown</strong> shows time left on the current slide. You can also press <strong>P</strong> to toggle play.',
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_NEXT_ID) ?? bar(),
       popover: {
         title: 'Next',
         description: 'Advance manually. Same as swiping <strong>left</strong>, <strong>→</strong>, or <strong>Space</strong>.',
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'Touch & keyboard',
         description:
           '<strong>Swipe</strong> left/right to change slides. <strong>Escape</strong> exits presentation mode. On desktop without touch, use the toolbar or arrow keys as above.',
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTINGS_BTN_ID) ?? bar(),
       popover: {
@@ -123,9 +108,7 @@ if (typeof document === 'undefined') {
         description: 'Tap <strong>Next</strong> to open the settings panel and walk through options.',
         side: 'top',
         align: 'end',
-        onNextClick: advance(() => hooks.openSettings(), 380),
-      },
-    },
+        onNextClick: advance(() => hooks.openSettings(), 380) } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTINGS_MODAL_ID) ?? bar(),
       popover: {
@@ -133,9 +116,7 @@ if (typeof document === 'undefined') {
         description:
           'Choose how content looks, how long each slide stays, what to include, and optional <strong>Prayer Timer</strong> blocks for focused prayer.',
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       element: () => themeEl(),
       popover: {
@@ -143,9 +124,7 @@ if (typeof document === 'undefined') {
         description:
           'Use <strong>Family</strong> and <strong>Mode</strong> the same as Home Settings. <strong>System</strong> mode follows your device <em>within the family you pick</em>. One choice applies across presentation and the rest of the app.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () =>
         document.getElementById(TOUR_PRESENTATION_SETTING_THEME_HIGH_CONTRAST_ID) ?? themeEl(),
@@ -154,9 +133,7 @@ if (typeof document === 'undefined') {
         description:
           'Open <strong>Family</strong> and choose <strong>High Contrast</strong>. <strong>Day</strong> is the bright light palette; <strong>Night</strong> is true black. With <strong>System</strong> mode, the trigger shows Day or Night from your OS.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_SMART_ID) ?? modalOrBar(),
       popover: {
@@ -164,9 +141,7 @@ if (typeof document === 'undefined') {
         description:
           '<strong>Smart Mode</strong> adjusts display time from how much text is on each slide. Turn it off to set a fixed <strong>5–60 second</strong> interval with quick <strong>10s / 20s / 30s</strong> buttons.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => timingEl(),
       popover: {
@@ -174,9 +149,7 @@ if (typeof document === 'undefined') {
         description:
           'With Smart Mode on, see how timing is estimated. With it off, use the <strong>slider</strong> and presets for auto-advance.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_CONTENT_TYPE_ID) ?? modalOrBar(),
       popover: {
@@ -184,18 +157,14 @@ if (typeof document === 'undefined') {
         description:
           'Show <strong>Prayers</strong>, <strong>Prompts</strong>, <strong>Personal</strong>, <strong>Members</strong> (when your church maps a list), or <strong>All</strong> combined.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_RANDOMIZE_ID) ?? modalOrBar(),
       popover: {
         title: 'Randomize order',
         description: 'Shuffle the sequence for variety in group settings.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_TIME_FILTER_ID) ?? modalOrBar(),
       popover: {
@@ -203,9 +172,7 @@ if (typeof document === 'undefined') {
         description:
           'For <strong>Prayers</strong> and <strong>Personal</strong>, limit how far back to pull requests (week through all time). Hidden for prompts-only content.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_STATUS_ID) ?? modalOrBar(),
       popover: {
@@ -213,9 +180,7 @@ if (typeof document === 'undefined') {
         description:
           'Include <strong>Current</strong>, <strong>Answered</strong>, and/or <strong>Archived</strong> community prayers—or all statuses. Open the dropdown to combine filters.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_SETTING_TIMER_ID) ?? modalOrBar(),
       popover: {
@@ -223,9 +188,7 @@ if (typeof document === 'undefined') {
         description:
           'Separate from slide auto-advance: set <strong>minutes</strong> for a focused prayer block, then <strong>Start Prayer Timer</strong>. You’ll get a full-screen notice when time is up.',
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'Close settings',
@@ -233,9 +196,7 @@ if (typeof document === 'undefined') {
           'Use the <strong>X</strong> in the header to close, or tap <strong>Next</strong> here and we’ll close the panel for you.',
         side: 'bottom',
         align: 'center',
-        onNextClick: advance(() => hooks.closeSettings(), 280),
-      },
-    },
+        onNextClick: advance(() => hooks.closeSettings(), 280) } },
     {
       element: () => document.getElementById(TOUR_PRESENTATION_EXIT_ID) ?? bar(),
       popover: {
@@ -244,14 +205,12 @@ if (typeof document === 'undefined') {
           'Tap <strong>Next</strong> to leave presentation mode and return home (same as this button or <strong>Escape</strong>).',
         side: 'top',
         align: 'end',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.persistFullGuidedTourQueue?.();
           hooks.exitPresentation();
           hooks.markForCheck();
           host.killActiveDriver();
-        },
-      },
-    },
+        } } },
   ];
 
   const d = host.startTourDriver({
@@ -270,8 +229,7 @@ if (typeof document === 'undefined') {
       if (!onLast && !prog) {
         hooks.onFullGuidedTourInterrupted?.();
       }
-    },
-  });
+    } });
 
   d.drive(0);
 }

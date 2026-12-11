@@ -116,7 +116,7 @@ export class SupabaseService {
     return this.supabase.from(relation);
   }
 
-  async rpc<T = unknown>(
+  async rpc(
     fn: string,
     args?: Record<string, unknown>
   ): Promise<ReturnType<SupabaseClient['rpc']>> {
@@ -150,7 +150,7 @@ export class SupabaseService {
     try {
       console.log('[SupabaseService] Checking connection health...');
       // Attempt a simple auth check to verify connection
-      const { data, error } = await this.supabase.auth.getSession();
+      const { error } = await this.supabase.auth.getSession();
       
       if (error) {
         console.warn('[SupabaseService] Connection health check failed:', error);

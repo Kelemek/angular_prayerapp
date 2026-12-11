@@ -10,16 +10,17 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     files: ['src/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
     rules: {
-      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-unused-vars': 'error',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/ban-ts-comment': 'warn',
       '@typescript-eslint/no-require-imports': 'warn',
       '@typescript-eslint/no-unsafe-function-type': 'warn',
       '@typescript-eslint/no-unused-expressions': 'warn',
-      'prefer-const': 'warn',
+      'prefer-const': 'error',
       'no-constant-binary-expression': 'warn',
-      'no-empty': 'warn'
+      'no-empty': 'error'
     }
   }
 );

@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, CanActivateFn } from '@angular/router';
 import { AdminAuthService } from '../services/admin-auth.service';
-import { combineLatest, of } from 'rxjs';
+import { combineLatest } from 'rxjs';
 import { map, skipWhile } from 'rxjs/operators';
 
 /**
@@ -19,7 +19,7 @@ export const siteAuthGuard: CanActivateFn = (route, state) => {
     adminAuthService.loading$
   ]).pipe(
     // Skip while loading
-    skipWhile(([_, isLoading]) => isLoading),
+    skipWhile(([, isLoading]) => isLoading),
     // Take first value after loading is complete
     map(([isAuthenticated]) => {
       // If not authenticated, redirect to login

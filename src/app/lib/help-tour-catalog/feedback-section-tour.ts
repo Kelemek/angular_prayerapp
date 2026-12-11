@@ -1,12 +1,8 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import { TOUR_SETTINGS_FEEDBACK_SECTION_ID, TOUR_SETTINGS_FEEDBACK_TYPE_ID, TOUR_SETTINGS_FEEDBACK_DETAILS_ID } from '../help-tour-ids';
 import type { FeedbackHelpTourHooks } from '../help-tour-hooks';
@@ -61,9 +57,7 @@ if (typeof document === 'undefined') {
         description: `${desc0}<br><br><strong>Feedback</strong> is sent from <strong>Settings</strong>. Tap <strong>Next</strong> to open them.`,
         side: 'bottom',
         align: 'center',
-        onNextClick: advance(() => hooks.openSettings(), 420),
-      },
-    },
+        onNextClick: advance(() => hooks.openSettings(), 420) } },
     {
       element: () => feedbackCard(),
       popover: {
@@ -72,9 +66,7 @@ if (typeof document === 'undefined') {
           'Use **Suggestion**, **Feature request**, or **Bug report** to tell the team what you need. Submissions go to the church’s feedback tracker.'
         ),
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => typeRow(),
       popover: {
@@ -83,9 +75,7 @@ if (typeof document === 'undefined') {
           'Choose **Suggestion** for improvements, **Feature request** for new ideas, or **Bug report** if something broke.'
         ),
         side: 'bottom',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       element: () => detailsBlock(),
       popover: {
@@ -94,31 +84,25 @@ if (typeof document === 'undefined') {
           'Give a clear **title** and enough **description** that the team can act on it.'
         )} When the fields look good, tap <strong>Send Feedback</strong>.`,
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
     {
       popover: {
         title: 'Tips',
         description:
           'Your feedback is sent to the <strong>development team</strong> and will be <strong>reviewed</strong>. You’ll see a confirmation or error message under the form after sending.',
         side: 'bottom',
-        align: 'center',
-      },
-    },
+        align: 'center' } },
     {
       popover: {
         title: 'Done',
         description: 'Tap <strong>Next</strong> to close Settings.',
         side: 'bottom',
         align: 'center',
-        onNextClick: (_e, _s) => {
+        onNextClick: () => {
           hooks.closeSettings();
           hooks.markForCheck();
           host.killActiveDriver();
-        },
-      },
-    },
+        } } },
   ];
 
   const d = host.startTourDriver({
@@ -127,8 +111,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

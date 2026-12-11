@@ -1,31 +1,25 @@
 import {
   MEMORIZATION_RECITE_PRACTICE_MODE,
-  isRecitePracticeMode,
-} from '../memorization-recite/integration';
+  isRecitePracticeMode } from '../memorization-recite/integration';
 import {
-  isMemorizationListenTranslation,
-  type MemorizationInProgress,
-} from '../types/memorization';
+  isMemorizationListenTranslation } from '../types/memorization';
 import {
   booksForScope,
-  isBibleBooksMemorizationItem,
-} from './memorization/bibleBooksMemorization';
+  isBibleBooksMemorizationItem } from './memorization/bibleBooksMemorization';
 import { isKeyboardPracticeMode } from './memorization/memorizationKeyboardPractice';
 import { trackMemorizationPracticeSessionStart } from './memorization/memorizationPracticeAnalytics';
 import { isMemorizeAndroidWebHost } from './memorization/memorizationViewportPlatform';
 import { stripScriptureForMemorization } from './memorization/strip-scripture-for-memorization';
 import {
   ANDROID_SCROLL_CLAMP_MS,
-  hiddenTypingTokenIndices,
-} from './memorization-practice-session-ui';
+  hiddenTypingTokenIndices } from './memorization-practice-session-ui';
 import {
   runPracticeSessionAttachStrictModeSessionSubscription,
   runPracticeSessionDetachStrictModeSessionSubscription,
   runPracticeSessionResolveHydratedWrongAttemptsInRound,
   runPracticeSessionStartRound,
   runPracticeSessionSyncMetricRefs,
-  runPracticeSessionSyncStrictModeFromSession,
-} from './memorization-practice-session-round-run';
+  runPracticeSessionSyncStrictModeFromSession } from './memorization-practice-session-round-run';
 import { runPracticeSessionStopPassageAudio } from './memorization-practice-session-listen-run';
 import {
   runPracticeSessionAttachViewportListeners,
@@ -33,8 +27,7 @@ import {
   runPracticeSessionDetachAllListeners,
   runPracticeSessionResolvePracticeInputEl,
   runPracticeSessionScheduleKeyboardPracticeFocus,
-  runPracticeSessionSchedulePracticeEffects,
-} from './memorization-practice-session-scroll-run';
+  runPracticeSessionSchedulePracticeEffects } from './memorization-practice-session-scroll-run';
 import type { MemorizationPracticeSessionFacadeBase } from './memorization-practice-session-facade-base';
 import { pickRandomRoundAffirmation } from './memorization/memorizationEncouragementMessages';
 import {
@@ -48,8 +41,7 @@ import {
   pickReorderMovableIndices,
   reorderReferenceColonAfterSlotIndex,
   seedRandom,
-  stringToSeed,
-} from './memorization/memorizationPracticeUtils';
+  stringToSeed } from './memorization/memorizationPracticeUtils';
 import { readMemorizeListenSpeedFromStorage } from './memorization/memorizeListenSpeedStorage';
 
 export function runPracticeSessionOnOpen(host: MemorizationPracticeSessionFacadeBase): void {
@@ -369,8 +361,7 @@ export function runPracticeSessionHydrateInProgressOnce(host: MemorizationPracti
     host.resumeKeyboardPrimeActive = false;
     const hydratedMode = host.practiceModeRef ?? host.practiceMode ?? 'type';
     trackMemorizationPracticeSessionStart(host.sessionSeed, host.item, hydratedMode, {
-      resumed: true,
-    });
+      resumed: true });
 
     // Prefer sync focus when the input is already in the DOM (resume after primeKeyboardFocusForResume).
     // Fall back to rAF only for layout settle (Android scroll clamp); keyboard may not reopen then.
@@ -426,7 +417,6 @@ export function runPracticeSessionBeginRecitePractice(host: MemorizationPractice
     wrongAttempts: host.wrongAttemptsRef,
     correctKeystrokes: host.correctKeystrokesRef,
     phase: { kind: 'inRound', roundIndex: r },
-    practiceMode: MEMORIZATION_RECITE_PRACTICE_MODE,
-  });
+    practiceMode: MEMORIZATION_RECITE_PRACTICE_MODE });
   host.cdr.markForCheck();
 }

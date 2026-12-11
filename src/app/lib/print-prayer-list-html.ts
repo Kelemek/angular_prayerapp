@@ -1,5 +1,5 @@
 import { buildPrintInfoFooterHtml, getPrintInfoFooterStyles } from './print-info-footer';
-import { escapeHtmlForPrint } from './print-html';
+
 import { buildPrintPrayerCardHtml } from './print-prayer-card-html';
 import { setPrintStartDateForTimeRange } from './print-time-range';
 import type { Prayer, TimeRange } from './print-types';

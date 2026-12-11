@@ -17,7 +17,6 @@ export function whenAuthLoadingFinishes(
 ): Promise<void> {
   return new Promise((resolve) => {
     let resolved = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const finish = (timedOut: boolean) => {
       if (resolved) {
@@ -36,7 +35,7 @@ export function whenAuthLoadingFinishes(
       resolve();
     };
 
-    timer = setTimeout(() => finish(true), options.timeoutMs);
+    const timer = setTimeout(() => finish(true), options.timeoutMs);
 
     const subscription: Subscription = loading$.subscribe((isLoading) => {
       if (!isLoading) {

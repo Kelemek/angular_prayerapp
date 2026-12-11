@@ -1,60 +1,48 @@
 import type {
-  EmailSubscriberConfirmationAction,
-  EmailSubscriberConfirmationDialogState,
-} from './admin-email-subscribers-confirmations';
+  EmailSubscriberConfirmationAction } from './admin-email-subscribers-confirmations';
 import type {
   EmailSubscriberRow,
   EmailSubscriberRowAction,
-  EmailSubscriberSortColumn,
-} from './admin-email-subscribers';
+  EmailSubscriberSortColumn } from './admin-email-subscribers';
 import {
   EmailSubscriberListSearchDebouncer,
-  EMAIL_SUBSCRIBER_LIST_SEARCH_CONFIG,
-} from './admin-email-subscribers-search-debounce';
+  EMAIL_SUBSCRIBER_LIST_SEARCH_CONFIG } from './admin-email-subscribers-search-debounce';
 import { dispatchEmailSubscriberRowAction } from './admin-email-subscribers-row-dispatch';
 import { patchEmailSubscriberEdit } from './admin-email-subscribers-list-patches';
 import {
   emailSubscriberPaginationRange,
   emailSubscriberTotalPages,
   scrollEmailSubscribersSectionToTop,
-  sliceEmailSubscriberPage,
-} from './admin-email-subscribers-pagination';
+  sliceEmailSubscriberPage } from './admin-email-subscribers-pagination';
 import {
   nextEmailSubscriberSort,
-  sortEmailSubscriberRows,
-} from './admin-email-subscribers-sort';
+  sortEmailSubscriberRows } from './admin-email-subscribers-sort';
 import { applyAdminSectionToggle } from './admin-section-lazy-load';
 import {
   openEmailSubscriberDeleteConfirmation,
-  openEmailSubscriberToggleConfirmation,
-} from './admin-email-subscribers-confirmation-open';
+  openEmailSubscriberToggleConfirmation } from './admin-email-subscribers-confirmation-open';
 import { EmailSubscriberOrientationTracker } from './admin-email-subscribers-orientation';
 import {
   runEmailSubscriberFacadeConfirmation,
-  runEmailSubscriberFacadeSearch,
-} from './admin-email-subscribers-facade-run';
+  runEmailSubscriberFacadeSearch } from './admin-email-subscribers-facade-run';
 import {
   runEmailSubscribersAddFormTourOpen,
   runEmailSubscribersOverviewTourListState,
-  runEmailSubscribersTourInitialState,
-} from './admin-email-subscribers-facade-tour';
+  runEmailSubscribersTourInitialState } from './admin-email-subscribers-facade-tour';
 import {
   declineEmailSubscriberWelcomeEmail,
-  sendEmailSubscriberWelcomeEmail,
-} from './admin-email-subscribers-welcome-email';
+  sendEmailSubscriberWelcomeEmail } from './admin-email-subscribers-welcome-email';
 import type {
   EmailSubscribersDialogsHostRef,
   EmailSubscribersFacadeDeps,
   EmailSubscribersPanelHostRef,
-  EmailSubscribersSectionHostRef,
-} from './admin-email-subscribers-facade-host';
+  EmailSubscribersSectionHostRef } from './admin-email-subscribers-facade-host';
 
 export type {
   EmailSubscribersDialogsHostRef,
   EmailSubscribersFacadeDeps,
   EmailSubscribersPanelHostRef,
-  EmailSubscribersSectionHostRef,
-} from './admin-email-subscribers-facade-host';
+  EmailSubscribersSectionHostRef } from './admin-email-subscribers-facade-host';
 
 export class EmailSubscribersFacade {
   subscribers: EmailSubscriberRow[] = [];
@@ -223,14 +211,12 @@ export class EmailSubscribersFacade {
         void this.handleToggleReceivePush(id, current),
       toggleBlocked: (id, current) => void this.handleToggleBlocked(id, current),
       edit: (row) => this.openEditSubscriberModal(row),
-      delete: (id, email) => void this.handleDelete(id, email),
-    });
+      delete: (id, email) => void this.handleDelete(id, email) });
   }
 
   onEditSaved(event: { id: string; name: string }): void {
     this.allSubscribers = patchEmailSubscriberEdit(this.allSubscribers, event.id, {
-      name: event.name,
-    });
+      name: event.name });
     this.loadPageData();
     this.closeEditSubscriberModal();
   }
@@ -242,8 +228,7 @@ export class EmailSubscribersFacade {
       showCSVUpload: this.showCSVUpload,
       error: this.error,
       markForCheck: () => this.markForCheck(),
-      resetAddForm: () => this.panelRef?.resetAddForm(),
-    });
+      resetAddForm: () => this.panelRef?.resetAddForm() });
   }
 
   async prepareOverviewTourListState(): Promise<void> {
@@ -423,10 +408,8 @@ export class EmailSubscribersFacade {
         totalItems: this.totalItems,
         currentPage: this.currentPage,
         pageSize: this.pageSize,
-        csvSuccess: this.csvSuccess,
-      }),
-      loadPageData: () => this.loadPageData(),
-    });
+        csvSuccess: this.csvSuccess }),
+      loadPageData: () => this.loadPageData() });
   }
 
   clearListSearchDebouncer(): void {

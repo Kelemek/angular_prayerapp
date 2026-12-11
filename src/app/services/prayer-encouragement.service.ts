@@ -83,7 +83,9 @@ export class PrayerEncouragementService {
         }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
   }
 
   /**
@@ -252,7 +254,9 @@ export class PrayerEncouragementService {
         }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
   }
 
   /**
@@ -263,7 +267,9 @@ export class PrayerEncouragementService {
     this.loadPromise = null;
     try {
       localStorage.removeItem(FLAG_CACHE_KEY);
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
     this.ensureLoaded();
   }
 
@@ -281,7 +287,9 @@ export class PrayerEncouragementService {
           this.cooldownHoursSubject.next(hours);
         }
       }
-    } catch {}
+    } catch {
+      /* localStorage unavailable */
+    }
   }
 
   private ensureLoaded(): void {
@@ -319,7 +327,9 @@ export class PrayerEncouragementService {
           cooldownHours,
           timestamp: Date.now()
         } as CachedFlag));
-      } catch {}
+      } catch {
+      /* localStorage unavailable */
+    }
     } catch (e) {
       console.warn('[PrayerEncouragement] Error loading flag', e);
     } finally {

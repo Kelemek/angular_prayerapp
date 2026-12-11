@@ -1,12 +1,8 @@
 import type { DriveStep, DriverHook } from 'driver.js';
 import { formatHelpContentHtml } from '../help-content-html';
-import { excerptForNamedFilter, isDescriptiveFilterTourExcerpt } from '../help-filter-tour-excerpt';
-import {
-  getCardActionsOverflowTriggerEl,
-  openCardActionsOverflowMenu,
-} from '../help-card-actions-menu-tour';
+
 import * as dom from '../help-tour-dom';
-import type { HelpContent, HelpSection } from '../../types/help-content';
+import type { HelpContent } from '../../types/help-content';
 import type { HelpTourDriverHost } from '../help-tour-driver-host';
 import { TOUR_PRAYER_UPDATE_ANONYMOUS_WRAP_ID, TOUR_PRAYER_UPDATE_MARK_ANSWERED_WRAP_ID } from '../help-tour-ids';
 import type { UpdatingPrayerTourOptions } from '../help-tour-hooks';
@@ -46,18 +42,14 @@ if (typeof document === 'undefined') {
         side: 'bottom',
         align: 'start',
         nextBtnText: 'Open form &rarr;',
-        onNextClick: openUpdateFormOnNext,
-      },
-    },
+        onNextClick: openUpdateFormOnNext } },
     {
       element: '#tour-prayer-update-content',
       popover: {
         title: 'Update details',
         description: 'Share progress, thanksgiving, or what to keep praying for.',
         side: 'top',
-        align: 'start',
-      },
-    },
+        align: 'start' } },
   ];
 
   if (includeAnonymous) {
@@ -67,9 +59,7 @@ if (typeof document === 'undefined') {
         title: 'Anonymous update (optional)',
         description: 'For <strong>community</strong> prayers you can post this update without showing your name.',
         side: 'top',
-        align: 'start',
-      },
-    });
+        align: 'start' } });
   }
 
   steps.push({
@@ -79,9 +69,7 @@ if (typeof document === 'undefined') {
       description:
         'Optional: check this when the prayer is answered to move it to the <strong>Answered</strong> view (works for community and personal prayers). Leave it unchecked if you’re only sharing an update and the request is still active.',
       side: 'top',
-      align: 'start',
-    },
-  });
+      align: 'start' } });
 
   steps.push({
     element: () => dom.getTourUpdateSubmitButtonEl()!,
@@ -91,9 +79,7 @@ if (typeof document === 'undefined') {
         'Tap <strong>Add Update</strong> to send what you entered. For <strong>community</strong> prayers, updates are <strong>reviewed by an admin</strong> before everyone sees them—like new requests. You may get an email when yours is approved or needs attention. <strong>Personal</strong> updates don’t go through that queue.',
       side: 'top',
       align: 'start',
-      onNextClick: host.popoverNextKillsTour(),
-    },
-  });
+      onNextClick: host.popoverNextKillsTour() } });
 
   const d = host.startTourDriver({
     showProgress: true,
@@ -101,8 +87,7 @@ if (typeof document === 'undefined') {
     smoothScroll: true,
     allowClose: true,
     popoverClass: 'help-driver-popover',
-    steps,
-  });
+    steps });
 
   d.drive(0);
 }

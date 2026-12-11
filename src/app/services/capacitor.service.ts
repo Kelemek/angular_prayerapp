@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { isCapacitorUnimplementedError } from '../../lib/capacitor-unimplemented';
 import { PushNotifications, PushNotificationSchema, ActionPerformed } from '@capacitor/push-notifications';
 import { ToastService } from './toast.service';
-import { BehaviorSubject, Subject, Observable } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 export interface PushNotificationToken {
   token: string;

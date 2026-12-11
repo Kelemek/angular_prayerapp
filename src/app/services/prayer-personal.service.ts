@@ -511,6 +511,7 @@ export class PrayerPersonalService {
     prayers: PrayerRequest[],
     categoryFilter?: string
   ): Promise<boolean> {
+    void categoryFilter;
     return orchestratePersonalPrayerOrderUpdate(
       prayers,
       this.personalCategoryOrchestrationDeps()

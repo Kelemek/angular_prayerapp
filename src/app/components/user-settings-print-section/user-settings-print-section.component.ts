@@ -154,10 +154,8 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
         return 'Personal category';
       case 'timeframe':
         return 'Time period';
-      default: {
-        const _exhaustive: never = this.prayerPrintStep;
-        return _exhaustive;
-      }
+      default:
+        return this.prayerPrintStep satisfies never;
     }
   }
 
@@ -171,10 +169,8 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
         return 'Print Personal';
       case null:
         return 'Print';
-      default: {
-        const _exhaustive: never = this.prayerPrintSource;
-        return _exhaustive;
-      }
+      default:
+        return this.prayerPrintSource satisfies never;
     }
   }
 
@@ -187,10 +183,8 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
       case 'church':
       case null:
         return this.printBusyJob === 'church';
-      default: {
-        const _exhaustive: never = this.prayerPrintSource;
-        return _exhaustive;
-      }
+      default:
+        return this.prayerPrintSource satisfies never;
     }
   }
 
@@ -224,10 +218,9 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
       case 'personal':
         this.prayerPrintStep = 'category';
         break;
-      default: {
-        const _exhaustive: never = source;
+      default:
+        source satisfies never;
         break;
-      }
     }
     this.cdr.markForCheck();
   }
@@ -250,10 +243,9 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
       case 'timeframe':
         this.prayerPrintStep = this.stepBeforeTimeframe();
         break;
-      default: {
-        const _exhaustive: never = this.prayerPrintStep;
+      default:
+        this.prayerPrintStep satisfies never;
         break;
-      }
     }
     this.cdr.markForCheck();
   }
@@ -289,10 +281,9 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
         case 'verses':
           await this.handlePrintMemorizationCards();
           break;
-        default: {
-          const _exhaustive: never = mode;
+        default:
+          mode satisfies never;
           break;
-        }
       }
     } finally {
       this.resetPrayerPrintWizard();
@@ -392,10 +383,8 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
       case 'prompts':
       case null:
         return 'source';
-      default: {
-        const _exhaustive: never = this.prayerPrintSource;
-        return _exhaustive;
-      }
+      default:
+        return this.prayerPrintSource satisfies never;
     }
   }
 
@@ -412,10 +401,9 @@ export class UserSettingsPrintSectionComponent implements OnChanges {
         break;
       case null:
         break;
-      default: {
-        const _exhaustive: never = source;
+      default:
+        source satisfies never;
         break;
-      }
     }
   }
 

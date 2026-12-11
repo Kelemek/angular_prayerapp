@@ -139,7 +139,8 @@ export class BadgeService {
     return this.badgeFunctionalityEnabled$.value;
   }
 
-  getPrayerBadgesChanged$(status: BadgePrayerStatus): Observable<void> {
+  getPrayerBadgesChanged$(_status: BadgePrayerStatus): Observable<void> {
+    void _status;
     return this.updateBadgesChanged$.asObservable();
   }
 

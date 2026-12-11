@@ -1,5 +1,5 @@
-import type { CategoryDisplayOrderRange } from './prayer-personal-category';
-import type { PrayerRequest, PrayerStatus, PrayerUpdate } from './prayer-types';
+
+import type { PrayerRequest, PrayerStatus } from './prayer-types';
 
 export const PERSONAL_ANSWERED_CATEGORY = 'Answered';
 
@@ -19,8 +19,7 @@ export function buildCommunityPrayerInsertRow(
     prayer_for: prayer.prayer_for,
     approval_status: 'pending',
     email: prayer.email || null,
-    is_anonymous: prayer.is_anonymous || false,
-  };
+    is_anonymous: prayer.is_anonymous || false };
 }
 
 export function normalizeSubscriberEmail(email: string): string {
@@ -35,8 +34,7 @@ export function buildEmailSubscriberInsertRow(
     name,
     email: normalizeSubscriberEmail(email),
     is_active: true,
-    is_admin: false,
-  };
+    is_admin: false };
 }
 
 export function patchCommunityPrayerStatus(
@@ -61,8 +59,7 @@ export function buildCommunityPrayerStatusUpdatePayload(
 ): Record<string, unknown> {
   return {
     status,
-    date_answered: status === 'answered' ? new Date().toISOString() : null,
-  };
+    date_answered: status === 'answered' ? new Date().toISOString() : null };
 }
 
 export function buildCommunityPrayerAdminNotificationPayload(
@@ -80,8 +77,7 @@ export function buildCommunityPrayerAdminNotificationPayload(
     title: prayer.title,
     description: prayer.description,
     requester: prayer.requester,
-    requestId,
-  };
+    requestId };
 }
 
 export function buildCommunityUpdateAdminNotificationPayload(
@@ -101,8 +97,7 @@ export function buildCommunityUpdateAdminNotificationPayload(
     title: prayerTitle,
     author,
     content,
-    requestId,
-  };
+    requestId };
 }
 
 export function communityPendingUpdateAdminNotification(
@@ -172,8 +167,7 @@ export function removeCommunityPrayerFromBothLists(
 ): { filtered: PrayerRequest[]; all: PrayerRequest[] } {
   return {
     filtered: removeCommunityPrayerById(filteredPrayers, id),
-    all: removeCommunityPrayerById(allPrayers, id),
-  };
+    all: removeCommunityPrayerById(allPrayers, id) };
 }
 
 export function applyCommunityPrayerDeleteSnapshot(
@@ -234,8 +228,7 @@ export function buildPendingCommunityUpdateInsertRow(
     author_email: updateData.author_email,
     is_anonymous: updateData.is_anonymous,
     mark_as_answered: updateData.mark_as_answered,
-    approval_status: 'pending',
-  };
+    approval_status: 'pending' };
 }
 
 export function buildSimplePendingUpdateInsertRow(
@@ -247,6 +240,5 @@ export function buildSimplePendingUpdateInsertRow(
     prayer_id: prayerId,
     content,
     author,
-    approval_status: 'pending',
-  };
+    approval_status: 'pending' };
 }

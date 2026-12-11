@@ -112,8 +112,10 @@ export class AppComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     readonly helpDriverTour: HelpDriverTourService,
     _posthog: PosthogService,
-    _clientPreferences: ClientPreferencesService
+    _clientPreferences: ClientPreferencesService,
   ) {
+    void _posthog;
+    void _clientPreferences;
     // Add native-app class immediately so bottom blur strip shows before first paint
     if (Capacitor.isNativePlatform()) {
       document.documentElement.classList.add("native-app");

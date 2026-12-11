@@ -3,11 +3,10 @@ import type { LoginPageBindings } from "./login-page-bindings";
 import { LoginAuthCoordinator } from "./login-auth.coordinator";
 import { LoginMfaCoordinator } from "./login-mfa.coordinator";
 import { LoginLifecycleCoordinator } from "./login-lifecycle.coordinator";
-import { PrayerGroupService } from "./prayer-group.service";
+
 import {
   createLoginPageShell,
-  type LoginPageShell,
-} from "../lib/login-page-shell";
+  type LoginPageShell } from "../lib/login-page-shell";
 
 export interface WiredLoginCoordinators {
   loginAuth: LoginAuthCoordinator;
@@ -29,8 +28,7 @@ export function bindLoginPageCoordinators(deps: {
     page: deps.page,
     mfa: deps.mfa,
     loginAuth: deps.loginAuth,
-    router: deps.router,
-  });
+    router: deps.router });
 }
 
 /** Test / manual construction when Angular DI is not used. */
@@ -52,11 +50,9 @@ export function createLoginCoordinators(deps: {
     deps.adminAuthService,
     deps.userSessionService,
     (deps.planningCenterRest ?? {
-      lookupPersonByEmail: async () => ({ count: 0, people: [] }),
-    }) as ConstructorParameters<typeof LoginAuthCoordinator>[4],
+      lookupPersonByEmail: async () => ({ count: 0, people: [] }) }) as ConstructorParameters<typeof LoginAuthCoordinator>[4],
     (deps.prayerGroupService ?? {
-      completeMemberProfile: async () => undefined,
-    }) as ConstructorParameters<typeof LoginAuthCoordinator>[5]
+      completeMemberProfile: async () => undefined }) as ConstructorParameters<typeof LoginAuthCoordinator>[5]
   );
   const mfa = new LoginMfaCoordinator(
     deps.adminAuthService,
@@ -77,7 +73,6 @@ export function createLoginCoordinators(deps: {
     loginAuth,
     mfa,
     lifecycle,
-    router: deps.router,
-  });
+    router: deps.router });
   return { loginAuth, mfa, lifecycle, shell };
 }

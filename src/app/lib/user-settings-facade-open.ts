@@ -1,11 +1,10 @@
 import type { SimpleChanges } from '@angular/core';
-import type { ThemeOption } from './user-settings-types';
+
 import type { UserSettingsFacade } from './user-settings-facade';
 import { runUserSettingsPreferencesLoad } from './user-settings-preferences-load';
 import {
   getUserSettingsDisplayName,
-  getUserSettingsUserInfo,
-} from './user-settings-user-info';
+  getUserSettingsUserInfo } from './user-settings-user-info';
 
 export function scheduleUserSettingsScrollToSection(host: UserSettingsFacade): void {
   if (!host.scrollToSectionId) {
@@ -19,8 +18,7 @@ export function scheduleUserSettingsScrollToSection(host: UserSettingsFacade): v
     host.scrollToSectionTimer = null;
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
-      block: 'start',
-    });
+      block: 'start' });
     host.deps.emitScrollToSectionComplete?.();
   }, 200);
 }
