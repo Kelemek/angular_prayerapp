@@ -1,6 +1,3 @@
 {
-  "verify_jwt": true,
-  "imports": {
-    "marked": "https://esm.sh/marked@15.0.12"
-  }
+  "verify_jwt": true
 }

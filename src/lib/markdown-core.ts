@@ -1,7 +1,8 @@
 /**
- * Pure TipTap/Markdown string transforms shared by Angular (`markdown.ts`) and Edge email jobs.
- * Edge functions inline the same logic — edit `src/lib/edge-email-markdown.ts`, then run
- * `node scripts/inline-edge-email-helpers.mjs`.
+ * Pure TipTap/Markdown string transforms used by Angular (`markdown.ts`).
+ * Edge reminder and group emails keep the same transforms in
+ * `supabase/functions/shared/email-markdown.ts` so the deploy bundle stays inside
+ * `supabase/functions`. `email-markdown_test.ts` checks that copy against this file.
  */
 
 /** TipTap hard breaks: `\` + newline or two spaces + newline → plain newline. */

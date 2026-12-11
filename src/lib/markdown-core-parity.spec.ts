@@ -1,7 +1,11 @@
+/**
+ * Angular plain text uses markdown-core. Edge emails duplicate those transforms in
+ * supabase/functions/shared/email-markdown.ts. email-markdown_test.ts checks that copy
+ * against this module, including the fixtures below.
+ */
 import { describe, expect, it } from 'vitest';
 import { markdownToPlainText as angularPlainText } from '../utils/markdown';
-import { markdownToPlainText as edgePlainText } from './edge-email-markdown';
-import * as markdownCore from './markdown-core';
+import { stripMarkdownSyntaxToPlainText } from './markdown-core';
 
 const FIXTURES = [
   '',
@@ -14,16 +18,15 @@ const FIXTURES = [
   '# Heading\n\n- one\n- two\n\n> quote',
 ];
 
-describe('markdown-core parity (Angular vs Edge reminder emails)', () => {
-  it('Angular markdownToPlainText matches edge-email-markdown', () => {
+describe('markdown-core parity (Angular plain text)', () => {
+  it('markdownToPlainText matches stripMarkdownSyntaxToPlainText', () => {
     for (const input of FIXTURES) {
-      expect(edgePlainText(input)).toBe(angularPlainText(input));
+      expect(angularPlainText(input)).toBe(stripMarkdownSyntaxToPlainText(input));
     }
   });
 
-  it('stripMarkdownSyntaxToPlainText matches edge markdownToPlainText', () => {
-    for (const input of FIXTURES) {
-      expect(edgePlainText(input)).toBe(markdownCore.stripMarkdownSyntaxToPlainText(input));
-    }
+  it('empty markdown is an empty string', () => {
+    expect(angularPlainText(null)).toBe('');
+    expect(angularPlainText(undefined)).toBe('');
   });
 });
