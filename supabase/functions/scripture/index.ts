@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
+import { cacheVerseCount } from './cache-utils.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -719,33 +720,6 @@ async function pruneScriptureCache(
   if (error) {
     console.error('scripture_cache prune failed:', error.message);
   }
-}
-
-function verseCountFromReference(reference: string): number {
-  const parsed = parseReference(reference.trim());
-  if (!parsed) return 1;
-
-  if (parsed.verseStart != null && parsed.verseEnd != null) {
-    return Math.max(1, parsed.verseEnd - parsed.verseStart + 1);
-  }
-  if (parsed.verseStart != null) return 1;
-
-  const singleChapterVerses = singleChapterBookVerseCount(parsed.book);
-  if (parsed.chapter === 1 && singleChapterVerses != null) {
-    return singleChapterVerses;
-  }
-
-  return 1;
-}
-
-function verseCountInBracketedText(text: string): number {
-  const markers = text.match(/\[(\d+)\]/g);
-  if (!markers?.length) return 1;
-  return new Set(markers.map((marker) => parseInt(marker.slice(1, -1), 10))).size;
-}
-
-function cacheVerseCount(reference: string, passageText: string): number {
-  return Math.max(verseCountFromReference(reference), verseCountInBracketedText(passageText));
 }
 
 function cachedPassageText(text: string, translation: BibleTranslation): string {
