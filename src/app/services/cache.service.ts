@@ -42,8 +42,8 @@ interface CachedData<T> {
   providedIn: 'root'
 })
 export class CacheService {
-  private inMemoryCache = new Map<string, CachedData<any>>();
-  private observableCache = new Map<string, Observable<any>>();
+  private inMemoryCache = new Map<string, CachedData<unknown>>();
+  private observableCache = new Map<string, Observable<unknown>>();
   private localStorageEnabled = this.isLocalStorageAvailable();
 
   // Default cache configurations (in milliseconds)
@@ -77,7 +77,7 @@ export class CacheService {
       for (const [, config] of this.cacheConfigs) {
         const cached = localStorage.getItem(config.key);
         if (cached) {
-          const parsed = JSON.parse(cached) as CachedData<any>;
+          const parsed = JSON.parse(cached) as CachedData<unknown>;
           this.inMemoryCache.set(config.key, parsed);
         }
       }
@@ -258,7 +258,7 @@ export class CacheService {
   /**
    * Check if cache entry is expired
    */
-  private isExpired(cached: CachedData<any>): boolean {
+  private isExpired(cached: CachedData<unknown>): boolean {
     return Date.now() - cached.timestamp > cached.ttl;
   }
 

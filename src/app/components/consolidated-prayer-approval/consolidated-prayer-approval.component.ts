@@ -5,6 +5,7 @@ import { AdminPrayerEditModalComponent } from '../admin-prayer-edit-modal/admin-
 import { AdminUpdateEditModalComponent } from '../admin-update-edit-modal/admin-update-edit-modal.component';
 import { RichTextEditorComponent } from '../rich-text-editor/rich-text-editor.component';
 import { RichTextViewComponent } from '../rich-text-view/rich-text-view.component';
+import type { AdminPendingUpdate } from '../../types/admin-data';
 import type { PrayerRequest } from '../../types/prayer';
 import { AdminDataService } from '../../services/admin-data.service';
 import { ToastService } from '../../services/toast.service';
@@ -325,12 +326,12 @@ import { ToastService } from '../../services/toast.service';
 })
 export class ConsolidatedPrayerApprovalComponent {
   @Input() prayer!: PrayerRequest;
-  @Input() pendingUpdates: any[] = [];
+  @Input() pendingUpdates: AdminPendingUpdate[] = [];
 
   @Output() onApprovePrayer = new EventEmitter<string>();
   @Output() onDenyPrayer = new EventEmitter<{ id: string; reason: string | null }>();
-  @Output() onPrayerEdited = new EventEmitter<{ id: string; updates: any }>();
-  @Output() onUpdateEdited = new EventEmitter<{ id: string; updates: any }>();
+  @Output() onPrayerEdited = new EventEmitter<{ id: string; updates: Partial<PrayerRequest> }>();
+  @Output() onUpdateEdited = new EventEmitter<{ id: string; updates: Partial<AdminPendingUpdate> }>();
   @Output() onApproveUpdate = new EventEmitter<string>();
   @Output() onDenyUpdate = new EventEmitter<{ id: string; reason: string | null }>();
 
@@ -339,7 +340,7 @@ export class ConsolidatedPrayerApprovalComponent {
 
   showEditPrayer = false;
   showEditUpdate = false;
-  editUpdate: any = null;
+  editUpdate: AdminPendingUpdate | null = null;
   denyingUpdateId: string | null = null;
   updateDenialReasons: Map<string, string> = new Map();
 
@@ -434,7 +435,7 @@ export class ConsolidatedPrayerApprovalComponent {
     this.editUpdate = null;
   }
 
-  trackByUpdateId(index: number, update: any): string {
+  trackByUpdateId(index: number, update: AdminPendingUpdate): string {
     return update?.id || index.toString();
   }
 

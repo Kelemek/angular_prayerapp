@@ -11,6 +11,13 @@ import { ChurchContentCacheService } from './church-content-cache.service';
 import { SupabaseDataAccessGateService } from './supabase-data-access-gate.service';
 import { PrayerItemReminderService } from './prayer-item-reminder.service';
 import { PrayerPrompt } from '../components/prompt-card/prompt-card.component';
+import type { PrayerTypeRecord } from '../types/prayer';
+
+type PromptTypeOrderRow = Pick<PrayerTypeRecord, 'name' | 'display_order'>;
+type PromptCatalogRow = Pick<
+  PrayerPrompt,
+  'id' | 'title' | 'type' | 'description' | 'created_at' | 'updated_at'
+>;
 
 @Injectable({
   providedIn: 'root'
@@ -138,13 +145,14 @@ export class PromptService {
 
         if (typesError) throw typesError;
 
-        this.activePromptCategories = (typesData || []).map((t: any) => t.name);
+        const typeRows = (typesData || []) as PromptTypeOrderRow[];
+        this.activePromptCategories = typeRows.map((t) => t.name);
 
         // Create a set of active type names for filtering
         const activeTypeNames = new Set(this.activePromptCategories);
 
         // Create a map of type name to display_order
-        const typeOrderMap = new Map(typesData?.map((t: any) => [t.name, t.display_order]) || []);
+        const typeOrderMap = new Map(typeRows.map((t) => [t.name, t.display_order]));
 
         // Fetch all prompts
         const { data, error } = await (await this.supabase.from('prayer_prompts'))
@@ -154,14 +162,15 @@ export class PromptService {
         if (error) throw error;
 
         // Filter to only include prompts with active types, then sort by type's display_order
-        sortedPrompts = (data || [])
-          .filter((p: any) => activeTypeNames.has(p.type))
-          .sort((a: any, b: any) => {
+        const promptRows = (data || []) as PromptCatalogRow[];
+        sortedPrompts = promptRows
+          .filter((p) => activeTypeNames.has(p.type))
+          .sort((a, b) => {
             const orderA = typeOrderMap.get(a.type) ?? 999;
             const orderB = typeOrderMap.get(b.type) ?? 999;
             return orderA - orderB;
           })
-          .map((p: any) => ({
+          .map((p) => ({
             id: p.id,
             title: p.title,
             type: p.type,

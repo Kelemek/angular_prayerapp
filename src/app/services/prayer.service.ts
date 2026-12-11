@@ -42,6 +42,11 @@ import {
 } from "../lib/prayer-service-session-wire";
 import { resolvePrayerServiceUserEmail } from "../lib/prayer-service-user-email";
 import type {
+  PrayerDeletionRequestInput,
+  UpdateDeletionRequestInput,
+} from "../lib/prayer-community-deletion-requests";
+import type { CommunityUpdateSubmitData } from "../lib/prayer-community-mutations";
+import type {
   PrayerFilters,
   PrayerRequest,
   PrayerStatus,
@@ -410,11 +415,11 @@ export class PrayerService {
 
   async getMemberPrayerUpdatesBatch(
     personIds: string[]
-  ): Promise<Record<string, any[]>> {
+  ): Promise<Record<string, PrayerUpdate[]>> {
     return this.community.getMemberPrayerUpdatesBatch(personIds);
   }
 
-  async getMemberPrayerUpdates(personId: string): Promise<any[]> {
+  async getMemberPrayerUpdates(personId: string): Promise<PrayerUpdate[]> {
     return this.community.getMemberPrayerUpdates(personId);
   }
 
@@ -505,7 +510,7 @@ export class PrayerService {
     this.setupResumeListeners();
   }
 
-  async addUpdate(updateData: any): Promise<boolean> {
+  async addUpdate(updateData: CommunityUpdateSubmitData): Promise<boolean> {
     return this.community.addUpdate(updateData);
   }
 
@@ -513,11 +518,13 @@ export class PrayerService {
     return this.community.deleteUpdate(updateId);
   }
 
-  async requestDeletion(requestData: any): Promise<boolean> {
+  async requestDeletion(requestData: PrayerDeletionRequestInput): Promise<boolean> {
     return this.community.requestDeletion(requestData);
   }
 
-  async requestUpdateDeletion(requestData: any): Promise<boolean> {
+  async requestUpdateDeletion(
+    requestData: UpdateDeletionRequestInput
+  ): Promise<boolean> {
     return this.community.requestUpdateDeletion(requestData);
   }
 

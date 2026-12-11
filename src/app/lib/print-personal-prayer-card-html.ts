@@ -15,9 +15,9 @@ const createdDate = new Date(prayer.created_at).toLocaleDateString('en-US', {
 });
 
 // Sort updates by date (newest first)
-const sortedUpdates = Array.isArray(prayer.updates) 
-  ? [...prayer.updates].sort((a: any, b: any) => 
-      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+const sortedUpdates = Array.isArray(prayer.updates)
+  ? [...prayer.updates].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     )
   : [];
 
