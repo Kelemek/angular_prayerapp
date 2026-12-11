@@ -1,5 +1,3 @@
-// @ts-nocheck - Deno Edge Function
-// GitHub Integration deploy smoke (TEST, 2026-10-25): comment-only; login behavior unchanged.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
 import { hashVerificationCode, verificationCodesMatch } from './verification-code-hash.ts';
 import { mintAuthResumeToken } from '../shared/auth-resume-token.ts';
@@ -305,7 +303,7 @@ Deno.serve(async (req: Request) => {
           auth: { autoRefreshToken: false, persistSession: false },
         });
         const minted = await mintSubscriberMagicLinkToken(supabase, emailNormalized);
-        if (minted.ok) {
+        if (minted.ok === true) {
           hashed_token = minted.hashed_token;
           console.log('✅ Auth link token minted for dual-run session');
         } else {

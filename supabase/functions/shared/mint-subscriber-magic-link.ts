@@ -29,7 +29,7 @@ export async function mintSubscriberMagicLinkToken(
     supabase,
     emailNormalized
   );
-  if (!subscriberCheck.ok) {
+  if (subscriberCheck.ok === false) {
     return subscriberCheck;
   }
 

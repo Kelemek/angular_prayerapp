@@ -1,4 +1,3 @@
-// @ts-nocheck - Deno Edge Function
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.0';
 import { verifyAuthResumeToken } from '../shared/auth-resume-token.ts';
 import { mintSubscriberMagicLinkToken } from '../shared/mint-subscriber-magic-link.ts';
@@ -103,7 +102,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     const minted = await mintSubscriberMagicLinkToken(supabase, emailNormalized);
-    if (!minted.ok) {
+    if (minted.ok === false) {
       return new Response(JSON.stringify({ error: minted.error }), {
         status: minted.status,
         headers: { 'Content-Type': 'application/json', ...corsHeaders },
