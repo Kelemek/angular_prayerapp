@@ -78,7 +78,7 @@ export class CardMetaHeaderBandComponent {
 
   /** Override when the card shell uses non-standard horizontal padding (e.g. presentation p-8). */
   @Input() bleedClasses = PRAYER_CARD_HEADER_BLEED_CLASSES;
-  /** Top radius; defaults to the inner curve of a 2px `rounded-lg` home shell. */
+  /** Top radius; defaults to the inner curve of a 1px `rounded-lg` home shell. */
   @Input() roundedClasses = PRAYER_CARD_HEADER_BAND_ROUNDED_CLASSES;
   /** Bottom border under the meta header band (card accent or default gray). */
   @Input() borderBottomClasses = META_HEADER_BORDER_BOTTOM_CLASSES;

@@ -56,6 +56,18 @@ describe('getPrayerCardVariantLayout', () => {
       PRAYER_CARD_HEADER_BAND_ROUNDED_CLASSES
     );
     expect(prayer.headerBandRoundedClasses).not.toBe('rounded-t-lg');
+    expect(prayerTokens).toContain('border');
+    expect(promptTokens).toContain('border');
+    expect(prayerTokens).not.toContain('border-2');
+    expect(promptTokens).not.toContain('border-2');
+    expect(prayerTokens).not.toContain('border-[2px]');
+    expect(promptTokens).not.toContain('border-[2px]');
+    expect(prayerTokens).toContain('shell-border-w-1');
+    expect(promptTokens).toContain('shell-border-w-1');
+    expect(prayer.headerBandRoundedClasses.split(/\s+/)).toContain(
+      'shell-border-w-1'
+    );
+    expect(prayer.headerBandRoundedClasses).not.toContain('shell-border-w-2');
   });
 
   it('does not isolate the corner-seal utility (isolation clips hanging badges)', () => {

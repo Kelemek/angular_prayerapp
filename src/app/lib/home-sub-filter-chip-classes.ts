@@ -126,28 +126,28 @@ const HOME_TAB_PROMPTS_ACTIVE_FILL_CLASS =
   "bg-[var(--home-tab-prompts-bg)] dark:bg-[var(--home-tab-prompts-bg-dark)] border-[var(--home-tab-prompts-border)] dark:border-[var(--home-tab-prompts-border)]";
 
 export const HOME_TAB_PUBLIC_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-public-inactive-bg)] dark:bg-[var(--home-tab-public-inactive-bg-dark)] border-2 border-[var(--home-tab-public-inactive-border)] dark:border-[var(--home-tab-public-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-public-inactive-bg)] dark:bg-[var(--home-tab-public-inactive-bg-dark)] border border-[var(--home-tab-public-inactive-border)] dark:border-[var(--home-tab-public-inactive-border-dark)] home-filter-tab-inactive-chrome";
 const HOME_TAB_GROUPS_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-groups-inactive-bg)] dark:bg-[var(--home-tab-groups-inactive-bg-dark)] border-2 border-[var(--home-tab-groups-inactive-border)] dark:border-[var(--home-tab-groups-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-groups-inactive-bg)] dark:bg-[var(--home-tab-groups-inactive-bg-dark)] border border-[var(--home-tab-groups-inactive-border)] dark:border-[var(--home-tab-groups-inactive-border-dark)] home-filter-tab-inactive-chrome";
 const HOME_TAB_MEMBERS_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-members-inactive-bg)] dark:bg-[var(--home-tab-members-inactive-bg-dark)] border-2 border-[var(--home-tab-members-inactive-border)] dark:border-[var(--home-tab-members-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-members-inactive-bg)] dark:bg-[var(--home-tab-members-inactive-bg-dark)] border border-[var(--home-tab-members-inactive-border)] dark:border-[var(--home-tab-members-inactive-border-dark)] home-filter-tab-inactive-chrome";
 const HOME_TAB_PERSONAL_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-personal-inactive-bg)] dark:bg-[var(--home-tab-personal-inactive-bg-dark)] border-2 border-[var(--home-tab-personal-inactive-border)] dark:border-[var(--home-tab-personal-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-personal-inactive-bg)] dark:bg-[var(--home-tab-personal-inactive-bg-dark)] border border-[var(--home-tab-personal-inactive-border)] dark:border-[var(--home-tab-personal-inactive-border-dark)] home-filter-tab-inactive-chrome";
 const HOME_TAB_MEMORIZE_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-memorize-inactive-bg)] dark:bg-[var(--home-tab-memorize-inactive-bg-dark)] border-2 border-[var(--home-tab-memorize-inactive-border)] dark:border-[var(--home-tab-memorize-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-memorize-inactive-bg)] dark:bg-[var(--home-tab-memorize-inactive-bg-dark)] border border-[var(--home-tab-memorize-inactive-border)] dark:border-[var(--home-tab-memorize-inactive-border-dark)] home-filter-tab-inactive-chrome";
 const HOME_TAB_PROMPTS_INACTIVE_FILL_CLASS =
-  "bg-[var(--home-tab-prompts-inactive-bg)] dark:bg-[var(--home-tab-prompts-inactive-bg-dark)] border-2 border-[var(--home-tab-prompts-inactive-border)] dark:border-[var(--home-tab-prompts-inactive-border-dark)] home-filter-tab-inactive-chrome";
+  "bg-[var(--home-tab-prompts-inactive-bg)] dark:bg-[var(--home-tab-prompts-inactive-bg-dark)] border border-[var(--home-tab-prompts-inactive-border)] dark:border-[var(--home-tab-prompts-inactive-border-dark)] home-filter-tab-inactive-chrome";
 
 export const HOME_PUBLIC_SUB_FILTER_GROUP_CLASS =
-  "rounded-b-lg bg-[var(--home-tab-public-sub-filter-bg)] dark:bg-[var(--home-tab-public-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-public-border)] dark:border-[var(--home-tab-public-border)] px-3 py-2";
+  "rounded-b-lg bg-[var(--home-tab-public-sub-filter-bg)] dark:bg-[var(--home-tab-public-sub-filter-bg-dark)] border-x-[1px] border-b-[1px] border-t-0 border-[var(--home-tab-public-border)] dark:border-[var(--home-tab-public-border)] px-3 py-2";
 export const HOME_GROUPS_SUB_FILTER_GROUP_CLASS =
-  "rounded-b-lg bg-[var(--home-tab-groups-sub-filter-bg)] dark:bg-[var(--home-tab-groups-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-groups-border)] dark:border-[var(--home-tab-groups-border)] px-3 py-2";
+  "rounded-b-lg bg-[var(--home-tab-groups-sub-filter-bg)] dark:bg-[var(--home-tab-groups-sub-filter-bg-dark)] border-x-[1px] border-b-[1px] border-t-0 border-[var(--home-tab-groups-border)] dark:border-[var(--home-tab-groups-border)] px-3 py-2";
 export const HOME_PERSONAL_SUB_FILTER_GROUP_CLASS =
-  "rounded-b-lg bg-[var(--home-tab-personal-sub-filter-bg)] dark:bg-[var(--home-tab-personal-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-personal-border)] dark:border-[var(--home-tab-personal-border)] px-3 py-2";
+  "rounded-b-lg bg-[var(--home-tab-personal-sub-filter-bg)] dark:bg-[var(--home-tab-personal-sub-filter-bg-dark)] border-x-[1px] border-b-[1px] border-t-0 border-[var(--home-tab-personal-border)] dark:border-[var(--home-tab-personal-border)] px-3 py-2";
 export const HOME_MEMORIZE_SUB_FILTER_GROUP_CLASS =
-  "rounded-b-lg bg-[var(--home-tab-memorize-sub-filter-bg)] dark:bg-[var(--home-tab-memorize-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-memorize-border)] dark:border-[var(--home-tab-memorize-border)] px-3 py-2";
+  "rounded-b-lg bg-[var(--home-tab-memorize-sub-filter-bg)] dark:bg-[var(--home-tab-memorize-sub-filter-bg-dark)] border-x-[1px] border-b-[1px] border-t-0 border-[var(--home-tab-memorize-border)] dark:border-[var(--home-tab-memorize-border)] px-3 py-2";
 export const HOME_PROMPTS_SUB_FILTER_GROUP_CLASS =
-  "rounded-b-lg bg-[var(--home-tab-prompts-sub-filter-bg)] dark:bg-[var(--home-tab-prompts-sub-filter-bg-dark)] border-x-[2px] border-b-[2px] border-t-0 border-[var(--home-tab-prompts-border)] dark:border-[var(--home-tab-prompts-border)] px-3 py-2";
+  "rounded-b-lg bg-[var(--home-tab-prompts-sub-filter-bg)] dark:bg-[var(--home-tab-prompts-sub-filter-bg-dark)] border-x-[1px] border-b-[1px] border-t-0 border-[var(--home-tab-prompts-border)] dark:border-[var(--home-tab-prompts-border)] px-3 py-2";
 
 /** Light-mode Personal tab/panel fill — driven by `--home-tab-personal-*`. */
 const HOME_PERSONAL_FILL_LIGHT_CLASS =
@@ -164,7 +164,7 @@ export const HOME_FILTER_TAB_INACTIVE_FILL = {
 
 /**
  * Fill + accent color only. Width is applied in {@link homeFilterTabClass}:
- * `border-[2px]` on a connected tab overrides `border-b-0` in the generated CSS.
+ * `border-[1px]` on a connected tab overrides `border-b-0` in the generated CSS.
  */
 export const HOME_FILTER_TAB_ACTIVE_FILL = {
   public: HOME_TAB_PUBLIC_ACTIVE_FILL_CLASS,
@@ -177,7 +177,7 @@ export const HOME_FILTER_TAB_ACTIVE_FILL = {
 
 /** Top + sides only so the tab joins the folder panel (no bottom stroke). */
 const HOME_FILTER_TAB_CONNECTED_BORDER_CLASS =
-  "border-t-[2px] border-x-[2px] border-b-0 z-10";
+  "border-t-[1px] border-x-[1px] border-b-0 z-10";
 
 export function homeFilterTabClass(options: {
   accent: HomeFilterTabAccent;
@@ -192,7 +192,7 @@ export function homeFilterTabClass(options: {
   const fill = HOME_FILTER_TAB_ACTIVE_FILL[accent];
   const border = hasSubRow
     ? HOME_FILTER_TAB_CONNECTED_BORDER_CLASS
-    : "border-[2px]";
+    : "border-[1px]";
   return `${HOME_FILTER_TAB_BASE_CLASS} ${shape} ${fill} ${border}`;
 }
 
