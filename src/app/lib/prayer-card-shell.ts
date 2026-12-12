@@ -9,7 +9,7 @@ import {
   PERSONAL_PRAYER_BORDER_CLASSES,
 } from './prayer-status-header';
 
-/** Same 2px church-blue outline as Current cards (`getPrayerStatusBorderClasses('current')`). */
+/** Same church-blue outline as Current cards (`getPrayerStatusBorderClasses('current')`). */
 const PLANNING_CENTER_MEMBER_BORDER_CLASS =
   '!border-[#0047AB] dark:!border-[#0047AB]';
 

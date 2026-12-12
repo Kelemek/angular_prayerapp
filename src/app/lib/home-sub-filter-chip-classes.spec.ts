@@ -44,11 +44,13 @@ describe("HOME_*_SUB_FILTER_GROUP_CLASS", () => {
       "var(--home-tab-public-border)"
     );
     expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).toContain("border-t-0");
-    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).toContain("border-x-[2px]");
-    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).toContain("border-b-[2px]");
+    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).toContain("border-x-[1px]");
+    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).toContain("border-b-[1px]");
     expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS.split(" ")).not.toContain(
-      "border-[2px]"
+      "border-[1px]"
     );
+    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).not.toContain("border-[2px]");
+    expect(HOME_PUBLIC_SUB_FILTER_GROUP_CLASS).not.toContain("border-2");
   });
 
   it("uses memorize tab vars (not aliased to public)", () => {
@@ -108,13 +110,15 @@ describe("homeFilterTabClass", () => {
     expect(tokens).toContain("rounded-t-lg");
     expect(tokens).not.toContain("rounded-lg");
     expect(cls).toContain("z-10");
-    expect(cls).toContain("border-t-[2px]");
-    expect(cls).toContain("border-x-[2px]");
+    expect(cls).toContain("border-t-[1px]");
+    expect(cls).toContain("border-x-[1px]");
     expect(cls).toContain("border-b-0");
     expect(cls).not.toContain("-mb-[2px]");
     expect(cls).toContain("var(--home-tab-public-bg)");
     expect(cls).toContain("var(--home-tab-public-border)");
-    expect(tokens).not.toContain("border-[2px]");
+    expect(tokens).not.toContain("border-[1px]");
+    expect(cls).not.toContain("border-[2px]");
+    expect(cls).not.toContain("border-2");
   });
 
   it("keeps a fully rounded selected tab when there is no sub-row", () => {
@@ -126,6 +130,8 @@ describe("homeFilterTabClass", () => {
     expect(cls).toContain("rounded-lg");
     expect(cls).toContain(HOME_FILTER_TAB_ACTIVE_FILL.members.split(" ")[0]);
     expect(cls).toContain("var(--home-tab-members-border)");
+    expect(cls).toContain("border-[1px]");
+    expect(cls).not.toContain("border-[2px]");
     expect(cls).not.toContain("border-b-0");
   });
 
@@ -138,9 +144,12 @@ describe("homeFilterTabClass", () => {
     expect(cls).toContain("rounded-t-lg");
     expect(cls).toContain("var(--home-tab-personal-inactive-bg)");
     expect(cls).toContain("var(--home-tab-personal-inactive-border)");
-    expect(cls).toContain("border-2");
+    const tokens = cls.split(" ");
+    expect(tokens).toContain("border");
+    expect(tokens).not.toContain("border-2");
     expect(cls).toContain("home-filter-tab-inactive-chrome");
     expect(cls).not.toContain("bg-home-filter-tab-inactive");
+    expect(cls).not.toContain("border-[1px]");
     expect(cls).not.toContain("border-[2px]");
     expect(cls).not.toContain("z-10");
   });

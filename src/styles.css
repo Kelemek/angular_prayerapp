@@ -1686,7 +1686,7 @@ html.blossom .home-filter-tab-inactive-chrome {
   background-color: var(--home-tab-inactive-bg) !important;
   border-color: var(--home-tab-inactive-border) !important;
   border-style: solid;
-  border-width: 2px;
+  border-width: 1px;
 }
 html.blossom #tour-filter-public.z-10 {
   background-color: var(--home-tab-public-bg) !important;
@@ -1903,7 +1903,7 @@ html.dark.blossom-dark .home-filter-tab-inactive-chrome {
   background-color: var(--home-tab-inactive-bg-dark) !important;
   border-color: var(--home-tab-inactive-border-dark) !important;
   border-style: solid;
-  border-width: 2px;
+  border-width: 1px;
 }
 html.dark.blossom-dark #tour-filter-public.z-10 {
   background-color: var(--home-tab-public-bg) !important;

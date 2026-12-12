@@ -1335,7 +1335,7 @@ describe('PrayerCardComponent', () => {
     });
 
     it('should have border classes', () => {
-      const borderClasses = 'border-[2px]';
+      const borderClasses = 'border';
       expect(borderClasses).toContain('border');
     });
 
