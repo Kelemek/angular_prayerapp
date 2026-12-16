@@ -5,6 +5,12 @@
   >
     {{ completionMessage }}
   </p>
+  <app-memorize-progress-stars
+    class="mt-1"
+    [completedCount]="ctx.completionProgressCount"
+    motion="celebrate"
+    size="finish"
+  />
   <button
     type="button"
     (click)="ctx.handleClose()"

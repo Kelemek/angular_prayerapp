@@ -74,13 +74,16 @@ describe('MemorizationPracticeSessionComponent', () => {
 
   describe('additional coverage paths', () => {
     it('completes final round and emits completed', async () => {
-      const { component, completed } = await renderSession();
+      const { component, completed, fixture } = await renderSession();
       component.startRoundChoice = MEMORIZATION_FULL_HIDE_ROUND;
       component.beginPracticeWithMode('type');
       revealAllHiddenViaTyping(component);
+      fixture.detectChanges();
 
       expect(component.phase).toBe('done');
       expect(component.completionMessage).toBeTruthy();
+      expect(component.completionProgressCount).toBe(1);
+      expect(screen.getByRole('img', { name: '1 of 10 sessions, Learning' })).toBeTruthy();
       expect(completed).toHaveBeenCalledWith(
         expect.objectContaining({ completed: true })
       );
@@ -567,6 +570,7 @@ describe('MemorizationPracticeSessionComponent', () => {
       expect(mockScriptureService.getPassage.mock.calls.length).toBe(callsAfterOpen);
       expect(component.passageLoading).toBe(false);
       expect(component.phase).toBe('done');
+      expect(component.completionProgressCount).toBe(1);
     });
 
     it('onPassageAudioEnded handles failed repeat play', async () => {

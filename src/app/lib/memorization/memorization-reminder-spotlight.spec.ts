@@ -25,7 +25,8 @@ describe('memorization-reminder-spotlight', () => {
     expect(masteryTierFromCompletedCount(2)).toBe(0);
     expect(masteryTierFromCompletedCount(3)).toBe(1);
     expect(masteryTierFromCompletedCount(8)).toBe(1);
-    expect(masteryTierFromCompletedCount(9)).toBe(2);
+    expect(masteryTierFromCompletedCount(9)).toBe(1);
+    expect(masteryTierFromCompletedCount(10)).toBe(2);
   });
 
   it('prefers learning over practicing and mastered', () => {

@@ -351,7 +351,7 @@ export function getDefaultHelpSections(): HelpSection[] {
           },
           {
             subtitle: 'Opening Memorize',
-            text: 'Tap the **Memorize** filter on Home (third tab after **Church** and **Personal**) to see your passages. Main filter tabs show the tab name only—your saved passages appear in the list below. Use the Home search field to filter your list by book, reference, or translation (for example **John**, **3:16**, or **kjv**). Switch between **Cards** and **Table** layouts on the action bar; the layout defaults to **Cards** until you change it, then your choice and the table’s column sort are remembered on this device. Table columns are Reference (Bible order), Sessions, and Mastery (Learning first by default).',
+            text: 'Tap the **Memorize** filter on Home (third tab after **Church** and **Personal**) to see your passages. Main filter tabs show the tab name only—your saved passages appear in the list below. Use the Home search field to filter your list by book, reference, or translation (for example **John**, **3:16**, or **kjv**). Switch between **Cards** and **Table** layouts on the action bar; the layout defaults to **Cards** until you change it, then your choice and the table’s column sort are remembered on this device. Table columns are Reference (Bible order) and Progress. Progress is ten stars, one per finished session, with the fewest sessions first by default. **Mastered** means 10 finished sessions.',
           },
           {
             subtitle: 'Adding verses',
@@ -367,7 +367,7 @@ export function getDefaultHelpSections(): HelpSection[] {
           },
           {
             subtitle: 'Learning, Practicing, and Mastered',
-            text: 'Passages move through three groups as you complete practice sessions: **Learning** (new or early progress), **Practicing** (building consistency), and **Mastered** (strong recall). Tap any card to start a session.',
+            text: 'Passages move through three groups as you complete practice sessions: **Learning** (fewer than 3 finished sessions), **Practicing** (3 through 9), and **Mastered** (10 or more). Cards and the table show the same ten stars. **Mastered** sits across the stars once you finish 10 sessions. Tap any card to start a session.',
           },
           {
             subtitle: 'Practice modes',

@@ -109,8 +109,15 @@ describe('admin-analytics-tiles', () => {
   });
 
   it('matches migration jsonb keys and mastery bounds to the catalog', () => {
-    const sql = readFileSync(
+    const historical = readFileSync(
       join(process.cwd(), 'supabase/migrations/20261031180000_admin_site_analytics_stats.sql'),
+      'utf8',
+    );
+    expect(historical).toContain('completed_count < 9');
+    expect(historical).not.toContain('completed_count < 10');
+
+    const sql = readFileSync(
+      join(process.cwd(), 'supabase/migrations/20261216191153_memorize_mastered_at_ten_sessions.sql'),
       'utf8',
     ).split('-- ROLLBACK')[0] ?? '';
     const keys: string[] = [];

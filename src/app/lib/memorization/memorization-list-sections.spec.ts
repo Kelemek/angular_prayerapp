@@ -42,7 +42,7 @@ describe('buildFilteredMemorizedList', () => {
   const mastered = item({
     id: '3',
     reference: 'Psalm 23:1',
-    practiceSessions: sessions(9),
+    practiceSessions: sessions(10),
   });
 
   it('filters once and builds card sections from the same list', () => {

@@ -92,31 +92,22 @@ describe('sortMemorizedItemsForTable', () => {
     translation: 'niv',
   });
 
-  it('defaults mastery ascending with Learning first', () => {
+  it('sorts progress ascending by completed sessions', () => {
     const sorted = sortMemorizedItemsForTable(
       [mastered, practicing, learning],
-      'mastery',
+      'progress',
       'asc'
     );
     expect(sorted.map((i) => i.id)).toEqual(['l', 'p', 'm']);
   });
 
-  it('sorts mastery descending with Mastered first', () => {
+  it('sorts progress descending with the most sessions first', () => {
     const sorted = sortMemorizedItemsForTable(
       [learning, practicing, mastered],
-      'mastery',
+      'progress',
       'desc'
     );
     expect(sorted.map((i) => i.id)).toEqual(['m', 'p', 'l']);
-  });
-
-  it('sorts sessions numerically', () => {
-    const sorted = sortMemorizedItemsForTable(
-      [mastered, learning, practicing],
-      'sessions',
-      'asc'
-    );
-    expect(sorted.map((i) => i.id)).toEqual(['l', 'p', 'm']);
   });
 
   it('sorts reference in bible order', () => {

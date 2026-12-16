@@ -2,7 +2,7 @@ import { emitClientPreferencesLocalChange } from '../client-preferences-notify';
 
 export type MemorizeListView = 'cards' | 'table';
 
-export type MemorizeTableSortBy = 'reference' | 'sessions' | 'mastery';
+export type MemorizeTableSortBy = 'reference' | 'progress';
 
 export type MemorizeTableSortDirection = 'asc' | 'desc';
 
@@ -17,25 +17,14 @@ export const MEMORIZE_TABLE_SORT_KEY = 'prayer_app_memorize_table_sort';
 export const DEFAULT_MEMORIZE_LIST_VIEW: MemorizeListView = 'cards';
 
 export const DEFAULT_MEMORIZE_TABLE_SORT: MemorizeTableSortPrefs = {
-  sortBy: 'mastery',
+  sortBy: 'progress',
   sortDirection: 'asc',
 };
 
-const SORT_BY_VALUES: readonly MemorizeTableSortBy[] = [
-  'reference',
-  'sessions',
-  'mastery',
-];
+const LEGACY_PROGRESS_SORT = new Set(['sessions', 'mastery']);
 
 function isMemorizeListView(value: unknown): value is MemorizeListView {
   return value === 'cards' || value === 'table';
-}
-
-function isMemorizeTableSortBy(value: unknown): value is MemorizeTableSortBy {
-  return (
-    typeof value === 'string' &&
-    (SORT_BY_VALUES as readonly string[]).includes(value)
-  );
 }
 
 function isMemorizeTableSortDirection(
@@ -63,22 +52,37 @@ export function saveMemorizeListView(view: MemorizeListView): void {
   }
 }
 
+export function migrateMemorizeTableSort(
+  value: unknown
+): MemorizeTableSortPrefs | undefined {
+  if (!value || typeof value !== 'object') return undefined;
+  const raw = value as { sortBy?: unknown; sortDirection?: unknown };
+  if (!isMemorizeTableSortDirection(raw.sortDirection)) return undefined;
+  let sortBy: MemorizeTableSortBy | undefined;
+  if (raw.sortBy === 'reference' || raw.sortBy === 'progress') {
+    sortBy = raw.sortBy;
+  } else if (typeof raw.sortBy === 'string' && LEGACY_PROGRESS_SORT.has(raw.sortBy)) {
+    sortBy = 'progress';
+  }
+  if (!sortBy) return undefined;
+  return { sortBy, sortDirection: raw.sortDirection };
+}
+
 export function loadMemorizeTableSort(): MemorizeTableSortPrefs {
   try {
     const raw = localStorage.getItem(MEMORIZE_TABLE_SORT_KEY);
     if (!raw) return { ...DEFAULT_MEMORIZE_TABLE_SORT };
     const parsed = JSON.parse(raw) as unknown;
-    if (
-      parsed &&
-      typeof parsed === 'object' &&
-      isMemorizeTableSortBy((parsed as MemorizeTableSortPrefs).sortBy) &&
-      isMemorizeTableSortDirection((parsed as MemorizeTableSortPrefs).sortDirection)
-    ) {
-      return {
-        sortBy: (parsed as MemorizeTableSortPrefs).sortBy,
-        sortDirection: (parsed as MemorizeTableSortPrefs).sortDirection,
-      };
+    const migrated = migrateMemorizeTableSort(parsed);
+    if (!migrated) return { ...DEFAULT_MEMORIZE_TABLE_SORT };
+    const storedBy =
+      parsed && typeof parsed === 'object'
+        ? (parsed as { sortBy?: unknown }).sortBy
+        : undefined;
+    if (typeof storedBy === 'string' && LEGACY_PROGRESS_SORT.has(storedBy)) {
+      saveMemorizeTableSort(migrated);
     }
+    return migrated;
   } catch {
     /* ignore */
   }

@@ -206,10 +206,10 @@ export function getMemorizePassageListEl(
 
 export const MEMORIZE_PASSAGE_CARDS_TITLE = 'Passage cards';
 export const MEMORIZE_PASSAGE_CARDS_DESCRIPTION =
-  'Tap a card to practice. Cards are grouped as <strong>Learning</strong>, <strong>Practicing</strong>, or <strong>Mastered</strong> based on completed sessions. On desktop, hover a verse (or long-press on mobile) to preview the passage text.';
+  'Tap a card to practice. Cards are grouped as <strong>Learning</strong>, <strong>Practicing</strong>, or <strong>Mastered</strong> and show the same ten progress stars. On desktop, hover a verse (or long-press on mobile) to preview the passage text.';
 export const MEMORIZE_PASSAGE_TABLE_TITLE = 'Passage list';
 export const MEMORIZE_PASSAGE_TABLE_DESCRIPTION =
-  'Tap a row to practice. Sort by <strong>Reference</strong>, <strong>Sessions</strong>, or <strong>Mastery</strong>. Switch to <strong>Cards</strong> for Learning / Practicing / Mastered groups and hover previews.';
+  'Tap a row to practice. Sort by <strong>Reference</strong> or <strong>Progress</strong>. Ten stars show finished sessions, and <strong>Mastered</strong> means 10. Switch to <strong>Cards</strong> for Learning / Practicing / Mastered groups and hover previews.';
 
 export function applyMemorizePassageListPopover(popover: {
   title: HTMLElement;

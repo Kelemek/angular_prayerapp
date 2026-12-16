@@ -33,6 +33,24 @@ describe('parseClientPreferencesJson', () => {
     expect(parsed?.presentationSettings).toBeUndefined();
   });
 
+  it('maps a legacy memorize table sort onto progress', () => {
+    expect(
+      parseClientPreferencesJson({
+        memorizeTableSort: { sortBy: 'sessions', sortDirection: 'desc' },
+      })?.memorizeTableSort
+    ).toEqual({ sortBy: 'progress', sortDirection: 'desc' });
+    expect(
+      parseClientPreferencesJson({
+        memorizeTableSort: { sortBy: 'mastery', sortDirection: 'asc' },
+      })?.memorizeTableSort
+    ).toEqual({ sortBy: 'progress', sortDirection: 'asc' });
+    expect(
+      parseClientPreferencesJson({
+        memorizeTableSort: { sortBy: 'reference', sortDirection: 'desc' },
+      })?.memorizeTableSort
+    ).toEqual({ sortBy: 'reference', sortDirection: 'desc' });
+  });
+
   it('parses presentation settings when valid', () => {
     const parsed = parseClientPreferencesJson({
       presentationSettings: {

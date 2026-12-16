@@ -13,6 +13,7 @@ export interface MemorizationPracticeSessionPanelContext {
   startRoundChoice: number;
   readonly modePickerTitle: string;
   readonly MEMORIZE_LISTEN_CONTROLS_DIALOG_ID: string;
+  completionProgressCount: number;
 
   handleClose(): void;
   handleStartOver(): void;

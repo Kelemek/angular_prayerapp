@@ -55,17 +55,20 @@ describe('getMasterLevel', () => {
     );
   });
 
-  it('returns practicing at 3-8 sessions', () => {
+  it('returns practicing at 3-9 sessions', () => {
     expect(getMasterLevel({ ...base, practiceSessions: completedSessions(3) })).toBe(
       'practicing'
     );
     expect(getMasterLevel({ ...base, practiceSessions: completedSessions(8) })).toBe(
       'practicing'
     );
+    expect(getMasterLevel({ ...base, practiceSessions: completedSessions(9) })).toBe(
+      'practicing'
+    );
   });
 
-  it('returns mastered at 9+ sessions', () => {
-    expect(getMasterLevel({ ...base, practiceSessions: completedSessions(9) })).toBe(
+  it('returns mastered at 10+ sessions', () => {
+    expect(getMasterLevel({ ...base, practiceSessions: completedSessions(10) })).toBe(
       'mastered'
     );
     expect(getMasterLevel({ ...base, practiceSessions: completedSessions(20) })).toBe(
@@ -100,7 +103,7 @@ describe('groupItemsByMasterLevel', () => {
 describe('masterLevelFromCompletedCount', () => {
   it('maps thresholds to levels', () => {
     expect(LEARNING_COMPLETED_BELOW).toBe(3);
-    expect(PRACTICING_COMPLETED_BELOW).toBe(9);
+    expect(PRACTICING_COMPLETED_BELOW).toBe(10);
     expect(masterLevelFromCompletedCount(0)).toBe('learning');
     expect(masterLevelFromCompletedCount(LEARNING_COMPLETED_BELOW - 1)).toBe('learning');
     expect(masterLevelFromCompletedCount(LEARNING_COMPLETED_BELOW)).toBe('practicing');
