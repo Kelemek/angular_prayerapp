@@ -5,16 +5,17 @@
   >
     {{ completionMessage }}
   </p>
-  <app-memorize-progress-stars
-    class="mt-1"
-    [completedCount]="ctx.completionProgressCount"
-    motion="celebrate"
-    size="finish"
-  />
+  <div class="mt-1 flex w-full justify-center">
+    <app-memorize-progress-stars
+      [completedCount]="ctx.completionProgressCount"
+      motion="celebrate"
+      size="finish"
+    />
+  </div>
   <button
     type="button"
     (click)="ctx.handleClose()"
-    class="mt-6 px-4 py-3 {{ ctx.practiceBlueBtnClass }}"
+    class="mx-auto mt-6 block px-4 py-3 {{ ctx.practiceBlueBtnClass }}"
   >
     Done
   </button>

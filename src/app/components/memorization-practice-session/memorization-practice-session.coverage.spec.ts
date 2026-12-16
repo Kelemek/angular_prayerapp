@@ -83,7 +83,11 @@ describe('MemorizationPracticeSessionComponent', () => {
       expect(component.phase).toBe('done');
       expect(component.completionMessage).toBeTruthy();
       expect(component.completionProgressCount).toBe(1);
-      expect(screen.getByRole('img', { name: '1 of 10 sessions, Learning' })).toBeTruthy();
+      const stars = screen.getByRole('img', { name: '1 of 10 sessions, Learning' });
+      const done = screen.getByRole('button', { name: 'Done' });
+      expect(stars.compareDocumentPosition(done) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(stars.parentElement?.classList.contains('w-full')).toBe(true);
+      expect(done.classList.contains('block')).toBe(true);
       expect(completed).toHaveBeenCalledWith(
         expect.objectContaining({ completed: true })
       );
