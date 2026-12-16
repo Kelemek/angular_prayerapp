@@ -1,4 +1,9 @@
-/** Mirror of spotlight helpers in send-user-hourly-memorization-reminders/index.ts for unit tests. Keep in sync. */
+/** Mirror of spotlight helpers in send-user-hourly-memorization-reminders/index.ts for unit tests. Keep in sync with PRACTICING_COMPLETED_BELOW. */
+
+import {
+  LEARNING_COMPLETED_BELOW,
+  PRACTICING_COMPLETED_BELOW,
+} from './memorization-mastery';
 
 export interface MemorizationSpotlightCandidate {
   id: string;
@@ -11,8 +16,8 @@ export interface MemorizationSpotlightCandidate {
 export type MasteryTier = 0 | 1 | 2;
 
 export function masteryTierFromCompletedCount(completedCount: number): MasteryTier {
-  if (completedCount < 3) return 0;
-  if (completedCount < 9) return 1;
+  if (completedCount < LEARNING_COMPLETED_BELOW) return 0;
+  if (completedCount < PRACTICING_COMPLETED_BELOW) return 1;
   return 2;
 }
 

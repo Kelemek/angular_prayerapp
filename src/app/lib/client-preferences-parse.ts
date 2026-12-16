@@ -11,7 +11,10 @@ import {
 import type { TextSize } from '../services/text-size.service';
 import type { ClientPreferences } from '../types/client-preferences';
 import { isBibleTranslation } from '../types/memorization';
-import type { MemorizeListView, MemorizeTableSortPrefs } from './memorization/memorization-list-prefs';
+import {
+  migrateMemorizeTableSort,
+  type MemorizeListView,
+} from './memorization/memorization-list-prefs';
 import { MEMORIZE_LISTEN_SPEEDS } from './memorization/memorizeListenSpeedStorage';
 import type { MemorizeListenSpeed } from './memorization/memorizeListenSpeedStorage';
 
@@ -22,19 +25,6 @@ function isTextSize(value: unknown): value is TextSize {
 
 function isMemorizeListView(value: unknown): value is MemorizeListView {
   return value === 'cards' || value === 'table';
-}
-
-function isMemorizeTableSort(value: unknown): value is MemorizeTableSortPrefs {
-  if (!value || typeof value !== 'object') {
-    return false;
-  }
-  const sort = value as MemorizeTableSortPrefs;
-  const sortByOk =
-    sort.sortBy === 'reference' ||
-    sort.sortBy === 'sessions' ||
-    sort.sortBy === 'mastery';
-  const dirOk = sort.sortDirection === 'asc' || sort.sortDirection === 'desc';
-  return sortByOk && dirOk;
 }
 
 function isListenSpeed(value: unknown): value is MemorizeListenSpeed {
@@ -99,8 +89,9 @@ export function parseClientPreferencesJson(value: unknown): ClientPreferences | 
   if (isMemorizeListView(raw['memorizeListView'])) {
     result.memorizeListView = raw['memorizeListView'];
   }
-  if (isMemorizeTableSort(raw['memorizeTableSort'])) {
-    result.memorizeTableSort = raw['memorizeTableSort'];
+  const memorizeTableSort = migrateMemorizeTableSort(raw['memorizeTableSort']);
+  if (memorizeTableSort) {
+    result.memorizeTableSort = memorizeTableSort;
   }
   if (isListenSpeed(raw['memorizeListenSpeed'])) {
     result.memorizeListenSpeed = raw['memorizeListenSpeed'];

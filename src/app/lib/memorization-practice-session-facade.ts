@@ -14,6 +14,7 @@ import {
   type MemorizationPracticeMode,
   type MemorizedItem } from '../types/memorization';
 import { pickRandomAllDoneMessage } from './memorization/memorizationEncouragementMessages';
+import { countCompletedSessions } from './memorization/memorization-mastery';
 import {
   trackMemorizationPracticeCompleted,
   trackMemorizationPracticeSessionStart } from './memorization/memorizationPracticeAnalytics';
@@ -533,6 +534,7 @@ export class MemorizationPracticeSessionFacade
       wrongAttempts: this.wrongAttemptsRef,
       correctKeystrokes: this.correctKeystrokesRef,
       completed: true });
+    this.completionProgressCount = countCompletedSessions(this.item) + 1;
     this.completionMessage = pickRandomAllDoneMessage();
     this.phase = 'done';
     this.cdr.markForCheck();

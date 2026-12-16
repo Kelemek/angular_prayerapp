@@ -4,11 +4,9 @@ import {
   bibleBooksCountLabel,
   isBibleBooksMemorizationItem,
 } from '../../lib/memorization/bibleBooksMemorization';
-import {
-  getMasterLevel,
-  masterLevelLabel,
-} from '../../lib/memorization/memorization-mastery';
+import { countCompletedSessions } from '../../lib/memorization/memorization-mastery';
 import type { MemorizedItem } from '../../types/memorization';
+import { MemorizeProgressStarsComponent } from '../memorize-progress-stars/memorize-progress-stars.component';
 import { MEMORIZE_CARD_SHELL_BORDER_CLASS } from '../../lib/home-sub-filter-chip-classes';
 import { ScriptureHoverPreviewComponent } from '../scripture-hover-preview/scripture-hover-preview.component';
 
@@ -19,7 +17,7 @@ const MEMORIZE_CARD_CONTROL_HOVER =
 @Component({
   selector: 'app-memorized-verse-card',
   standalone: true,
-  imports: [CommonModule, ScriptureHoverPreviewComponent],
+  imports: [CommonModule, ScriptureHoverPreviewComponent, MemorizeProgressStarsComponent],
   host: { class: 'block h-full', role: 'listitem' },
   template: `
     <div
@@ -51,8 +49,8 @@ const MEMORIZE_CARD_CONTROL_HOVER =
               · Last: {{ formatDate(item.lastPracticedAt) }}
             }
           </span>
-          <span class="text-xs text-gray-500 dark:text-gray-500 mt-0.5 block">
-            Sessions: {{ completedCount }} completed · {{ masterLabel }}
+          <span class="mt-1 block">
+            <app-memorize-progress-stars [completedCount]="completedCount" />
           </span>
         </button>
       </app-scripture-hover-preview>
@@ -84,11 +82,7 @@ export class MemorizedVerseCardComponent {
   readonly bibleBooksCountLabel = bibleBooksCountLabel;
 
   get completedCount(): number {
-    return this.item.practiceSessions.filter((s) => s.completed).length;
-  }
-
-  get masterLabel(): string {
-    return masterLevelLabel(getMasterLevel(this.item));
+    return countCompletedSessions(this.item);
   }
 
   formatDate(ts: number): string {

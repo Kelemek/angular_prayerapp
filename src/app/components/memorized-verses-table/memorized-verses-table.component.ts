@@ -23,25 +23,22 @@ import {
   type MemorizeTableSortBy,
   type MemorizeTableSortDirection,
 } from '../../lib/memorization/memorization-list-prefs';
-import {
-  countCompletedSessions,
-  getMasterLevel,
-  masterLevelLabel,
-} from '../../lib/memorization/memorization-mastery';
+import { countCompletedSessions } from '../../lib/memorization/memorization-mastery';
 import { sortMemorizedItemsForTable } from '../../lib/memorization/memorization-table-sort';
 import { splitScriptureReferenceDisplay } from '../../lib/memorization/parse-scripture-reference';
 import { MEMORIZE_CARD_SHELL_BORDER_CLASS } from '../../lib/home-sub-filter-chip-classes';
 import type { MemorizedItem } from '../../types/memorization';
+import { MemorizeProgressStarsComponent } from '../memorize-progress-stars/memorize-progress-stars.component';
 import { ScriptureHoverPreviewComponent } from '../scripture-hover-preview/scripture-hover-preview.component';
 
-/** Reference flexes; sessions column grows for "Sessions ↑/↓" on mobile. */
+/** Reference flexes; progress is ten stars at row height; actions stay a single icon. */
 const TABLE_COLS =
-  'grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)_minmax(0,3.75rem)_1.75rem] sm:grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)_minmax(0,4.5rem)_2.25rem]';
+  'grid-cols-[minmax(0,1fr)_max-content_1.75rem] sm:grid-cols-[minmax(0,1fr)_max-content_2.25rem]';
 
 @Component({
   selector: 'app-memorized-verses-table',
   standalone: true,
-  imports: [CommonModule, ScriptureHoverPreviewComponent],
+  imports: [CommonModule, ScriptureHoverPreviewComponent, MemorizeProgressStarsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -62,19 +59,11 @@ const TABLE_COLS =
         </button>
         <button
           type="button"
-          class="whitespace-nowrap cursor-pointer text-end transition-colors hover:text-gray-900 dark:hover:text-gray-100"
-          title="Click to sort by sessions"
-          (click)="toggleSort('sessions')"
+          class="cursor-pointer whitespace-nowrap text-left transition-colors hover:text-gray-900 dark:hover:text-gray-100"
+          title="Click to sort by completed sessions"
+          (click)="toggleSort('progress')"
         >
-          Sessions{{ getSortIndicator('sessions') }}
-        </button>
-        <button
-          type="button"
-          class="min-w-0 cursor-pointer truncate text-end transition-colors hover:text-gray-900 dark:hover:text-gray-100"
-          title="Click to sort by mastery"
-          (click)="toggleSort('mastery')"
-        >
-          Mastery{{ getSortIndicator('mastery') }}
+          Progress{{ getSortIndicator('progress') }}
         </button>
         <span class="sr-only sm:not-sr-only sm:text-left sm:text-gray-700 dark:sm:text-gray-300"
           >Actions</span
@@ -125,19 +114,10 @@ const TABLE_COLS =
               </app-scripture-hover-preview>
             </div>
 
-            <div class="min-w-0 tabular-nums text-end">
-              <p class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
-                {{ countCompletedSessions(item) }}
-              </p>
-            </div>
-
-            <div class="min-w-0 text-end">
-              <p
-                class="truncate text-xs text-gray-600 dark:text-gray-400 sm:text-sm"
-                [title]="masterLevelLabel(getMasterLevel(item))"
-              >
-                {{ masterLevelLabel(getMasterLevel(item)) }}
-              </p>
+            <div class="min-w-0">
+              <app-memorize-progress-stars
+                [completedCount]="countCompletedSessions(item)"
+              />
             </div>
 
             <div class="flex justify-center sm:justify-start">
@@ -176,14 +156,12 @@ export class MemorizedVersesTableComponent implements OnInit {
   @Output() practice = new EventEmitter<MemorizedItem>();
   @Output() remove = new EventEmitter<MemorizedItem>();
 
-  sortBy: MemorizeTableSortBy = 'mastery';
+  sortBy: MemorizeTableSortBy = 'progress';
   sortDirection: MemorizeTableSortDirection = 'asc';
 
   readonly isBibleBooksMemorizationItem = isBibleBooksMemorizationItem;
   readonly bibleBooksCountLabel = bibleBooksCountLabel;
   readonly countCompletedSessions = countCompletedSessions;
-  readonly getMasterLevel = getMasterLevel;
-  readonly masterLevelLabel = masterLevelLabel;
   readonly splitReference = splitScriptureReferenceDisplay;
   readonly memorizeCardShellBorder = MEMORIZE_CARD_SHELL_BORDER_CLASS;
 

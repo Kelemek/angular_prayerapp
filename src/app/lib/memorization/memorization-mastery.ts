@@ -6,7 +6,7 @@ export function countCompletedSessions(item: MemorizedItem): number {
 
 export const LEARNING_COMPLETED_BELOW = 3;
 
-export const PRACTICING_COMPLETED_BELOW = 9;
+export const PRACTICING_COMPLETED_BELOW = 10;
 
 export function masterLevelFromCompletedCount(
   completedCount: number

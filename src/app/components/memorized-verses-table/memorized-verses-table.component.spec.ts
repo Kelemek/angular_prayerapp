@@ -114,14 +114,18 @@ describe('MemorizedVersesTableComponent', () => {
     });
   }
 
-  it('defaults to mastery ascending with Learning on top', async () => {
+  it('defaults to progress ascending with the fewest sessions first', async () => {
     await renderTable();
     expect(practiceReferences()).toEqual([
       'Genesis 1:1',
       'Romans 8:28',
       'John 3:16',
     ]);
-    expect(screen.getByRole('button', { name: /Mastery ↑/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Progress ↑/i })).toBeTruthy();
+    expect(screen.getByRole('img', { name: '1 of 10 sessions, Learning' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: '4 of 10 sessions, Practicing' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: '9 of 10 sessions, Practicing' })).toBeTruthy();
+    expect(screen.queryByText('Mastered')).toBeNull();
   });
 
   it('persists sort when a header is toggled', async () => {
@@ -141,15 +145,24 @@ describe('MemorizedVersesTableComponent', () => {
     });
   });
 
-  it('shows full Sessions label with sort arrow after toggling sessions sort', async () => {
+  it('shows the Progress label with a sort arrow and sorts by completed sessions', async () => {
     const user = userEvent.setup();
     await renderTable();
 
-    await user.click(screen.getByTitle('Click to sort by sessions'));
-    const sessionsHeader = screen.getByTitle('Click to sort by sessions');
-    expect(sessionsHeader.textContent).toMatch(/Sessions\s*↑/);
+    await user.click(screen.getByTitle('Click to sort by completed sessions'));
+    const progressHeader = screen.getByTitle('Click to sort by completed sessions');
+    expect(progressHeader.textContent).toMatch(/Progress\s*↓/);
+    expect(practiceReferences()).toEqual([
+      'John 3:16',
+      'Romans 8:28',
+      'Genesis 1:1',
+    ]);
+    expect(loadMemorizeTableSort()).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'desc',
+    });
 
-    const headerRow = sessionsHeader.closest('.grid') as HTMLElement;
+    const headerRow = progressHeader.closest('.grid') as HTMLElement;
     expect(headerRow.className).toContain('max-content');
   });
 
@@ -164,6 +177,11 @@ describe('MemorizedVersesTableComponent', () => {
       'Romans 8:28',
       'John 3:16',
     ]);
+    expect(loadMemorizeTableSort()).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'asc',
+    });
+    expect(screen.getByRole('button', { name: /Progress ↑/i })).toBeTruthy();
   });
 
   it('emits practice and remove', async () => {
@@ -186,9 +204,10 @@ describe('MemorizedVersesTableComponent', () => {
     expect(root.className).toContain('w-full');
     expect(root.className).toContain('min-w-0');
     expect(root.className).not.toContain('overflow-x-auto');
-    expect(screen.getByRole('button', { name: /Mastery/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Progress/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Reference/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Sessions/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Sessions/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Mastery/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /Version/i })).toBeNull();
   });
 

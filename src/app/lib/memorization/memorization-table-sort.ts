@@ -1,25 +1,13 @@
-import type {
-  MemorizationMasterLevel,
-  MemorizedItem,
-} from '../../types/memorization';
+import type { MemorizedItem } from '../../types/memorization';
 import { bookNameToUsfm } from './api-bible-passage-id';
 import { BIBLE_CANON_BOOKS_STATIC } from './bibleCanonStatic';
 import { isBibleBooksMemorizationItem } from './bibleBooksMemorization';
-import {
-  countCompletedSessions,
-  getMasterLevel,
-} from './memorization-mastery';
+import { countCompletedSessions } from './memorization-mastery';
 import type {
   MemorizeTableSortBy,
   MemorizeTableSortDirection,
 } from './memorization-list-prefs';
 import { parseReference } from './parse-scripture-reference';
-
-const MASTER_LEVEL_SORT_ORDER: Record<MemorizationMasterLevel, number> = {
-  learning: 0,
-  practicing: 1,
-  mastered: 2,
-};
 
 const USFM_BOOK_INDEX = new Map(
   BIBLE_CANON_BOOKS_STATIC.map((book, index) => [book.id, index])
@@ -121,16 +109,8 @@ function compareBySortKey(
   switch (sortBy) {
     case 'reference':
       return compareReferencesByBibleOrder(a, b);
-    case 'sessions':
+    case 'progress':
       return countCompletedSessions(a) - countCompletedSessions(b);
-    case 'mastery': {
-      const diff =
-        MASTER_LEVEL_SORT_ORDER[getMasterLevel(a)] -
-        MASTER_LEVEL_SORT_ORDER[getMasterLevel(b)];
-      if (diff !== 0) return diff;
-      // Within the same mastery level, keep bible order as a stable secondary key.
-      return compareReferencesByBibleOrder(a, b);
-    }
     default: {
       const _exhaustive: never = sortBy;
       return _exhaustive;

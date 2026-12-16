@@ -58,7 +58,8 @@ describe('MemorizedVerseCardComponent', () => {
     await renderCard(verseItem);
     expect(screen.getByText('John 3:16')).toBeTruthy();
     expect(screen.getByText(/ESV/i)).toBeTruthy();
-    expect(screen.getByText(/Sessions: 1 completed/i)).toBeTruthy();
+    expect(screen.getByRole('img', { name: '1 of 10 sessions, Learning' })).toBeTruthy();
+    expect(screen.queryByText(/Sessions:/i)).toBeNull();
     expect(screen.getByText(/Last:/)).toBeTruthy();
   });
 
@@ -126,20 +127,22 @@ describe('MemorizedVerseCardComponent', () => {
     expect(component.formatDate(1)).toBe('—');
   });
 
-  it('masterLabel reflects practicing and mastered levels', () => {
-    const component = new MemorizedVerseCardComponent();
-    component.item = {
+  it('shows Practicing stars at 9 completed sessions', async () => {
+    await renderCard({
       ...verseItem,
-      practiceSessions: Array.from({ length: 5 }, (_, i) => ({
+      practiceSessions: Array.from({ length: 9 }, (_, i) => ({
         date: i,
         wrongAttempts: 0,
         correctKeystrokes: 10,
         completed: true,
       })),
-    };
-    expect(component.masterLabel).toBe('Practicing');
+    });
+    expect(screen.getByRole('img', { name: '9 of 10 sessions, Practicing' })).toBeTruthy();
+    expect(screen.queryByText('Mastered')).toBeNull();
+  });
 
-    component.item = {
+  it('caps Mastered at 10 filled stars past 10 sessions', async () => {
+    const { container } = await renderCard({
       ...verseItem,
       practiceSessions: Array.from({ length: 12 }, (_, i) => ({
         date: i,
@@ -147,7 +150,10 @@ describe('MemorizedVerseCardComponent', () => {
         correctKeystrokes: 10,
         completed: true,
       })),
-    };
-    expect(component.masterLabel).toBe('Mastered');
+    });
+    expect(screen.getByRole('img', { name: 'Mastered' })).toBeTruthy();
+    expect(screen.getByText('Mastered')).toBeTruthy();
+    expect(container.querySelectorAll('path.memorize-star-filled')).toHaveLength(10);
+    expect(container.textContent).not.toMatch(/\+\d/);
   });
 });

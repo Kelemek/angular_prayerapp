@@ -31,15 +31,43 @@ describe('memorization-list-prefs', () => {
     expect(loadMemorizeListView()).toBe('cards');
   });
 
-  it('defaults table sort to mastery ascending', () => {
+  it('defaults table sort to progress ascending', () => {
+    expect(DEFAULT_MEMORIZE_TABLE_SORT).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'asc',
+    });
     expect(loadMemorizeTableSort()).toEqual(DEFAULT_MEMORIZE_TABLE_SORT);
   });
 
   it('saves and loads table sort', () => {
-    saveMemorizeTableSort({ sortBy: 'sessions', sortDirection: 'desc' });
+    saveMemorizeTableSort({ sortBy: 'progress', sortDirection: 'desc' });
     expect(loadMemorizeTableSort()).toEqual({
-      sortBy: 'sessions',
+      sortBy: 'progress',
       sortDirection: 'desc',
+    });
+  });
+
+  it('maps a saved sessions or mastery sort onto progress and keeps direction', () => {
+    localStorage.setItem(
+      MEMORIZE_TABLE_SORT_KEY,
+      JSON.stringify({ sortBy: 'sessions', sortDirection: 'desc' })
+    );
+    expect(loadMemorizeTableSort()).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'desc',
+    });
+    expect(JSON.parse(localStorage.getItem(MEMORIZE_TABLE_SORT_KEY) ?? '')).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'desc',
+    });
+
+    localStorage.setItem(
+      MEMORIZE_TABLE_SORT_KEY,
+      JSON.stringify({ sortBy: 'mastery', sortDirection: 'asc' })
+    );
+    expect(loadMemorizeTableSort()).toEqual({
+      sortBy: 'progress',
+      sortDirection: 'asc',
     });
   });
 

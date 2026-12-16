@@ -140,6 +140,8 @@ export abstract class MemorizationPracticeSessionFacadeBase {
   awaitingRoundAdvance = false;
   roundAffirmation = '';
   completionMessage = '';
+  /** Completed sessions including the one that just finished. Stable for the done screen. */
+  completionProgressCount = 0;
   keyboardInsetPx = 0;
   /** Mount hidden practice input early on resume so mobile keyboards can open in the open gesture. */
   resumeKeyboardPrimeActive = false;

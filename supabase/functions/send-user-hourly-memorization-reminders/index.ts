@@ -112,7 +112,7 @@ type MasteryTier = 0 | 1 | 2;
 
 function masteryTierFromCompletedCount(completedCount: number): MasteryTier {
   if (completedCount < 3) return 0;
-  if (completedCount < 9) return 1;
+  if (completedCount < 10) return 1;
   return 2;
 }
 

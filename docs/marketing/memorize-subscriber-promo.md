@@ -157,9 +157,9 @@ Copy the block below into **Send email to all subscribers** with **Message forma
 
   <h3 style="color:#1f2937;font-size:18px;margin:24px 0 8px;">Your list and mastery groups</h3>
   <ul style="padding-left:1.25rem;margin:0 0 12px;">
-    <li><strong>Learning</strong> = 2 sessions done</li>
-    <li><strong>Practicing</strong> = between 3 and 8 sessions done</li>
-    <li><strong>Mastered</strong> = over 9 sessions done</li>
+    <li><strong>Learning</strong> = fewer than 3 sessions done</li>
+    <li><strong>Practicing</strong> = 3 through 9 sessions done</li>
+    <li><strong>Mastered</strong> = 10 or more sessions done</li>
   </ul>
   <p>Each card shows the reference, last practiced date, and session count. Tap a card to practice; use the trash icon to remove it (you can always add it again later).</p>
   <img src="https://cpprayer.cp-church.org/marketing/memorize/05-mastery-list.png" alt="Memorize list with Learning and Practicing groups" width="560" style="display:block;max-width:100%;height:auto;border:0;border-radius:8px;margin:12px 0;" />
